@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="simpanan.css" />
+  <link rel="stylesheet" href="layanan-digital.css" />
 </head>
 <body>
   <!-- ================= HEADER / NAVBAR ================= -->
@@ -16,7 +17,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="Beranda Bank Samudana">
         <img
-          src="assets/logo-samudana.png"
+          src="assests/logo samudana.png"
           alt="Logo Samudana"
           class="brand-logo"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -33,11 +34,72 @@
         </span>
       </a>
 
-      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+ <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
         <a href="index.html" class="nav-link">Beranda</a>
         <a href="simpanan.html" class="nav-link is-active">Simpanan</a>
         <a href="index.html#kredit" class="nav-link">Kredit</a>
-        <a href="index.html#layanan-digital" class="nav-link">Layanan Digital</a>
+
+        <!-- Dropdown Layanan Digital -->
+        <div class="nav-dropdown" id="digitalDropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-toggle"
+            id="digitalDropdownBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <span>Layanan Digital</span>
+            <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" id="digitalDropdownMenu" role="menu">
+            <a href="transfer-dana.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">⇄</span>
+              <span>
+                <strong>Transfer Dana</strong>
+                <small>Sesama Samudana &amp; BI-FAST</small>
+              </span>
+            </a>
+            <a href="pembayaran-tagihan.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">🧾</span>
+              <span>
+                <strong>Pembayaran Tagihan</strong>
+                <small>Listrik, Air, Internet &amp; BPJS</small>
+              </span>
+            </a>
+            <a href="qris.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">⊞</span>
+              <span>
+                <strong>QRIS</strong>
+                <small>Scan &amp; Bayar Instan</small>
+              </span>
+            </a>
+            <a href="topup-ewallet.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">💳</span>
+              <span>
+                <strong>Top Up E-Wallet</strong>
+                <small>GoPay, OVO, DANA, ShopeePay</small>
+              </span>
+            </a>
+            <a href="riwayat-transaksi.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">↺</span>
+              <span>
+                <strong>Riwayat Transaksi</strong>
+                <small>Mutasi &amp; Bukti Transaksi</small>
+              </span>
+            </a>
+            <a href="notifikasi-bantuan.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">💬</span>
+              <span>
+                <strong>Notifikasi dan Bantuan</strong>
+                <small>Pusat Info &amp; Asisten SAVI</small>
+              </span>
+            </a>
+          </div>
+        </div>
+
         <a href="index.html#tentang-kami" class="nav-link">Tentang Kami</a>
       </nav>
 

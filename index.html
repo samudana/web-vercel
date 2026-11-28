@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="layanan-digital.css" />
 </head>
 <body>
   <!-- ================= HEADER / NAVBAR ================= -->
@@ -33,11 +34,72 @@
         </span>
       </a>
 
-      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
-        <a href="#beranda" class="nav-link is-active">Beranda</a>
+     <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link is-active">Beranda</a>
         <a href="simpanan.html" class="nav-link">Simpanan</a>
         <a href="#kredit" class="nav-link">Kredit</a>
-        <a href="#layanan-digital" class="nav-link">Layanan Digital</a>
+
+        <!-- Dropdown Layanan Digital -->
+        <div class="nav-dropdown" id="digitalDropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-toggle"
+            id="digitalDropdownBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <span>Layanan Digital</span>
+            <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" id="digitalDropdownMenu" role="menu">
+            <a href="transfer-dana.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">⇄</span>
+              <span>
+                <strong>Transfer Dana</strong>
+                <small>Sesama Samudana &amp; BI-FAST</small>
+              </span>
+            </a>
+            <a href="pembayaran-tagihan.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">🧾</span>
+              <span>
+                <strong>Pembayaran Tagihan</strong>
+                <small>Listrik, Air, Internet &amp; BPJS</small>
+              </span>
+            </a>
+            <a href="qris.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">⊞</span>
+              <span>
+                <strong>QRIS</strong>
+                <small>Scan &amp; Bayar Instan</small>
+              </span>
+            </a>
+            <a href="topup-ewallet.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">💳</span>
+              <span>
+                <strong>Top Up E-Wallet</strong>
+                <small>GoPay, OVO, DANA, ShopeePay</small>
+              </span>
+            </a>
+            <a href="riwayat-transaksi.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">↺</span>
+              <span>
+                <strong>Riwayat Transaksi</strong>
+                <small>Mutasi &amp; Bukti Transaksi</small>
+              </span>
+            </a>
+            <a href="notifikasi-bantuan.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">💬</span>
+              <span>
+                <strong>Notifikasi dan Bantuan</strong>
+                <small>Pusat Info &amp; Asisten SAVI</small>
+              </span>
+            </a>
+          </div>
+        </div>
+
         <a href="#tentang-kami" class="nav-link">Tentang Kami</a>
       </nav>
 
@@ -250,7 +312,7 @@
 
           <div class="quick-grid">
             <!-- 1. Transfer Dana -->
-            <a href="#transfer" class="action-tile">
+            <a href="transfer-dana.html" class="action-tile">
               <div class="tile-icon tile-blue">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m7 10 5-5 5 5"></path>
@@ -262,7 +324,7 @@
             </a>
 
             <!-- 2. Bayar Tagihan -->
-            <a href="#tagihan" class="action-tile">
+            <a href="pembayaran-tagihan.html" class="action-tile">
               <div class="tile-icon tile-blue">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"></path>
@@ -275,7 +337,7 @@
             </a>
 
             <!-- 3. Bayar QRIS -->
-            <a href="#qris" class="action-tile">
+            <a href="qris.html" class="action-tile">
               <span class="tile-badge-free">GRATIS</span>
               <div class="tile-icon tile-teal">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -291,7 +353,7 @@
             </a>
 
             <!-- 4. Top Up E-Wallet -->
-            <a href="#ewallet" class="action-tile">
+            <a href="topup-ewallet.html" class="action-tile">
               <div class="tile-icon tile-blue">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
@@ -303,7 +365,7 @@
             </a>
 
             <!-- 5. Riwayat Transaksi -->
-            <a href="#riwayat" class="action-tile">
+            <a href="riwayat-transaksi.html" class="action-tile">
               <div class="tile-icon tile-blue">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
