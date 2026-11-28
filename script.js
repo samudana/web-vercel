@@ -225,7 +225,8 @@ const defaultAppState = {
     {
       id: "init-1",
       title: "Selamat Datang di Bank Samudana",
-      message: "Rekening utama Anda aktif dan siap digunakan untuk transaksi 24/7.",
+      message:
+        "Rekening utama Anda aktif dan siap digunakan untuk transaksi 24/7.",
       time: "Hari ini",
       unread: true,
     },
@@ -240,8 +241,14 @@ function loadSamudanaState() {
     return {
       ...structuredClone(defaultAppState),
       ...parsed,
-      accounts: { ...structuredClone(defaultAppState.accounts), ...(parsed.accounts || {}) },
-      dailyLimit: { ...structuredClone(defaultAppState.dailyLimit), ...(parsed.dailyLimit || {}) },
+      accounts: {
+        ...structuredClone(defaultAppState.accounts),
+        ...(parsed.accounts || {}),
+      },
+      dailyLimit: {
+        ...structuredClone(defaultAppState.dailyLimit),
+        ...(parsed.dailyLimit || {}),
+      },
     };
   } catch (_) {
     return structuredClone(defaultAppState);
@@ -259,9 +266,11 @@ function formatRupiah(num) {
 function syncHeaderBalanceUI() {
   const state = loadSamudanaState();
   const mainBalance = state.accounts.utama.balance;
-  document.querySelectorAll(".user-balance, #headerUserBalance").forEach((el) => {
-    el.textContent = "Saldo: " + formatRupiah(mainBalance);
-  });
+  document
+    .querySelectorAll(".user-balance, #headerUserBalance")
+    .forEach((el) => {
+      el.textContent = "Saldo: " + formatRupiah(mainBalance);
+    });
 }
 
 syncHeaderBalanceUI();
@@ -294,11 +303,11 @@ if (transferForm) {
   let verifiedName = "VEPI WARDA";
 
   const mockRecipients = {
-    "1234567890": "VEPI WARDA",
-    "880129384756": "ARYA W. PRATAMA",
-    "880177410921": "RIANDIKA RAHMAT APRIAJI",
-    "0987654321": "NADIA PUTRI RAMADHANI",
-    "5566778899": "ADITYA PRATAMA",
+    11111: "RIANDIKA",
+    22222: "SILVI",
+    33333: "SITI FATIMAH",
+    44444: "JENI",
+    55555: "HAZIRAH",
   };
 
   const modeInternalBtn = document.getElementById("modeInternalBtn");
@@ -306,12 +315,18 @@ if (transferForm) {
   const sourceAccountSelect = document.getElementById("sourceAccountSelect");
   const targetBankSelect = document.getElementById("targetBankSelect");
   const channelBadgeText = document.getElementById("channelBadgeText");
-  const recipientAccountInput = document.getElementById("recipientAccountInput");
+  const recipientAccountInput = document.getElementById(
+    "recipientAccountInput",
+  );
   const clearRecipientBtn = document.getElementById("clearRecipientBtn");
   const checkRecipientBtn = document.getElementById("checkRecipientBtn");
   const verifiedRecipientBox = document.getElementById("verifiedRecipientBox");
-  const verifiedRecipientName = document.getElementById("verifiedRecipientName");
-  const verifiedRecipientBank = document.getElementById("verifiedRecipientBank");
+  const verifiedRecipientName = document.getElementById(
+    "verifiedRecipientName",
+  );
+  const verifiedRecipientBank = document.getElementById(
+    "verifiedRecipientBank",
+  );
   const transferAmountInput = document.getElementById("transferAmountInput");
   const transferNoteInput = document.getElementById("transferNoteInput");
   const noteCharCounter = document.getElementById("noteCharCounter");
@@ -351,7 +366,8 @@ if (transferForm) {
     summaryAccountName.textContent = activeAcc.name;
     summaryAccountNum.textContent = activeAcc.number;
     summaryBalanceText.textContent = formatRupiah(activeAcc.balance);
-    summaryChannelPill.textContent = transferMode === "internal" ? "SESAMA" : "BI-FAST";
+    summaryChannelPill.textContent =
+      transferMode === "internal" ? "SESAMA" : "BI-FAST";
     summaryLimitText.textContent = formatRupiah(limitLeft);
 
     feeDescriptionText.textContent =
@@ -405,9 +421,10 @@ if (transferForm) {
   // Cek Nama Penerima
   checkRecipientBtn.addEventListener("click", () => {
     const rawAcc = recipientAccountInput.value.replace(/\D/g, "");
-    if (rawAcc.length < 8) {
+    if (rawAcc.length < 1) {
       transferErrorBox.hidden = false;
-      transferErrorBox.textContent = "Nomor rekening tujuan minimal 8 digit angka.";
+      transferErrorBox.textContent =
+        "Masukkan nomor rekening tujuan terlebih dahulu.";
       verifiedRecipientBox.style.display = "none";
       return;
     }
@@ -429,10 +446,14 @@ if (transferForm) {
   transferAmountInput.addEventListener("input", () => {
     const digits = transferAmountInput.value.replace(/\D/g, "");
     selectedNominal = Number(digits || 0);
-    transferAmountInput.value = selectedNominal > 0 ? selectedNominal.toLocaleString("id-ID") : "";
+    transferAmountInput.value =
+      selectedNominal > 0 ? selectedNominal.toLocaleString("id-ID") : "";
 
     document.querySelectorAll(".nominal-chip").forEach((chip) => {
-      chip.classList.toggle("is-selected", Number(chip.dataset.nominal) === selectedNominal);
+      chip.classList.toggle(
+        "is-selected",
+        Number(chip.dataset.nominal) === selectedNominal,
+      );
     });
 
     updateTransferCalculations();
@@ -443,7 +464,9 @@ if (transferForm) {
     chip.addEventListener("click", () => {
       selectedNominal = Number(chip.dataset.nominal);
       transferAmountInput.value = selectedNominal.toLocaleString("id-ID");
-      document.querySelectorAll(".nominal-chip").forEach((c) => c.classList.remove("is-selected"));
+      document
+        .querySelectorAll(".nominal-chip")
+        .forEach((c) => c.classList.remove("is-selected"));
       chip.classList.add("is-selected");
       updateTransferCalculations();
     });
@@ -468,15 +491,17 @@ if (transferForm) {
     const totalDebit = selectedNominal + adminFee;
     const rawAcc = recipientAccountInput.value.replace(/\D/g, "");
 
-    if (rawAcc.length < 8) {
+    if (rawAcc.length < 1) {
       transferErrorBox.hidden = false;
-      transferErrorBox.textContent = "Masukkan nomor rekening tujuan yang valid (minimal 8 digit).";
+      transferErrorBox.textContent =
+        "Masukkan nomor rekening tujuan yang valid.";
       return;
     }
 
     if (selectedNominal < 10000) {
       transferErrorBox.hidden = false;
-      transferErrorBox.textContent = "Nominal transfer minimal adalah Rp 10.000.";
+      transferErrorBox.textContent =
+        "Nominal transfer minimal adalah Rp 10.000.";
       return;
     }
 
@@ -488,17 +513,21 @@ if (transferForm) {
 
     if (selectedNominal > state.dailyLimit[transferMode]) {
       transferErrorBox.hidden = false;
-      transferErrorBox.textContent = "Nominal melebihi sisa limit harian transaksi Anda.";
+      transferErrorBox.textContent =
+        "Nominal melebihi sisa limit harian transaksi Anda.";
       return;
     }
 
     transferErrorBox.hidden = true;
 
     document.getElementById("confRecipientName").textContent = verifiedName;
-    document.getElementById("confBankAcc").textContent = `${targetBankSelect.value} — ${rawAcc}`;
-    document.getElementById("confNominal").textContent = formatRupiah(selectedNominal);
+    document.getElementById("confBankAcc").textContent =
+      `${targetBankSelect.value} — ${rawAcc}`;
+    document.getElementById("confNominal").textContent =
+      formatRupiah(selectedNominal);
     document.getElementById("confFee").textContent = formatRupiah(adminFee);
-    document.getElementById("confNote").textContent = transferNoteInput.value.trim() || "-";
+    document.getElementById("confNote").textContent =
+      transferNoteInput.value.trim() || "-";
     document.getElementById("confTotal").textContent = formatRupiah(totalDebit);
 
     confirmModal.hidden = false;
@@ -520,7 +549,10 @@ if (transferForm) {
     state.dailyLimit[transferMode] -= selectedNominal;
 
     // Simpan ke riwayat transaksi & notifikasi
-    const nowLabel = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    const nowLabel = new Date().toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     state.transactions.unshift({
       id: "TRX-" + Date.now(),
       type: "Transfer Dana",
@@ -546,10 +578,209 @@ if (transferForm) {
     syncHeaderBalanceUI();
 
     confirmModal.hidden = true;
-    alert(`Transfer sebesar ${formatRupiah(selectedNominal)} ke ${verifiedName} berhasil! Saldo dan notifikasi Anda telah diperbarui.`);
+    alert(
+      `Transfer sebesar ${formatRupiah(selectedNominal)} ke ${verifiedName} berhasil! Saldo dan notifikasi Anda telah diperbarui.`,
+    );
   });
 
   // Inisialisasi awal saat halaman dibuka
   refreshSourceOptions();
   updateTransferCalculations();
+}
+// ================= 9. LOGIKA DINAMIS PEMBAYARAN TAGIHAN =================
+const billPaymentForm = document.getElementById("billPaymentForm");
+
+if (billPaymentForm) {
+  const billPresets = {
+    pln: {
+      serviceName: "Tagihan Listrik PLN Pascabayar",
+      defaultId: "541209876543",
+      customer: "BUDI SANTOSO",
+      period: "November 2026",
+      amount: 245000,
+    },
+    pdam: {
+      serviceName: "Tagihan Air Bersih PDAM Tirta Musi",
+      defaultId: "1100984512",
+      customer: "RIANDIKA RAHMAT APRIAJI",
+      period: "November 2026",
+      amount: 118500,
+    },
+    bpjs: {
+      serviceName: "Iuran BPJS Kesehatan Keluarga",
+      defaultId: "0001482930192",
+      customer: "SITI FATIMAH",
+      period: "November 2026",
+      amount: 150000,
+    },
+    wifi: {
+      serviceName: "Tagihan Internet IndiHome Fiber 50 Mbps",
+      defaultId: "122409182736",
+      customer: "SILVI ANGGRAINI",
+      period: "November 2026",
+      amount: 335000,
+    },
+    pulsa: {
+      serviceName: "Paket Data & Pulsa Pascabayar Telkomsel",
+      defaultId: "081278901234",
+      customer: "JENI SAFITRI",
+      period: "November 2026",
+      amount: 100000,
+    },
+    paylater: {
+      serviceName: "Cicilan Samudana PayLater",
+      defaultId: "99081234567",
+      customer: "HAZIRAH PUTRI",
+      period: "November 2026",
+      amount: 420000,
+    },
+  };
+
+  let activeBillCategory = "pln";
+  let currentBillData = { ...billPresets.pln };
+
+  const billActiveBalance = document.getElementById("billActiveBalance");
+  const customerIdInput = document.getElementById("customerIdInput");
+  const checkBillBtn = document.getElementById("checkBillBtn");
+  const billServiceType = document.getElementById("billServiceType");
+  const billCustomerName = document.getElementById("billCustomerName");
+  const billPeriod = document.getElementById("billPeriod");
+  const billNominal = document.getElementById("billNominal");
+  const billTotalPayment = document.getElementById("billTotalPayment");
+  const billErrorBox = document.getElementById("billErrorBox");
+
+  function syncBillBalance() {
+    const state = loadSamudanaState();
+    billActiveBalance.textContent = formatRupiah(state.accounts.utama.balance);
+  }
+
+  function renderBillDetails() {
+    billServiceType.textContent = currentBillData.serviceName;
+    billCustomerName.textContent = currentBillData.customer;
+    billPeriod.textContent = currentBillData.period;
+    billNominal.textContent = formatRupiah(currentBillData.amount);
+    billTotalPayment.textContent = formatRupiah(currentBillData.amount);
+  }
+
+  // Ganti Kategori Tagihan
+  document.querySelectorAll(".bill-cat-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll(".bill-cat-card").forEach((c) => {
+        c.classList.remove("is-active");
+        c.setAttribute("aria-checked", "false");
+      });
+      card.classList.add("is-active");
+      card.setAttribute("aria-checked", "true");
+
+      activeBillCategory = card.dataset.category;
+      const preset = billPresets[activeBillCategory];
+      currentBillData = { ...preset };
+      customerIdInput.value = preset.defaultId;
+      billErrorBox.hidden = true;
+      renderBillDetails();
+    });
+  });
+
+  // Tombol Cek Tagihan
+  checkBillBtn.addEventListener("click", () => {
+    const cleanId = customerIdInput.value.replace(/\D/g, "");
+    if (cleanId.length < 4) {
+      billErrorBox.hidden = false;
+      billErrorBox.textContent = "Nomor Pelanggan / ID Tagihan minimal 4 digit angka.";
+      return;
+    }
+
+    billErrorBox.hidden = true;
+    const preset = billPresets[activeBillCategory];
+
+    // Variasi nominal & nama otomatis jika ID diubah dari default
+    if (cleanId !== preset.defaultId) {
+      const sampleNames = ["RIANDIKA RAHMAT APRIAJI", "SILVI ANGGRAINI", "SITI FATIMAH", "JENI SAFITRI", "HAZIRAH PUTRI"];
+      const lastDigit = Number(cleanId.slice(-1));
+      const dynamicAmount = 75000 + (Number(cleanId.slice(-3)) % 15) * 25000;
+      currentBillData = {
+        serviceName: preset.serviceName,
+        customer: sampleNames[lastDigit % sampleNames.length],
+        period: "November 2026",
+        amount: dynamicAmount,
+      };
+    } else {
+      currentBillData = { ...preset };
+    }
+
+    renderBillDetails();
+  });
+
+  // Modal Konfirmasi Pembayaran Tagihan
+  const confirmBillModal = document.getElementById("confirmBillModal");
+  const cancelBillConfirmBtn = document.getElementById("cancelBillConfirmBtn");
+  const executeBillPaymentBtn = document.getElementById("executeBillPaymentBtn");
+
+  billPaymentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const state = loadSamudanaState();
+    const cleanId = customerIdInput.value.replace(/\D/g, "");
+
+    if (cleanId.length < 4) {
+      billErrorBox.hidden = false;
+      billErrorBox.textContent = "Masukkan Nomor Pelanggan / ID Tagihan yang valid.";
+      return;
+    }
+
+    if (currentBillData.amount > state.accounts.utama.balance) {
+      billErrorBox.hidden = false;
+      billErrorBox.textContent = "Saldo Tabungan Samudana Utama tidak mencukupi untuk pembayaran ini.";
+      return;
+    }
+
+    billErrorBox.hidden = true;
+    document.getElementById("confBillService").textContent = currentBillData.serviceName;
+    document.getElementById("confBillId").textContent = cleanId;
+    document.getElementById("confBillCustomer").textContent = currentBillData.customer;
+    document.getElementById("confBillPeriod").textContent = currentBillData.period;
+    document.getElementById("confBillTotal").textContent = formatRupiah(currentBillData.amount);
+
+    confirmBillModal.hidden = false;
+  });
+
+  cancelBillConfirmBtn.addEventListener("click", () => {
+    confirmBillModal.hidden = true;
+  });
+
+  executeBillPaymentBtn.addEventListener("click", () => {
+    const state = loadSamudanaState();
+    const cleanId = customerIdInput.value.replace(/\D/g, "");
+
+    state.accounts.utama.balance -= currentBillData.amount;
+
+    const nowLabel = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    state.transactions.unshift({
+      id: "BILL-" + Date.now(),
+      type: "Pembayaran Tagihan",
+      title: `${currentBillData.serviceName} (${cleanId})`,
+      account: state.accounts.utama.name,
+      amount: -currentBillData.amount,
+      note: `a.n. ${currentBillData.customer} • ${currentBillData.period}`,
+      date: `Hari ini, ${nowLabel}`,
+      status: "Berhasil",
+    });
+
+    state.notifications.unshift({
+      id: "NOTIF-" + Date.now(),
+      title: "Pembayaran Tagihan Berhasil",
+      message: `${currentBillData.serviceName} sebesar ${formatRupiah(currentBillData.amount)} telah lunas.`,
+      time: `Baru saja (${nowLabel})`,
+      unread: true,
+    });
+
+    saveSamudanaState(state);
+    syncBillBalance();
+    syncHeaderBalanceUI();
+
+    confirmBillModal.hidden = true;
+    alert(`Pembayaran ${currentBillData.serviceName} sebesar ${formatRupiah(currentBillData.amount)} berhasil!`);
+  });
+
+  syncBillBalance();
+  renderBillDetails();
 }

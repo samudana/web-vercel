@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran Tagihan — Bank Samudana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="layanan-digital.css" />
+</head>
+<body>
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Beranda Bank Samudana">
+        <img
+          src="assets/logo-samudana.png"
+          alt="Logo Samudana"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="brand-fallback" style="display: none;">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4" stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1" stroke="#0060AB" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">samudana</span>
+          <span class="brand-sub">tempat kita bermuara</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="simpanan.html" class="nav-link">Simpanan</a>
+        <a href="index.html#kredit" class="nav-link">Kredit</a>
+
+        <!-- Dropdown Layanan Digital -->
+        <div class="nav-dropdown" id="digitalDropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-toggle is-active"
+            id="digitalDropdownBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <span>Layanan Digital</span>
+            <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" id="digitalDropdownMenu" role="menu">
+            <a href="transfer-dana.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">⇄</span>
+              <span>
+                <strong>Transfer Dana</strong>
+                <small>Sesama Samudana &amp; BI-FAST</small>
+              </span>
+            </a>
+            <a href="pembayaran-tagihan.html" class="dropdown-item is-current" role="menuitem">
+              <span class="dd-icon">🧾</span>
+              <span>
+                <strong>Pembayaran Tagihan</strong>
+                <small>Listrik, Air, Internet &amp; BPJS</small>
+              </span>
+            </a>
+            <a href="qris.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">⊞</span>
+              <span>
+                <strong>QRIS</strong>
+                <small>Scan &amp; Bayar Instan</small>
+              </span>
+            </a>
+            <a href="topup-ewallet.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">💳</span>
+              <span>
+                <strong>Top Up E-Wallet</strong>
+                <small>GoPay, OVO, DANA, ShopeePay</small>
+              </span>
+            </a>
+            <a href="riwayat-transaksi.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">↺</span>
+              <span>
+                <strong>Riwayat Transaksi</strong>
+                <small>Mutasi &amp; Bukti Transaksi</small>
+              </span>
+            </a>
+            <a href="notifikasi-bantuan.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon">💬</span>
+              <span>
+                <strong>Notifikasi dan Bantuan</strong>
+                <small>Pusat Info &amp; Asisten SAVI</small>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <a href="index.html#tentang-kami" class="nav-link">Tentang Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="notifikasi-bantuan.html" class="icon-btn" aria-label="Bantuan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M9.5 9.2a2.6 2.6 0 0 1 5 0.9c0 1.8-2.5 2.3-2.5 3.9"></path>
+            <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+
+        <a href="notifikasi-bantuan.html" class="icon-btn has-notif" aria-label="Notifikasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" id="headerNotifDot"></span>
+        </a>
+
+        <span class="header-divider" aria-hidden="true"></span>
+
+        <div class="user-pill">
+          <div class="user-info">
+            <span class="user-greeting">Halo, Nasabah</span>
+            <span class="user-balance" id="headerUserBalance">Saldo: Rp 12.500.000</span>
+          </div>
+          <div class="user-avatar">
+            <img
+              src="assets/avatar-nasabah.jpg"
+              alt="Foto Profil Nasabah"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="avatar-fallback" style="display: none;">AP</span>
+          </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ld-main">
+    <div class="container ld-container">
+      <!-- Breadcrumb -->
+      <nav class="ld-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>›</span>
+        <a href="transfer-dana.html">Layanan Digital</a>
+        <span>›</span>
+        <strong>Pembayaran Tagihan</strong>
+      </nav>
+
+      <!-- Bar Rekening Sumber & Saldo Aktif -->
+      <section class="bill-source-bar" aria-label="Rekening Sumber Pembayaran">
+        <div class="summary-col">
+          <div class="summary-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0060AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="summary-kicker">REKENING SUMBER</span>
+            <strong class="summary-account-name">Tabungan Samudana Utama (8801-2938-4756)</strong>
+          </div>
+        </div>
+
+        <div class="bill-balance-col">
+          <span class="summary-kicker">SALDO AKTIF</span>
+          <strong class="summary-balance" id="billActiveBalance">Rp 12.500.000</strong>
+        </div>
+      </section>
+
+      <!-- Kartu Utama Pembayaran Tagihan -->
+      <section class="transfer-card" aria-labelledby="billHeading">
+        <div class="transfer-card-head">
+          <div>
+            <h1 id="billHeading">Pembayaran Tagihan</h1>
+            <p>Pilih kategori layanan dan masukkan nomor pelanggan Anda dengan mudah.</p>
+          </div>
+
+          <span class="free-admin-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>BEBAS BIAYA ADMIN (RP 0)</span>
+          </span>
+        </div>
+
+        <form id="billPaymentForm" class="transfer-form">
+          <!-- Grid 6 Kategori Tagihan -->
+          <div class="tf-field">
+            <div class="tf-label-row">
+              <label>Pilih Kategori Tagihan</label>
+            </div>
+
+            <div class="bill-category-grid" id="billCategoryGrid" role="radiogroup" aria-label="Kategori Tagihan">
+              <button type="button" class="bill-cat-card is-active" data-category="pln" aria-checked="true">
+                <span class="cat-check-badge" aria-hidden="true">✓</span>
+                <span class="bill-cat-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </span>
+                <strong>Listrik (PLN)</strong>
+                <small>Pascabayar &amp; Token</small>
+              </button>
+
+              <button type="button" class="bill-cat-card" data-category="pdam" aria-checked="false">
+                <span class="cat-check-badge" aria-hidden="true">✓</span>
+                <span class="bill-cat-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                </span>
+                <strong>Air (PDAM)</strong>
+                <small>Tagihan Air Bersih</small>
+              </button>
+
+              <button type="button" class="bill-cat-card" data-category="bpjs" aria-checked="false">
+                <span class="cat-check-badge" aria-hidden="true">✓</span>
+                <span class="bill-cat-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <line x1="12" y1="8" x2="12" y2="14"></line>
+                    <line x1="9" y1="11" x2="15" y2="11"></line>
+                  </svg>
+                </span>
+                <strong>BPJS</strong>
+                <small>Kesehatan &amp; TK</small>
+              </button>
+
+              <button type="button" class="bill-cat-card" data-category="wifi" aria-checked="false">
+                <span class="cat-check-badge" aria-hidden="true">✓</span>
+                <span class="bill-cat-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                  </svg>
+                </span>
+                <strong>WiFi &amp; TV</strong>
+                <small>Internet &amp; Kabel</small>
+              </button>
+
+              <button type="button" class="bill-cat-card" data-category="pulsa" aria-checked="false">
+                <span class="cat-check-badge" aria-hidden="true">✓</span>
+                <span class="bill-cat-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                </span>
+                <strong>Pulsa &amp; Paket Data</strong>
+                <small>Semua Operator</small>
+              </button>
+
+              <button type="button" class="bill-cat-card" data-category="paylater" aria-checked="false">
+                <span class="cat-check-badge" aria-hidden="true">✓</span>
+                <span class="bill-cat-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                </span>
+                <strong>PayLater</strong>
+                <small>Cicilan &amp; Tagihan</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Nomor Pelanggan / ID Tagihan -->
+          <div class="tf-field">
+            <div class="tf-label-row">
+              <label for="customerIdInput">Nomor Pelanggan / ID Tagihan</label>
+            </div>
+
+            <div class="bill-id-input-group">
+              <span class="hash-prefix" aria-hidden="true">#</span>
+              <input
+                type="text"
+                id="customerIdInput"
+                inputmode="numeric"
+                maxlength="18"
+                value="541209876543"
+                placeholder="Masukkan Nomor Pelanggan / ID Tagihan"
+                required
+              />
+              <button type="button" class="btn-cek-tagihan" id="checkBillBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>Cek Tagihan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kotak Rincian Tagihan -->
+          <div class="bill-details-card" id="billDetailsCard">
+            <div class="bill-details-head">
+              <div class="bill-details-title">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0060AB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+                <h3>Rincian Tagihan</h3>
+              </div>
+              <span class="verified-chip">TERVERIFIKASI</span>
+            </div>
+
+            <div class="bill-rows">
+              <div class="bill-row">
+                <span>Jenis Layanan</span>
+                <strong id="billServiceType">Tagihan Listrik PLN Pascabayar</strong>
+              </div>
+              <div class="bill-row">
+                <span>Nama Pelanggan</span>
+                <strong id="billCustomerName">BUDI SANTOSO</strong>
+              </div>
+              <div class="bill-row">
+                <span>Periode Tagihan</span>
+                <strong id="billPeriod">November 2026</strong>
+              </div>
+              <div class="bill-row">
+                <span>Nominal Tagihan</span>
+                <strong id="billNominal">Rp 245.000</strong>
+              </div>
+              <div class="bill-row">
+                <span>Biaya Admin</span>
+                <strong class="text-teal-free" id="billAdminFee">Rp 0 (Gratis)</strong>
+              </div>
+            </div>
+
+            <div class="bill-total-box">
+              <span>Total Pembayaran</span>
+              <strong id="billTotalPayment">Rp 245.000</strong>
+            </div>
+          </div>
+
+          <div id="billErrorBox" class="tf-error-alert" role="alert" hidden></div>
+
+          <button type="submit" class="tf-submit-btn">
+            <span>Lanjutkan Pembayaran</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= MODAL KONFIRMASI PEMBAYARAN TAGIHAN ================= -->
+  <div class="detail-modal-backdrop" id="confirmBillModal" hidden>
+    <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmBillTitle">
+      <div class="confirm-head">
+        <span class="kanal-pill">KONFIRMASI TAGIHAN</span>
+        <h3 id="confirmBillTitle">Konfirmasi Pembayaran Tagihan</h3>
+        <p>Pastikan nomor pelanggan dan nominal tagihan sudah sesuai sebelum diproses.</p>
+      </div>
+
+      <div class="confirm-summary-list">
+        <div class="confirm-row">
+          <span>Jenis Layanan</span>
+          <strong id="confBillService">Tagihan Listrik PLN Pascabayar</strong>
+        </div>
+        <div class="confirm-row">
+          <span>ID Pelanggan</span>
+          <strong id="confBillId">541209876543</strong>
+        </div>
+        <div class="confirm-row">
+          <span>Nama Pelanggan</span>
+          <strong id="confBillCustomer">BUDI SANTOSO</strong>
+        </div>
+        <div class="confirm-row">
+          <span>Periode</span>
+          <strong id="confBillPeriod">November 2026</strong>
+        </div>
+        <div class="confirm-row">
+          <span>Biaya Admin</span>
+          <strong class="text-teal-free">Rp 0 (Gratis)</strong>
+        </div>
+        <div class="confirm-row confirm-total">
+          <span>Total Pembayaran</span>
+          <strong id="confBillTotal">Rp 245.000</strong>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <button type="button" class="btn-cancel-confirm" id="cancelBillConfirmBtn">Batal</button>
+        <button type="button" class="btn-exec-transfer" id="executeBillPaymentBtn">Bayar Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand">
+            <img
+              src="assets/logo-samudana.png"
+              alt="Logo Samudana"
+              class="brand-logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="brand-fallback" style="display: none;">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4" stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1" stroke="#0060AB" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">samudana</span>
+              <span class="brand-sub">tempat kita bermuara</span>
+            </span>
+          </a>
+
+          <p class="footer-about">
+            Membangun ketahanan finansial masa depan Indonesia dengan layanan perbankan digital terdepan, tepercaya, dan berorientasi pada kemajuan seluruh lapisan masyarakat dan pelaku usaha.
+          </p>
+
+          <p class="footer-hotline">
+            <span>Hubungi Kami:</span>
+            <strong>1500-888</strong>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Produk &amp; Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="simpanan.html">Tabungan Pelajar</a></li>
+            <li><a href="simpanan.html">Tabungan Masyarakat</a></li>
+            <li><a href="simpanan.html">Giro Samudana</a></li>
+            <li><a href="simpanan.html">Deposito Samudana</a></li>
+            <li><a href="index.html#kredit">Kredit Usaha Rakyat (KUR)</a></li>
+            <li><a href="index.html#kredit">Kredit Tanpa Agunan (KTA)</a></li>
+            <li><a href="index.html#kredit">Kredit Kendaraan Bermotor (KKB)</a></li>
+            <li><a href="index.html#kredit">Kredit Modal Kerja (KMK)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Layanan Digital</h4>
+          <ul class="footer-links">
+            <li><a href="transfer-dana.html">Transfer Dana</a></li>
+            <li><a href="pembayaran-tagihan.html">Pembayaran Tagihan</a></li>
+            <li><a href="qris.html">QRIS Pembayaran Cepat</a></li>
+            <li><a href="topup-ewallet.html">Top Up E-Wallet</a></li>
+            <li><a href="riwayat-transaksi.html">Riwayat Transaksi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Pengawasan &amp; Regulasi</h4>
+          <p class="footer-reg-text">
+            PT Bank Samudana Indonesia Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK), serta merupakan peserta penjaminan Lembaga Penjamin Simpanan (LPS).
+          </p>
+
+          <div class="reg-badges">
+            <span class="reg-badge">OJK</span>
+            <span class="reg-badge">LPS</span>
+            <span class="reg-badge">PCI-DSS</span>
+            <span class="reg-badge">ISO 27001</span>
+          </div>
+
+          <div class="ssl-note">
+            Sistem keamanan berlapis terenkripsi 256-bit SSL untuk menjamin perlindungan menyeluruh setiap transaksi perbankan Anda.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 PT Bank Samudana Indonesia Tbk. Hak Cipta Dilindungi Undang-Undang.</span>
+        <div class="footer-legal-links">
+          <a href="#">Syarat &amp; Ketentuan</a>
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Keamanan Siber</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
