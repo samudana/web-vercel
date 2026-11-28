@@ -1709,3 +1709,46 @@ if (saviChatForm && saviMessagesBody) {
     });
   });
 }
+// ================= 14. INTERAKSI HALAMAN TENTANG KAMI =================
+const docDownloadBtns = document.querySelectorAll(".btn-doc-download");
+const downloadArchiveBtn = document.getElementById("downloadArchiveBtn");
+
+function triggerSummaryFileDownload(filename, title) {
+  const content = [
+    "PT BANK SAMUDANA INDONESIA TBK",
+    "Dokumen Publikasi Resmi & Keterbukaan Informasi",
+    "====================================================",
+    `Judul Dokumen : ${title}`,
+    "Status        : Terverifikasi & Diawasi oleh OJK dan LPS",
+    "Tahun Publikasi: 2025 / 2026",
+    "====================================================",
+    "Dokumen ini merupakan ringkasan resmi publikasi kinerja dan tata kelola perusahaan PT Bank Samudana Indonesia Tbk.",
+  ].join("\n");
+
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+if (docDownloadBtns.length > 0) {
+  docDownloadBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const docTitle = btn.dataset.docTitle || "Dokumen-Bank-Samudana";
+      const safeName = docTitle.replace(/[^a-zA-Z0-9]+/g, "-") + ".txt";
+      triggerSummaryFileDownload(safeName, docTitle);
+    });
+  });
+}
+
+if (downloadArchiveBtn) {
+  downloadArchiveBtn.addEventListener("click", () => {
+    triggerSummaryFileDownload(
+      "Arsip-Laporan-Perusahaan-Bank-Samudana.txt",
+      "Paket Arsip Laporan Tahunan, GCG Q4 & Piagam Komite Audit Bank Samudana"
+    );
+  });
+}
