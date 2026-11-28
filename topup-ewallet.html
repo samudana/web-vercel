@@ -1,508 +1,851 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top Up E-Wallet — Bank Samudana</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="layanan-digital.css" />
-</head>
-<body>
-  <!-- ================= HEADER / NAVBAR ================= -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Beranda Bank Samudana">
-        <img
-          src="assets/logo samudana.png"
-          alt="Logo Samudana"
-          class="brand-logo"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-        />
-        <span class="brand-fallback" style="display: none;">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <path d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4" stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1" stroke="#0060AB" stroke-width="2.6" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-title">samudana</span>
-          <span class="brand-sub">tempat kita bermuara</span>
-        </span>
-      </a>
-
-      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
-        <a href="index.html" class="nav-link">Beranda</a>
-        <a href="simpanan.html" class="nav-link">Simpanan</a>
-        <a href="index.html#kredit" class="nav-link">Kredit</a>
-
-        <!-- Dropdown Layanan Digital -->
-        <div class="nav-dropdown" id="digitalDropdown">
-          <button
-            type="button"
-            class="nav-link nav-dropdown-toggle is-active"
-            id="digitalDropdownBtn"
-            aria-expanded="false"
-            aria-haspopup="true"
-          >
-            <span>Layanan Digital</span>
-            <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top Up E-Wallet — Bank Samudana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="layanan-digital.css" />
+  </head>
+  <body>
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Beranda Bank Samudana">
+          <img
+            src="assets/logo samudana.png"
+            alt="Logo Samudana"
+            class="brand-logo"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <span class="brand-fallback" style="display: none">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 28 28"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4"
+                stroke="#F5B82E"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1"
+                stroke="#0060AB"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
             </svg>
-          </button>
-
-          <div class="nav-dropdown-menu" id="digitalDropdownMenu" role="menu">
-            <a href="transfer-dana.html" class="dropdown-item" role="menuitem">
-              <span class="dd-icon">⇄</span>
-              <span>
-                <strong>Transfer Dana</strong>
-                <small>Sesama Samudana &amp; BI-FAST</small>
-              </span>
-            </a>
-            <a href="pembayaran-tagihan.html" class="dropdown-item" role="menuitem">
-              <span class="dd-icon">🧾</span>
-              <span>
-                <strong>Pembayaran Tagihan</strong>
-                <small>Listrik, Air, Internet &amp; BPJS</small>
-              </span>
-            </a>
-            <a href="qris.html" class="dropdown-item" role="menuitem">
-              <span class="dd-icon">⊞</span>
-              <span>
-                <strong>QRIS</strong>
-                <small>Scan &amp; Bayar Instan</small>
-              </span>
-            </a>
-            <a href="topup-ewallet.html" class="dropdown-item is-current" role="menuitem">
-              <span class="dd-icon">💳</span>
-              <span>
-                <strong>Top Up E-Wallet</strong>
-                <small>GoPay, OVO, DANA, ShopeePay</small>
-              </span>
-            </a>
-            <a href="riwayat-transaksi.html" class="dropdown-item" role="menuitem">
-              <span class="dd-icon">↺</span>
-              <span>
-                <strong>Riwayat Transaksi</strong>
-                <small>Mutasi &amp; Bukti Transaksi</small>
-              </span>
-            </a>
-            <a href="notifikasi-bantuan.html" class="dropdown-item" role="menuitem">
-              <span class="dd-icon">💬</span>
-              <span>
-                <strong>Notifikasi dan Bantuan</strong>
-                <small>Pusat Info &amp; Asisten SAVI</small>
-              </span>
-            </a>
-          </div>
-        </div>
-
-        <a href="index.html#tentang-kami" class="nav-link">Tentang Kami</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="notifikasi-bantuan.html" class="icon-btn" aria-label="Bantuan">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9.5"></circle>
-            <path d="M9.5 9.2a2.6 2.6 0 0 1 5 0.9c0 1.8-2.5 2.3-2.5 3.9"></path>
-            <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"></circle>
-          </svg>
-        </a>
-
-        <a href="notifikasi-bantuan.html" class="icon-btn has-notif" aria-label="Notifikasi">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
-          <span class="notif-dot" id="headerNotifDot"></span>
-        </a>
-
-        <span class="header-divider" aria-hidden="true"></span>
-
-        <div class="user-pill">
-          <div class="user-info">
-            <span class="user-greeting">Halo, Nasabah</span>
-            <span class="user-balance" id="headerUserBalance">Saldo: Rp 12.500.000</span>
-          </div>
-          <div class="user-avatar">
-            <img
-              src="assets/avatar-nasabah.jpg"
-              alt="Foto Profil Nasabah"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-            />
-            <span class="avatar-fallback" style="display: none;">AP</span>
-          </div>
-        </div>
-
-        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="ld-main">
-    <div class="container ld-container">
-      <!-- Breadcrumb -->
-      <nav class="ld-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Beranda</a>
-        <span>›</span>
-        <a href="transfer-dana.html">Layanan Digital</a>
-        <span>›</span>
-        <strong>Top Up E-Wallet</strong>
-      </nav>
-
-      <!-- Bar Rekening Sumber -->
-      <section class="bill-source-bar" aria-label="Rekening Sumber Top Up">
-        <div class="summary-col">
-          <div class="summary-icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0060AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
-              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
-            </svg>
-          </div>
-          <div>
-            <span class="summary-kicker">REKENING SUMBER</span>
-            <strong class="summary-account-name">Tabungan Samudana Utama (8801-2938-4756)</strong>
-          </div>
-        </div>
-
-        <div class="bill-balance-col">
-          <span class="summary-kicker">SALDO AKTIF TERSEDIA</span>
-          <strong class="summary-balance" id="ewalletActiveBalance">Rp 12.500.000</strong>
-        </div>
-      </section>
-
-      <!-- Kartu Utama Top Up E-Wallet -->
-      <section class="transfer-card" aria-labelledby="ewalletHeading">
-        <div class="transfer-card-head">
-          <div>
-            <h1 id="ewalletHeading">Top Up E-Wallet</h1>
-            <p>Isi ulang saldo dompet digital Anda secara instan dan aman 24/7 tanpa biaya tambahan.</p>
-          </div>
-
-          <span class="free-admin-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"></circle>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
-            <span>BEBAS BIAYA ADMIN (RP 0)</span>
           </span>
+          <span class="brand-text">
+            <span class="brand-title">samudana</span>
+            <span class="brand-sub">tempat kita bermuara</span>
+          </span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link">Beranda</a>
+          <a href="simpanan.html" class="nav-link">Simpanan</a>
+          <a href="index.html#kredit" class="nav-link">Kredit</a>
+
+          <!-- Dropdown Layanan Digital -->
+          <div class="nav-dropdown" id="digitalDropdown">
+            <button
+              type="button"
+              class="nav-link nav-dropdown-toggle is-active"
+              id="digitalDropdownBtn"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              <span>Layanan Digital</span>
+              <svg
+                class="dropdown-chevron"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="nav-dropdown-menu" id="digitalDropdownMenu" role="menu">
+              <a
+                href="transfer-dana.html"
+                class="dropdown-item"
+                role="menuitem"
+              >
+                <span class="dd-icon">
+                  <img
+                    src="assests/transfer.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                  />
+                </span>
+                <span>
+                  <strong>Transfer Dana</strong>
+                  <small>Sesama Samudana &amp; BI-FAST</small>
+                </span>
+              </a>
+              <a
+                href="pembayaran-tagihan.html"
+                class="dropdown-item"
+                role="menuitem"
+              >
+                  <span class="dd-icon">
+                  <img
+                    src="assests/tagihan.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                  />
+                </span>
+                <span>
+                  <strong>Pembayaran Tagihan</strong>
+                  <small>Listrik, Air, Internet &amp; BPJS</small>
+                </span>
+              </a>
+              <a href="qris.html" class="dropdown-item" role="menuitem">
+                  <span class="dd-icon">
+                  <img src="assests/qris.svg" alt="" width="18" height="18" />
+                </span>
+                <span>
+                  <strong>QRIS</strong>
+                  <small>Scan &amp; Bayar Instan</small>
+                </span>
+              </a>
+              <a
+                href="topup-ewallet.html"
+                class="dropdown-item is-current"
+                role="menuitem"
+              >
+                 <span class="dd-icon">
+                  <img
+                    src="assests/e-wallet.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                  />
+                </span>
+                <span>
+                  <strong>Top Up E-Wallet</strong>
+                  <small>GoPay, OVO, DANA, ShopeePay</small>
+                </span>
+              </a>
+              <a
+                href="riwayat-transaksi.html"
+                class="dropdown-item"
+                role="menuitem"
+              >
+                <span class="dd-icon">
+                  <img
+                    src="assests/riwayat.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                  />
+                </span>
+                <span>
+                  <strong>Riwayat Transaksi</strong>
+                  <small>Mutasi &amp; Bukti Transaksi</small>
+                </span>
+              </a>
+              <a
+                href="notifikasi-bantuan.html"
+                class="dropdown-item"
+                role="menuitem"
+              >
+                  <span class="dd-icon">
+                  <img
+                    src="assests/bantuan.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                  />
+                </span>
+                <span>
+                  <strong>Notifikasi dan Bantuan</strong>
+                  <small>Pusat Info &amp; Asisten SAVI</small>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <a href="index.html#tentang-kami" class="nav-link">Tentang Kami</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="notifikasi-bantuan.html"
+            class="icon-btn"
+            aria-label="Bantuan"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <path
+                d="M9.5 9.2a2.6 2.6 0 0 1 5 0.9c0 1.8-2.5 2.3-2.5 3.9"
+              ></path>
+              <circle
+                cx="12"
+                cy="17.2"
+                r="0.8"
+                fill="currentColor"
+                stroke="none"
+              ></circle>
+            </svg>
+          </a>
+
+          <a
+            href="notifikasi-bantuan.html"
+            class="icon-btn has-notif"
+            aria-label="Notifikasi"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-dot" id="headerNotifDot"></span>
+          </a>
+
+          <span class="header-divider" aria-hidden="true"></span>
+
+          <div class="user-pill">
+            <div class="user-info">
+              <span class="user-greeting">Halo, Nasabah</span>
+              <span class="user-balance" id="headerUserBalance"
+                >Saldo: Rp 12.500.000</span
+              >
+            </div>
+            <div class="user-avatar">
+              <img
+                src="assets/avatar-nasabah.jpg"
+                alt="Foto Profil Nasabah"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'grid';
+                "
+              />
+              <span class="avatar-fallback" style="display: none">AP</span>
+            </div>
+          </div>
+
+          <button
+            class="mobile-toggle"
+            id="mobileToggle"
+            type="button"
+            aria-label="Buka Menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
+      </div>
+    </header>
 
-        <form id="ewalletForm" class="transfer-form">
-          <!-- Grid 4 Dompet Digital -->
-          <div class="tf-field">
-            <div class="tf-label-row">
-              <label>PILIH DOMPET DIGITAL</label>
-            </div>
+    <main class="ld-main">
+      <div class="container ld-container">
+        <!-- Breadcrumb -->
+        <nav class="ld-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>›</span>
+          <a href="transfer-dana.html">Layanan Digital</a>
+          <span>›</span>
+          <strong>Top Up E-Wallet</strong>
+        </nav>
 
-            <div class="ewallet-grid" id="ewalletGrid" role="radiogroup" aria-label="Pilih Dompet Digital">
-              <button type="button" class="ewallet-card is-active" data-provider="DANA" aria-checked="true">
-                <span class="cat-check-badge" aria-hidden="true">✓</span>
-                <span class="ewallet-letter">D</span>
-                <strong>DANA</strong>
-                <small class="ewallet-status">Terhubung Instan</small>
-              </button>
-
-              <button type="button" class="ewallet-card" data-provider="ShopeePay" aria-checked="false">
-                <span class="cat-check-badge" aria-hidden="true">✓</span>
-                <span class="ewallet-letter">S</span>
-                <strong>ShopeePay</strong>
-                <small class="ewallet-status">Tersedia</small>
-              </button>
-
-              <button type="button" class="ewallet-card" data-provider="GoPay" aria-checked="false">
-                <span class="cat-check-badge" aria-hidden="true">✓</span>
-                <span class="ewallet-letter">G</span>
-                <strong>GoPay</strong>
-                <small class="ewallet-status">Tersedia</small>
-              </button>
-
-              <button type="button" class="ewallet-card" data-provider="OVO" aria-checked="false">
-                <span class="cat-check-badge" aria-hidden="true">✓</span>
-                <span class="ewallet-letter">O</span>
-                <strong>OVO</strong>
-                <small class="ewallet-status">Tersedia</small>
-              </button>
-            </div>
-          </div>
-
-          <!-- Nomor Ponsel / ID Akun -->
-          <div class="tf-field">
-            <div class="tf-label-row">
-              <label for="ewalletPhoneInput" id="ewalletPhoneLabel">Nomor Ponsel / ID Akun DANA</label>
-              <button type="button" class="fav-contact-btn" id="openFavoriteContactBtn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-                <span>Daftar Kontak Favorit</span>
-              </button>
-            </div>
-
-            <!-- Panel Kontak Favorit (Toggle) -->
-            <div class="fav-contact-drawer" id="favContactDrawer" hidden>
-              <button type="button" class="fav-chip" data-phone="0812-3456-7890" data-owner="JENNY AL ZAIRO">
-                <strong>JENNY AL ZAIRO</strong> • 0812-3456-7890
-              </button>
-              <button type="button" class="fav-chip" data-phone="0813-7788-1122" data-owner="RIANDIKA RAHMAT">
-                <strong>RIANDIKA RAHMAT</strong> • 0813-7788-1122
-              </button>
-              <button type="button" class="fav-chip" data-phone="0852-6611-3344" data-owner="SITI FATIMAH">
-                <strong>SITI FATIMAH</strong> • 0852-6611-3344
-              </button>
-            </div>
-
-            <div class="ewallet-phone-box">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        <!-- Bar Rekening Sumber -->
+        <section class="bill-source-bar" aria-label="Rekening Sumber Top Up">
+          <div class="summary-col">
+            <div class="summary-icon-box">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#0060AB"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+                ></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
               </svg>
-              <input
-                type="tel"
-                id="ewalletPhoneInput"
-                maxlength="16"
-                value="0812-3456-7890"
-                placeholder="08xx-xxxx-xxxx"
-                required
-              />
+            </div>
+            <div>
+              <span class="summary-kicker">REKENING SUMBER</span>
+              <strong class="summary-account-name"
+                >Tabungan Samudana Utama (8801-2938-4756)</strong
+              >
+            </div>
+          </div>
+
+          <div class="bill-balance-col">
+            <span class="summary-kicker">SALDO AKTIF TERSEDIA</span>
+            <strong class="summary-balance" id="ewalletActiveBalance"
+              >Rp 12.500.000</strong
+            >
+          </div>
+        </section>
+
+        <!-- Kartu Utama Top Up E-Wallet -->
+        <section class="transfer-card" aria-labelledby="ewalletHeading">
+          <div class="transfer-card-head">
+            <div>
+              <h1 id="ewalletHeading">Top Up E-Wallet</h1>
+              <p>
+                Isi ulang saldo dompet digital Anda secara instan dan aman 24/7
+                tanpa biaya tambahan.
+              </p>
             </div>
 
-            <div class="verified-recipient-pill">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0060AB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+            <span class="free-admin-pill">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="m9 12 2 2 4-4"></path>
               </svg>
-              <span>a.n. <strong id="ewalletOwnerName">JENNY AL ZAIRO</strong> (Akun Terverifikasi)</span>
-            </div>
+              <span>BEBAS BIAYA ADMIN (RP 0)</span>
+            </span>
           </div>
 
-          <!-- Nominal Top Up Cepat & Bebas -->
-          <div class="tf-field">
-            <div class="tf-label-row">
-              <label>NOMINAL TOP UP CEPAT</label>
-            </div>
+          <form id="ewalletForm" class="transfer-form">
+            <!-- Grid 4 Dompet Digital -->
+            <div class="tf-field">
+              <div class="tf-label-row">
+                <label>PILIH DOMPET DIGITAL</label>
+              </div>
 
-            <div class="ewallet-quick-grid">
-              <button type="button" class="ewallet-nominal-chip" data-nominal="20000">Rp 20.000</button>
-              <button type="button" class="ewallet-nominal-chip" data-nominal="50000">Rp 50.000</button>
-              <button type="button" class="ewallet-nominal-chip is-selected" data-nominal="100000">Rp 100.000</button>
-              <button type="button" class="ewallet-nominal-chip" data-nominal="200000">Rp 200.000</button>
-            </div>
+              <div
+                class="ewallet-grid"
+                id="ewalletGrid"
+                role="radiogroup"
+                aria-label="Pilih Dompet Digital"
+              >
+                <button
+                  type="button"
+                  class="ewallet-card is-active"
+                  data-provider="DANA"
+                  aria-checked="true"
+                >
+                  <span class="cat-check-badge" aria-hidden="true">✓</span>
+                  <span class="ewallet-letter">D</span>
+                  <strong>DANA</strong>
+                  <small class="ewallet-status">Terhubung Instan</small>
+                </button>
 
-            <label for="ewalletAmountInput" class="sub-input-label">Atau Masukkan Nominal Bebas</label>
-            <div class="amount-hero-box">
-              <span class="amount-rp">Rp</span>
-              <input
-                type="text"
-                id="ewalletAmountInput"
-                inputmode="numeric"
-                value="100.000"
-                aria-label="Nominal Top Up E-Wallet"
-                required
-              />
-              <span class="edit-pencil-icon" aria-hidden="true">✎</span>
-            </div>
+                <button
+                  type="button"
+                  class="ewallet-card"
+                  data-provider="ShopeePay"
+                  aria-checked="false"
+                >
+                  <span class="cat-check-badge" aria-hidden="true">✓</span>
+                  <span class="ewallet-letter">S</span>
+                  <strong>ShopeePay</strong>
+                  <small class="ewallet-status">Tersedia</small>
+                </button>
 
-            <p class="tf-helper-text">Min. Rp 10.000 • Maks. Rp 10.000.000 / transaksi</p>
-          </div>
+                <button
+                  type="button"
+                  class="ewallet-card"
+                  data-provider="GoPay"
+                  aria-checked="false"
+                >
+                  <span class="cat-check-badge" aria-hidden="true">✓</span>
+                  <span class="ewallet-letter">G</span>
+                  <strong>GoPay</strong>
+                  <small class="ewallet-status">Tersedia</small>
+                </button>
 
-          <!-- Banner Total Potong Saldo -->
-          <div class="total-debit-banner">
-            <div class="qris-fee-col">
-              <div class="qris-fee-icon">🧾</div>
-              <div>
-                <span class="debit-kicker">Biaya Layanan Admin</span>
-                <strong class="text-teal-free">Rp 0 (Bebas Biaya Admin)</strong>
+                <button
+                  type="button"
+                  class="ewallet-card"
+                  data-provider="OVO"
+                  aria-checked="false"
+                >
+                  <span class="cat-check-badge" aria-hidden="true">✓</span>
+                  <span class="ewallet-letter">O</span>
+                  <strong>OVO</strong>
+                  <small class="ewallet-status">Tersedia</small>
+                </button>
               </div>
             </div>
 
-            <div class="debit-total-col">
-              <span class="debit-kicker">TOTAL POTONG SALDO</span>
-              <strong class="debit-total-value" id="ewalletTotalText">Rp 100.000</strong>
+            <!-- Nomor Ponsel / ID Akun -->
+            <div class="tf-field">
+              <div class="tf-label-row">
+                <label for="ewalletPhoneInput" id="ewalletPhoneLabel"
+                  >Nomor Ponsel / ID Akun DANA</label
+                >
+                <button
+                  type="button"
+                  class="fav-contact-btn"
+                  id="openFavoriteContactBtn"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span>Daftar Kontak Favorit</span>
+                </button>
+              </div>
+
+              <!-- Panel Kontak Favorit (Toggle) -->
+              <div class="fav-contact-drawer" id="favContactDrawer" hidden>
+                <button
+                  type="button"
+                  class="fav-chip"
+                  data-phone="0812-3456-7890"
+                  data-owner="JENNY AL ZAIRO"
+                >
+                  <strong>JENNY AL ZAIRO</strong> • 0812-3456-7890
+                </button>
+                <button
+                  type="button"
+                  class="fav-chip"
+                  data-phone="0813-7788-1122"
+                  data-owner="RIANDIKA RAHMAT"
+                >
+                  <strong>RIANDIKA RAHMAT</strong> • 0813-7788-1122
+                </button>
+                <button
+                  type="button"
+                  class="fav-chip"
+                  data-phone="0852-6611-3344"
+                  data-owner="SITI FATIMAH"
+                >
+                  <strong>SITI FATIMAH</strong> • 0852-6611-3344
+                </button>
+              </div>
+
+              <div class="ewallet-phone-box">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#64748B"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+                <input
+                  type="tel"
+                  id="ewalletPhoneInput"
+                  maxlength="16"
+                  value="0812-3456-7890"
+                  placeholder="08xx-xxxx-xxxx"
+                  required
+                />
+              </div>
+
+              <div class="verified-recipient-pill">
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#0060AB"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"
+                  ></path>
+                </svg>
+                <span
+                  >a.n.
+                  <strong id="ewalletOwnerName">JENNY AL ZAIRO</strong> (Akun
+                  Terverifikasi)</span
+                >
+              </div>
+            </div>
+
+            <!-- Nominal Top Up Cepat & Bebas -->
+            <div class="tf-field">
+              <div class="tf-label-row">
+                <label>NOMINAL TOP UP CEPAT</label>
+              </div>
+
+              <div class="ewallet-quick-grid">
+                <button
+                  type="button"
+                  class="ewallet-nominal-chip"
+                  data-nominal="20000"
+                >
+                  Rp 20.000
+                </button>
+                <button
+                  type="button"
+                  class="ewallet-nominal-chip"
+                  data-nominal="50000"
+                >
+                  Rp 50.000
+                </button>
+                <button
+                  type="button"
+                  class="ewallet-nominal-chip is-selected"
+                  data-nominal="100000"
+                >
+                  Rp 100.000
+                </button>
+                <button
+                  type="button"
+                  class="ewallet-nominal-chip"
+                  data-nominal="200000"
+                >
+                  Rp 200.000
+                </button>
+              </div>
+
+              <label for="ewalletAmountInput" class="sub-input-label"
+                >Atau Masukkan Nominal Bebas</label
+              >
+              <div class="amount-hero-box">
+                <span class="amount-rp">Rp</span>
+                <input
+                  type="text"
+                  id="ewalletAmountInput"
+                  inputmode="numeric"
+                  value="100.000"
+                  aria-label="Nominal Top Up E-Wallet"
+                  required
+                />
+                <span class="edit-pencil-icon" aria-hidden="true">✎</span>
+              </div>
+
+              <p class="tf-helper-text">
+                Min. Rp 10.000 • Maks. Rp 10.000.000 / transaksi
+              </p>
+            </div>
+
+            <!-- Banner Total Potong Saldo -->
+            <div class="total-debit-banner">
+              <div class="qris-fee-col">
+                <div class="qris-fee-icon">🧾</div>
+                <div>
+                  <span class="debit-kicker">Biaya Layanan Admin</span>
+                  <strong class="text-teal-free"
+                    >Rp 0 (Bebas Biaya Admin)</strong
+                  >
+                </div>
+              </div>
+
+              <div class="debit-total-col">
+                <span class="debit-kicker">TOTAL POTONG SALDO</span>
+                <strong class="debit-total-value" id="ewalletTotalText"
+                  >Rp 100.000</strong
+                >
+              </div>
+            </div>
+
+            <div
+              id="ewalletErrorBox"
+              class="tf-error-alert"
+              role="alert"
+              hidden
+            ></div>
+
+            <button type="submit" class="tf-submit-btn">
+              <span>Lanjutkan Top Up</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <div class="security-caption">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#64748B"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span
+                >Transaksi dilindungi enkripsi 256-bit dan otentikasi PIN / 2FA
+                Bank Samudana.</span
+              >
+            </div>
+          </form>
+        </section>
+
+        <!-- 3 Kartu Info Keamanan Bawah -->
+        <section
+          class="ld-trust-cards"
+          aria-label="Informasi Keamanan Top Up E-Wallet"
+        >
+          <article class="ld-trust-card">
+            <span class="trust-mini-icon">🛡</span>
+            <div>
+              <strong>Limit Harian E-Wallet</strong>
+              <p>
+                Maksimal Rp 20.000.000 per hari sesuai regulasi Bank Indonesia.
+              </p>
+            </div>
+          </article>
+
+          <article class="ld-trust-card">
+            <span class="trust-mini-icon">🔒</span>
+            <div>
+              <strong>Enkripsi End-to-End</strong>
+              <p>
+                Dilengkapi autentikasi PIN &amp; Biometrik sebelum saldo
+                terpotong.
+              </p>
+            </div>
+          </article>
+
+          <article class="ld-trust-card">
+            <span class="trust-mini-icon">🎧</span>
+            <div>
+              <strong>Bantuan 24/7</strong>
+              <p>Kendala top up? Hubungi Samudana Care 1500-888 bebas pulsa.</p>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= MODAL KONFIRMASI TOP UP E-WALLET ================= -->
+    <div class="detail-modal-backdrop" id="confirmEwalletModal" hidden>
+      <div
+        class="confirm-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmEwalletTitle"
+      >
+        <div class="confirm-head">
+          <span class="kanal-pill">KONFIRMASI TOP UP</span>
+          <h3 id="confirmEwalletTitle">Konfirmasi Top Up E-Wallet</h3>
+          <p>Pastikan nomor ponsel dan dompet digital tujuan sudah sesuai.</p>
+        </div>
+
+        <div class="confirm-summary-list">
+          <div class="confirm-row">
+            <span>Dompet Digital</span>
+            <strong id="confEwalletProvider">DANA</strong>
+          </div>
+          <div class="confirm-row">
+            <span>Nomor Tujuan</span>
+            <strong id="confEwalletPhone">0812-3456-7890</strong>
+          </div>
+          <div class="confirm-row">
+            <span>Nama Penerima</span>
+            <strong id="confEwalletOwner">JENNY AL ZAIRO</strong>
+          </div>
+          <div class="confirm-row">
+            <span>Biaya Admin</span>
+            <strong class="text-teal-free">Rp 0 (Gratis)</strong>
+          </div>
+          <div class="confirm-row confirm-total">
+            <span>Total Potong Saldo</span>
+            <strong id="confEwalletTotal">Rp 100.000</strong>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button
+            type="button"
+            class="btn-cancel-confirm"
+            id="cancelEwalletConfirmBtn"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            class="btn-exec-transfer"
+            id="executeEwalletBtn"
+          >
+            Top Up Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="index.html" class="brand">
+              <img
+                src="assets/logo-samudana.png"
+                alt="Logo Samudana"
+                class="brand-logo"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                "
+              />
+              <span class="brand-fallback" style="display: none">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4"
+                    stroke="#F5B82E"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1"
+                    stroke="#0060AB"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-title">samudana</span>
+                <span class="brand-sub">tempat kita bermuara</span>
+              </span>
+            </a>
+
+            <p class="footer-about">
+              Membangun ketahanan finansial masa depan Indonesia dengan layanan
+              perbankan digital terdepan, tepercaya, dan berorientasi pada
+              kemajuan seluruh lapisan masyarakat dan pelaku usaha.
+            </p>
+
+            <p class="footer-hotline">
+              <span>Hubungi Kami:</span>
+              <strong>1500-888</strong>
+            </p>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">Produk &amp; Layanan</h4>
+            <ul class="footer-links">
+              <li><a href="simpanan.html">Tabungan Pelajar</a></li>
+              <li><a href="simpanan.html">Tabungan Masyarakat</a></li>
+              <li><a href="simpanan.html">Giro Samudana</a></li>
+              <li><a href="simpanan.html">Deposito Samudana</a></li>
+              <li><a href="index.html#kredit">Kredit Usaha Rakyat (KUR)</a></li>
+              <li><a href="index.html#kredit">Kredit Tanpa Agunan (KTA)</a></li>
+              <li>
+                <a href="index.html#kredit">Kredit Kendaraan Bermotor (KKB)</a>
+              </li>
+              <li><a href="index.html#kredit">Kredit Modal Kerja (KMK)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">Layanan Digital</h4>
+            <ul class="footer-links">
+              <li><a href="transfer-dana.html">Transfer Dana</a></li>
+              <li><a href="pembayaran-tagihan.html">Pembayaran Tagihan</a></li>
+              <li><a href="qris.html">QRIS Pembayaran Cepat</a></li>
+              <li><a href="topup-ewallet.html">Top Up E-Wallet</a></li>
+              <li><a href="riwayat-transaksi.html">Riwayat Transaksi</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">Pengawasan &amp; Regulasi</h4>
+            <p class="footer-reg-text">
+              PT Bank Samudana Indonesia Tbk berizin dan diawasi oleh Otoritas
+              Jasa Keuangan (OJK), serta merupakan peserta penjaminan Lembaga
+              Penjamin Simpanan (LPS).
+            </p>
+
+            <div class="reg-badges">
+              <span class="reg-badge">OJK</span>
+              <span class="reg-badge">LPS</span>
+              <span class="reg-badge">PCI-DSS</span>
+              <span class="reg-badge">ISO 27001</span>
+            </div>
+
+            <div class="ssl-note">
+              Sistem keamanan berlapis terenkripsi 256-bit SSL untuk menjamin
+              perlindungan menyeluruh setiap transaksi perbankan Anda.
             </div>
           </div>
-
-          <div id="ewalletErrorBox" class="tf-error-alert" role="alert" hidden></div>
-
-          <button type="submit" class="tf-submit-btn">
-            <span>Lanjutkan Top Up</span>
-            <span aria-hidden="true">→</span>
-          </button>
-
-          <div class="security-caption">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span>Transaksi dilindungi enkripsi 256-bit dan otentikasi PIN / 2FA Bank Samudana.</span>
-          </div>
-        </form>
-      </section>
-
-      <!-- 3 Kartu Info Keamanan Bawah -->
-      <section class="ld-trust-cards" aria-label="Informasi Keamanan Top Up E-Wallet">
-        <article class="ld-trust-card">
-          <span class="trust-mini-icon">🛡</span>
-          <div>
-            <strong>Limit Harian E-Wallet</strong>
-            <p>Maksimal Rp 20.000.000 per hari sesuai regulasi Bank Indonesia.</p>
-          </div>
-        </article>
-
-        <article class="ld-trust-card">
-          <span class="trust-mini-icon">🔒</span>
-          <div>
-            <strong>Enkripsi End-to-End</strong>
-            <p>Dilengkapi autentikasi PIN &amp; Biometrik sebelum saldo terpotong.</p>
-          </div>
-        </article>
-
-        <article class="ld-trust-card">
-          <span class="trust-mini-icon">🎧</span>
-          <div>
-            <strong>Bantuan 24/7</strong>
-            <p>Kendala top up? Hubungi Samudana Care 1500-888 bebas pulsa.</p>
-          </div>
-        </article>
-      </section>
-    </div>
-  </main>
-
-  <!-- ================= MODAL KONFIRMASI TOP UP E-WALLET ================= -->
-  <div class="detail-modal-backdrop" id="confirmEwalletModal" hidden>
-    <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmEwalletTitle">
-      <div class="confirm-head">
-        <span class="kanal-pill">KONFIRMASI TOP UP</span>
-        <h3 id="confirmEwalletTitle">Konfirmasi Top Up E-Wallet</h3>
-        <p>Pastikan nomor ponsel dan dompet digital tujuan sudah sesuai.</p>
-      </div>
-
-      <div class="confirm-summary-list">
-        <div class="confirm-row">
-          <span>Dompet Digital</span>
-          <strong id="confEwalletProvider">DANA</strong>
-        </div>
-        <div class="confirm-row">
-          <span>Nomor Tujuan</span>
-          <strong id="confEwalletPhone">0812-3456-7890</strong>
-        </div>
-        <div class="confirm-row">
-          <span>Nama Penerima</span>
-          <strong id="confEwalletOwner">JENNY AL ZAIRO</strong>
-        </div>
-        <div class="confirm-row">
-          <span>Biaya Admin</span>
-          <strong class="text-teal-free">Rp 0 (Gratis)</strong>
-        </div>
-        <div class="confirm-row confirm-total">
-          <span>Total Potong Saldo</span>
-          <strong id="confEwalletTotal">Rp 100.000</strong>
-        </div>
-      </div>
-
-      <div class="confirm-actions">
-        <button type="button" class="btn-cancel-confirm" id="cancelEwalletConfirmBtn">Batal</button>
-        <button type="button" class="btn-exec-transfer" id="executeEwalletBtn">Top Up Sekarang</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <a href="index.html" class="brand">
-            <img
-              src="assets/logo-samudana.png"
-              alt="Logo Samudana"
-              class="brand-logo"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <span class="brand-fallback" style="display: none;">
-              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <path d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4" stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1" stroke="#0060AB" stroke-width="2.6" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="brand-text">
-              <span class="brand-title">samudana</span>
-              <span class="brand-sub">tempat kita bermuara</span>
-            </span>
-          </a>
-
-          <p class="footer-about">
-            Membangun ketahanan finansial masa depan Indonesia dengan layanan perbankan digital terdepan, tepercaya, dan berorientasi pada kemajuan seluruh lapisan masyarakat dan pelaku usaha.
-          </p>
-
-          <p class="footer-hotline">
-            <span>Hubungi Kami:</span>
-            <strong>1500-888</strong>
-          </p>
         </div>
 
-        <div>
-          <h4 class="footer-heading">Produk &amp; Layanan</h4>
-          <ul class="footer-links">
-            <li><a href="simpanan.html">Tabungan Pelajar</a></li>
-            <li><a href="simpanan.html">Tabungan Masyarakat</a></li>
-            <li><a href="simpanan.html">Giro Samudana</a></li>
-            <li><a href="simpanan.html">Deposito Samudana</a></li>
-            <li><a href="index.html#kredit">Kredit Usaha Rakyat (KUR)</a></li>
-            <li><a href="index.html#kredit">Kredit Tanpa Agunan (KTA)</a></li>
-            <li><a href="index.html#kredit">Kredit Kendaraan Bermotor (KKB)</a></li>
-            <li><a href="index.html#kredit">Kredit Modal Kerja (KMK)</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Layanan Digital</h4>
-          <ul class="footer-links">
-            <li><a href="transfer-dana.html">Transfer Dana</a></li>
-            <li><a href="pembayaran-tagihan.html">Pembayaran Tagihan</a></li>
-            <li><a href="qris.html">QRIS Pembayaran Cepat</a></li>
-            <li><a href="topup-ewallet.html">Top Up E-Wallet</a></li>
-            <li><a href="riwayat-transaksi.html">Riwayat Transaksi</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Pengawasan &amp; Regulasi</h4>
-          <p class="footer-reg-text">
-            PT Bank Samudana Indonesia Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK), serta merupakan peserta penjaminan Lembaga Penjamin Simpanan (LPS).
-          </p>
-
-          <div class="reg-badges">
-            <span class="reg-badge">OJK</span>
-            <span class="reg-badge">LPS</span>
-            <span class="reg-badge">PCI-DSS</span>
-            <span class="reg-badge">ISO 27001</span>
-          </div>
-
-          <div class="ssl-note">
-            Sistem keamanan berlapis terenkripsi 256-bit SSL untuk menjamin perlindungan menyeluruh setiap transaksi perbankan Anda.
+        <div class="footer-bottom">
+          <span
+            >© 2025 PT Bank Samudana Indonesia Tbk. Hak Cipta Dilindungi
+            Undang-Undang.</span
+          >
+          <div class="footer-legal-links">
+            <a href="#">Syarat &amp; Ketentuan</a>
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Keamanan Siber</a>
           </div>
         </div>
       </div>
+    </footer>
 
-      <div class="footer-bottom">
-        <span>© 2025 PT Bank Samudana Indonesia Tbk. Hak Cipta Dilindungi Undang-Undang.</span>
-        <div class="footer-legal-links">
-          <a href="#">Syarat &amp; Ketentuan</a>
-          <a href="#">Kebijakan Privasi</a>
-          <a href="#">Keamanan Siber</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
