@@ -1133,3 +1133,579 @@ if (ewalletForm) {
 
   syncEwalletUI();
 }
+
+// ================= 12. RIWAYAT TRANSAKSI, BUKTI RESI & NOTIFIKASI TERINTEGRASI =================
+const seedTransactions = [
+  {
+    id: "TRX-20261128-09204481",
+    type: "Transfer",
+    serviceLabel: "Transfer Antar Bank (BI-FAST)",
+    title: "Transfer BI-FAST ke BCA – Vepi Nur Dea",
+    subtitle: "No. Ref: TRX-20261128-0920",
+    targetName: "VEPI WARDA",
+    targetSub: "1234567890",
+    account: "Tabungan Samudana Utama",
+    baseAmount: 500000,
+    adminFee: 2500,
+    amount: -502500,
+    note: "Pembayaran kebutuhan kuliah",
+    date: "28 Nov 2026",
+    time: "09:20 WIB",
+    channel: "BI-FAST Real-time • Terverifikasi BI & LPS",
+    status: "Berhasil",
+  },
+  {
+    id: "QRIS-20261127-18451120",
+    type: "QRIS",
+    serviceLabel: "Pembayaran QRIS Instan",
+    title: "Pembayaran QRIS – Kopi Kenangan PIM",
+    subtitle: "NMID: ID1020304050607",
+    targetName: "Kopi Kenangan – Palembang Indah Mall",
+    targetSub: "NMID: ID1020304050607",
+    account: "Tabungan Samudana Utama",
+    baseAmount: 45000,
+    adminFee: 0,
+    amount: -45000,
+    note: "Kopi Kenangan Mantan x2 Regular",
+    date: "27 Nov 2026",
+    time: "18:45 WIB",
+    channel: "GPN QRIS Real-time • Terverifikasi BI & LPS",
+    status: "Berhasil",
+  },
+  {
+    id: "EWALLET-20261126-14103390",
+    type: "Top Up",
+    serviceLabel: "Top Up E-Wallet DANA",
+    title: "Top Up DANA – 081234567890",
+    subtitle: "ID Pelanggan: 0812-3456-7890",
+    targetName: "JENNY AL ZAIRO (DANA)",
+    targetSub: "0812-3456-7890",
+    account: "Tabungan Samudana Utama",
+    baseAmount: 100000,
+    adminFee: 0,
+    amount: -100000,
+    note: "Top Up Saldo DANA",
+    date: "26 Nov 2026",
+    time: "14:10 WIB",
+    channel: "Samudana Instant Top Up • Bebas Biaya Admin",
+    status: "Berhasil",
+  },
+  {
+    id: "BILL-20261125-10058821",
+    type: "Pembayaran",
+    serviceLabel: "Tagihan Listrik PLN Pascabayar",
+    title: "Tagihan Listrik PLN – 541209876543",
+    subtitle: "PLN Pascabayar a.n. BUDI SANTOSO",
+    targetName: "BUDI SANTOSO (PLN Pascabayar)",
+    targetSub: "ID Pelanggan: 541209876543",
+    account: "Tabungan Samudana Utama",
+    baseAmount: 245000,
+    adminFee: 0,
+    amount: -245000,
+    note: "Tagihan Periode November 2026",
+    date: "25 Nov 2026",
+    time: "10:05 WIB",
+    channel: "Samudana Bill Payment • Terverifikasi PLN",
+    status: "Berhasil",
+  },
+  {
+    id: "TRX-20261124-16307714",
+    type: "Transfer",
+    serviceLabel: "Transfer Sesama Bank Samudana",
+    title: "Transfer Sesama Samudana – Catur Bagus",
+    subtitle: "Rek. 8801-4452-9912",
+    targetName: "CATUR BAGUS",
+    targetSub: "8801-4452-9912",
+    account: "Tabungan Samudana Utama",
+    baseAmount: 150000,
+    adminFee: 0,
+    amount: -150000,
+    note: "Patungan acara kampus",
+    date: "24 Nov 2026",
+    time: "16:30 WIB",
+    channel: "Internal Samudana Transfer • Gratis Rp 0",
+    status: "Berhasil",
+  },
+];
+
+const seedNotifications = [
+  {
+    id: "NOTIF-SEED-1",
+    trxId: "TRX-20261128-09204481",
+    category: "transaction",
+    title: "Transaksi Berhasil",
+    message: "Transfer Antar Bank BI-FAST sebesar Rp 500.000 ke rekening BCA a.n. Vepi Warda telah berhasil diproses.",
+    refText: "Ref: FAST-928174092",
+    linkLabel: "Lihat Bukti Transfer",
+    time: "Baru saja",
+    unread: true,
+  },
+  {
+    id: "NOTIF-SEED-2",
+    category: "credit",
+    title: "Pengajuan Kredit Diproses",
+    message: "Pengajuan Kredit Multiguna Samudana (No. Reg: KRD-202611) sedang dalam tahap verifikasi dokumen (estimasi 1×24 jam).",
+    linkLabel: "Pantau Progres Pengajuan",
+    time: "2 jam lalu",
+    unread: true,
+  },
+  {
+    id: "NOTIF-SEED-3",
+    category: "deposit",
+    title: "Pengingat Jatuh Tempo Deposito",
+    message: "Simpanan Deposito Samudana Rp 5.000.000 akan jatuh tempo pada 1 Desember 2026 (Instruksi Automatic Roll Over / ARO aktif).",
+    linkLabel: "Ubah Pengaturan Deposito",
+    time: "1 hari lalu",
+    unread: true,
+  },
+  {
+    id: "NOTIF-SEED-4",
+    category: "security",
+    important: true,
+    title: "Peringatan Keamanan",
+    message: "Terdeteksi login baru pada akun Anda dari perangkat Windows Browser di Palembang. Bukan Anda? Segera ubah PIN atau hubungi Samudana Care.",
+    refText: "IP: 180.252.xxx.xxx",
+    linkLabel: "Bukan Saya — Amankan Akun",
+    time: "2 hari lalu",
+    unread: false,
+  },
+];
+
+function getNormalizedTransactions() {
+  const state = loadSamudanaState();
+  const userTrx = (state.transactions || []).map((t) => {
+    let normType = "Transfer";
+    if (String(t.type).toLowerCase().includes("qris")) normType = "QRIS";
+    else if (String(t.type).toLowerCase().includes("top up") || String(t.type).toLowerCase().includes("ewallet")) normType = "Top Up";
+    else if (String(t.type).toLowerCase().includes("tagihan") || String(t.type).toLowerCase().includes("pembayaran")) normType = "Pembayaran";
+
+    const absNominal = Math.abs(Number(t.amount || 0));
+    const dateParts = String(t.date || "Hari ini, 12:00").split(",");
+
+    return {
+      id: t.id,
+      type: normType,
+      serviceLabel: t.type || normType,
+      title: t.title,
+      subtitle: `No. Ref: ${t.id}`,
+      targetName: t.title,
+      targetSub: t.note || "-",
+      account: t.account || "Tabungan Samudana Utama",
+      baseAmount: absNominal,
+      adminFee: 0,
+      amount: -absNominal,
+      note: t.note || "-",
+      date: dateParts[0] || "Hari ini",
+      time: (dateParts[1] || "Baru saja").trim(),
+      channel: "Samudana Digital Banking • Terverifikasi BI & LPS",
+      status: t.status || "Berhasil",
+    };
+  });
+
+  return [...userTrx, ...seedTransactions];
+}
+
+function getAllMergedNotifications() {
+  const state = loadSamudanaState();
+  const userNotifs = (state.notifications || [])
+    .filter((n) => n.id !== "init-1")
+    .map((n) => ({
+      id: n.id,
+      trxId: n.trxId || null,
+      category: "transaction",
+      title: n.title,
+      message: n.message,
+      refText: `Ref: ${n.id}`,
+      linkLabel: "Lihat Bukti Transaksi",
+      time: n.time || "Baru saja",
+      unread: Boolean(n.unread),
+    }));
+
+  return [...userNotifs, ...seedNotifications];
+}
+
+function syncNotifIndicatorDot() {
+  const allNotifs = getAllMergedNotifications();
+  const unreadCount = allNotifs.filter((n) => n.unread).length;
+  document.querySelectorAll("#headerNotifDot, .notif-dot").forEach((dot) => {
+    dot.style.display = unreadCount > 0 ? "block" : "none";
+  });
+}
+
+syncNotifIndicatorDot();
+
+// Fungsi Buka Modal Bukti Transaksi (Resi Elektronik)
+function openTransactionReceiptModal(trx) {
+  const backdrop = document.getElementById("receiptModalBackdrop");
+  if (!backdrop || !trx) return;
+
+  const absTotal = Math.abs(Number(trx.amount || 0));
+  document.getElementById("rcpDateTime").textContent = `${trx.date}, ${trx.time}`;
+  document.getElementById("rcpTotalHero").textContent = `- ${formatRupiah(absTotal)}`;
+  document.getElementById("rcpChannelBadge").textContent = `● ${trx.channel}`;
+  document.getElementById("rcpRefNumber").textContent = trx.id;
+  document.getElementById("rcpType").textContent = trx.serviceLabel || trx.type;
+  document.getElementById("rcpSourceAcc").textContent = trx.account;
+  document.getElementById("rcpTargetTitle").textContent = trx.targetName || trx.title;
+  document.getElementById("rcpTargetSub").textContent = trx.targetSub || trx.subtitle;
+  document.getElementById("rcpBaseAmount").textContent = formatRupiah(trx.baseAmount || absTotal);
+  document.getElementById("rcpAdminFee").textContent = formatRupiah(trx.adminFee || 0);
+  document.getElementById("rcpFinalDebit").textContent = formatRupiah(absTotal);
+  document.getElementById("rcpNote").textContent = `"${trx.note || "-"}"`;
+
+  backdrop.hidden = false;
+}
+
+const closeReceiptModalBtn = document.getElementById("closeReceiptModalBtn");
+const receiptModalBackdrop = document.getElementById("receiptModalBackdrop");
+
+if (closeReceiptModalBtn && receiptModalBackdrop) {
+  closeReceiptModalBtn.addEventListener("click", () => {
+    receiptModalBackdrop.hidden = true;
+  });
+
+  receiptModalBackdrop.addEventListener("click", (event) => {
+    if (event.target === receiptModalBackdrop) {
+      receiptModalBackdrop.hidden = true;
+    }
+  });
+
+  const copyRefBtn = document.getElementById("copyRefBtn");
+  if (copyRefBtn) {
+    copyRefBtn.addEventListener("click", () => {
+      const refCode = document.getElementById("rcpRefNumber").textContent;
+      navigator.clipboard?.writeText(refCode);
+      copyRefBtn.textContent = "✓ Tersalin";
+      setTimeout(() => (copyRefBtn.textContent = "📋 Salin"), 1500);
+    });
+  }
+
+  const shareReceiptBtn = document.getElementById("shareReceiptBtn");
+  if (shareReceiptBtn) {
+    shareReceiptBtn.addEventListener("click", () => {
+      const refCode = document.getElementById("rcpRefNumber").textContent;
+      const total = document.getElementById("rcpFinalDebit").textContent;
+      alert(`Ringkasan Bukti Transaksi (${refCode} — ${total}) siap dibagikan!`);
+    });
+  }
+
+  const downloadReceiptPdfBtn = document.getElementById("downloadReceiptPdfBtn");
+  if (downloadReceiptPdfBtn) {
+    downloadReceiptPdfBtn.addEventListener("click", () => {
+      window.print();
+    });
+  }
+}
+
+// Render Tabel Halaman Riwayat Transaksi
+const historyTableBody = document.getElementById("historyTableBody");
+
+if (historyTableBody) {
+  let activeHistoryFilter = "all";
+  let currentHistoryPage = 1;
+  const rowsPerPage = 5;
+
+  const historyActiveBalance = document.getElementById("historyActiveBalance");
+  const historyCountInfo = document.getElementById("historyCountInfo");
+  const historyPageNumbers = document.getElementById("historyPageNumbers");
+  const prevHistoryPageBtn = document.getElementById("prevHistoryPageBtn");
+  const nextHistoryPageBtn = document.getElementById("nextHistoryPageBtn");
+
+  function renderHistoryTable() {
+    const state = loadSamudanaState();
+    historyActiveBalance.textContent = formatRupiah(state.accounts.utama.balance);
+
+    const allTrx = getNormalizedTransactions();
+    const filtered =
+      activeHistoryFilter === "all"
+        ? allTrx
+        : allTrx.filter((item) => item.type.toLowerCase() === activeHistoryFilter.toLowerCase());
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / rowsPerPage));
+    if (currentHistoryPage > totalPages) currentHistoryPage = totalPages;
+
+    const startIdx = (currentHistoryPage - 1) * rowsPerPage;
+    const pageItems = filtered.slice(startIdx, startIdx + rowsPerPage);
+
+    historyTableBody.innerHTML = pageItems
+      .map((trx) => {
+        const pillClass =
+          trx.type === "QRIS" ? "is-qris" : trx.type === "Top Up" ? "is-topup" : "";
+        return `
+          <tr>
+            <td>
+              <span class="trx-date-main">${trx.date}</span>
+              <span class="trx-date-sub">${trx.time}</span>
+            </td>
+            <td>
+              <span class="trx-type-pill ${pillClass}">${trx.type}</span>
+            </td>
+            <td>
+              <span class="trx-desc-title">${trx.title}</span>
+              <span class="trx-desc-sub">${trx.subtitle}</span>
+            </td>
+            <td class="td-right">
+              <span class="trx-nominal-val">- ${formatRupiah(Math.abs(trx.amount))}</span>
+            </td>
+            <td>
+              <span class="trx-status-pill">● ${trx.status}</span>
+            </td>
+            <td class="td-right">
+              <button type="button" class="btn-detail-bukti" data-trx-id="${trx.id}">
+                🧾 Detail &amp; Bukti
+              </button>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    const endShow = Math.min(startIdx + pageItems.length, filtered.length);
+    historyCountInfo.textContent = `Menampilkan ${filtered.length ? startIdx + 1 : 0} - ${endShow} dari ${filtered.length} transaksi`;
+
+    // Pagination buttons
+    historyPageNumbers.innerHTML = "";
+    for (let p = 1; p <= totalPages; p++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "page-num-btn" + (p === currentHistoryPage ? " is-active" : "");
+      btn.textContent = String(p);
+      btn.addEventListener("click", () => {
+        currentHistoryPage = p;
+        renderHistoryTable();
+      });
+      historyPageNumbers.appendChild(btn);
+    }
+
+    prevHistoryPageBtn.disabled = currentHistoryPage <= 1;
+    nextHistoryPageBtn.disabled = currentHistoryPage >= totalPages;
+
+    // Bind tombol Detail & Bukti
+    historyTableBody.querySelectorAll(".btn-detail-bukti").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = allTrx.find((item) => item.id === btn.dataset.trxId);
+        openTransactionReceiptModal(found);
+      });
+    });
+  }
+
+  document.querySelectorAll(".h-filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".h-filter-btn").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      activeHistoryFilter = btn.dataset.filter;
+      currentHistoryPage = 1;
+      renderHistoryTable();
+    });
+  });
+
+  prevHistoryPageBtn.addEventListener("click", () => {
+    if (currentHistoryPage > 1) {
+      currentHistoryPage--;
+      renderHistoryTable();
+    }
+  });
+
+  nextHistoryPageBtn.addEventListener("click", () => {
+    currentHistoryPage++;
+    renderHistoryTable();
+  });
+
+  // Unduh Laporan Mutasi CSV
+  const exportMutasiCsvBtn = document.getElementById("exportMutasiCsvBtn");
+  if (exportMutasiCsvBtn) {
+    exportMutasiCsvBtn.addEventListener("click", () => {
+      const rows = getNormalizedTransactions();
+      const csvHeader = "No Referensi,Tanggal,Waktu,Jenis Layanan,Keterangan,Nominal,Status\n";
+      const csvBody = rows
+        .map((r) => `"${r.id}","${r.date}","${r.time}","${r.type}","${r.title}",${r.amount},"${r.status}"`)
+        .join("\n");
+      const blob = new Blob([csvHeader + csvBody], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Mutasi-Rekening-Bank-Samudana.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  const downloadEstatementBtn = document.getElementById("downloadEstatementBtn");
+  if (downloadEstatementBtn) {
+    downloadEstatementBtn.addEventListener("click", () => window.print());
+  }
+
+  renderHistoryTable();
+}
+
+// ================= 13. PUSAT NOTIFIKASI, FAQ & ASISTEN VIRTUAL SAVI =================
+const notifFeedList = document.getElementById("notifFeedList");
+
+if (notifFeedList) {
+  const notifUnreadBadge = document.getElementById("notifUnreadBadge");
+  const markAllNotifReadBtn = document.getElementById("markAllNotifReadBtn");
+
+  function renderNotificationsFeed() {
+    const allNotifs = getAllMergedNotifications();
+    const allTrx = getNormalizedTransactions();
+    const unreadCount = allNotifs.filter((n) => n.unread).length;
+
+    notifUnreadBadge.textContent = `${unreadCount} Baru`;
+    syncNotifIndicatorDot();
+
+    notifFeedList.innerHTML = allNotifs
+      .map((item) => {
+        const isSec = item.category === "security";
+        const iconSymbol = isSec ? "🛡" : item.category === "credit" ? "⏳" : item.category === "deposit" ? "📅" : "✓";
+        return `
+          <article class="notif-feed-item ${isSec ? "is-security" : ""} ${item.unread ? "" : "is-read"}">
+            <div class="notif-item-left">
+              <div class="notif-item-icon">${iconSymbol}</div>
+              <div>
+                <div class="notif-item-title-row">
+                  <strong>${item.title}</strong>
+                  ${item.important ? '<span class="badge-penting">Penting</span>' : ""}
+                </div>
+                <p>${item.message}</p>
+                <div class="notif-item-actions">
+                  <button type="button" class="notif-action-link" data-notif-id="${item.id}" data-trx-id="${item.trxId || ""}">
+                    ${item.linkLabel || "Lihat Detail"}
+                  </button>
+                  ${item.refText ? `<span>• ${item.refText}</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <div class="notif-item-right">
+              <span>${item.time}</span>
+              ${item.unread ? '<span class="unread-blue-dot"></span>' : ""}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    notifFeedList.querySelectorAll(".notif-action-link").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetTrx = allTrx.find((t) => t.id === btn.dataset.trxId) || allTrx[0];
+        if (btn.textContent.includes("Bukti") && targetTrx) {
+          openTransactionReceiptModal(targetTrx);
+        } else {
+          alert("Permintaan Anda sedang diproses oleh sistem keamanan Bank Samudana.");
+        }
+      });
+    });
+  }
+
+  markAllNotifReadBtn.addEventListener("click", () => {
+    const state = loadSamudanaState();
+    state.notifications = (state.notifications || []).map((n) => ({ ...n, unread: false }));
+    seedNotifications.forEach((n) => (n.unread = false));
+    saveSamudanaState(state);
+    renderNotificationsFeed();
+  });
+
+  renderNotificationsFeed();
+}
+
+// Chatbot Asisten Virtual Savi + Sinkronisasi Klik FAQ
+const saviChatForm = document.getElementById("saviChatForm");
+const saviMessagesBody = document.getElementById("saviMessagesBody");
+
+if (saviChatForm && saviMessagesBody) {
+  const saviChatInput = document.getElementById("saviChatInput");
+
+  function getCurrentWibTime() {
+    return new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+  }
+
+  function appendSaviBubble(text, sender = "bot") {
+    const group = document.createElement("div");
+    group.className = `savi-msg-group ${sender === "user" ? "is-user" : "is-bot"}`;
+
+    if (sender === "bot") {
+      group.innerHTML = `
+        <div class="savi-mini-bot">🤖</div>
+        <div>
+          <div class="savi-bubble">${text}</div>
+          <span class="savi-msg-time">${getCurrentWibTime()}</span>
+        </div>
+      `;
+    } else {
+      group.innerHTML = `
+        <div>
+          <div class="savi-bubble">${text}</div>
+          <span class="savi-msg-time">${getCurrentWibTime()} ✓✓</span>
+        </div>
+      `;
+    }
+
+    saviMessagesBody.appendChild(group);
+    saviMessagesBody.scrollTop = saviMessagesBody.scrollHeight;
+  }
+
+  function generateSaviReply(questionText) {
+    const q = questionText.toLowerCase();
+    const state = loadSamudanaState();
+
+    if (q.includes("saldo")) {
+      return `Saldo aktif <strong>Tabungan Samudana Utama</strong> Anda saat ini adalah <strong>${formatRupiah(state.accounts.utama.balance)}</strong>.`;
+    }
+    if (q.includes("limit") || q.includes("transfer")) {
+      return `Limit transfer harian via <strong>BI-FAST</strong> adalah <strong>Rp 50.000.000/hari</strong> (biaya Rp 2.500), sedangkan <strong>Sesama Bank Samudana</strong> gratis <strong>Rp 0</strong> hingga Rp 100.000.000/hari.`;
+    }
+    if (q.includes("tagihan") || q.includes("wallet") || q.includes("biaya")) {
+      return `Pembayaran Tagihan (PLN, PDAM, BPJS, WiFi) dan Top Up E-Wallet (DANA, GoPay, OVO, ShopeePay) di Bank Samudana <strong>bebas biaya admin (Rp 0)</strong> 24/7.`;
+    }
+    if (q.includes("bukti") || q.includes("resi") || q.includes("unduh") || q.includes("qris")) {
+      return `Silakan buka menu <strong>Riwayat Transaksi</strong>, pilih transaksi Anda, lalu klik tombol <strong>Detail &amp; Bukti</strong> untuk melihat dan mengunduh resi PDF resmi.`;
+    }
+    if (q.includes("kredit") || q.includes("pinjaman")) {
+      return `Pengajuan <strong>Kredit Multiguna Samudana (No. Reg: KRD-202611)</strong> Anda saat ini berstatus <strong>Verifikasi Dokumen</strong> dengan estimasi selesai 1×24 jam.`;
+    }
+    if (q.includes("cs") || q.includes("hubungi") || q.includes("kontak")) {
+      return `Anda dapat menghubungi <strong>Halo Samudana 1500-888</strong> (24 jam), WhatsApp resmi <strong>0811-1500-888</strong>, atau email ke <strong>support@banksamudana.id</strong>.`;
+    }
+
+    return `Terima kasih atas pertanyaannya! Untuk informasi lebih lanjut mengenai layanan <strong>Bank Samudana</strong>, Anda bisa memilih topik di panel FAQ sebelah kiri atau menghubungi <strong>1500-888</strong>.`;
+  }
+
+  function handleAskSavi(questionText, customReply = null) {
+    const trimmed = questionText.trim();
+    if (!trimmed) return;
+
+    appendSaviBubble(trimmed, "user");
+    setTimeout(() => {
+      const reply = customReply || generateSaviReply(trimmed);
+      appendSaviBubble(reply, "bot");
+    }, 450);
+  }
+
+  saviChatForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const val = saviChatInput.value;
+    saviChatInput.value = "";
+    handleAskSavi(val);
+  });
+
+  // Tombol cepat di atas input chat Savi
+  document.querySelectorAll(".savi-chip-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      handleAskSavi(btn.dataset.prompt);
+    });
+  });
+
+  // Klik item FAQ di sebelah kiri -> buka accordion + kirim ke Savi
+  document.querySelectorAll(".faq-question-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      const wasOpen = item.classList.contains("is-open");
+
+      document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("is-open"));
+      if (!wasOpen) {
+        item.classList.add("is-open");
+      }
+
+      handleAskSavi(btn.dataset.faqQuestion, btn.dataset.faqAnswer);
+    });
+  });
+}

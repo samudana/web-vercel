@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Notifikasi &amp; Bantuan Nasabah — Bank Samudana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="layanan-digital.css" />
+</head>
+<body>
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Beranda Bank Samudana">
+        <img
+          src="assests/logo-samudana.png"
+          alt="Logo Samudana"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="brand-fallback" style="display: none;">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4" stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1" stroke="#0060AB" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">samudana</span>
+          <span class="brand-sub">tempat kita bermuara</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="simpanan.html" class="nav-link">Simpanan</a>
+        <a href="index.html#kredit" class="nav-link">Kredit</a>
+
+        <div class="nav-dropdown" id="digitalDropdown">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-toggle is-active"
+            id="digitalDropdownBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <span>Layanan Digital</span>
+            <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <div class="nav-dropdown-menu" id="digitalDropdownMenu" role="menu">
+            <a href="transfer-dana.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon"><img src="assests/transfer.svg" alt="" width="18" height="18" /></span>
+              <span>
+                <strong>Transfer Dana</strong>
+                <small>Sesama Samudana &amp; BI-FAST</small>
+              </span>
+            </a>
+            <a href="pembayaran-tagihan.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon"><img src="assests/tagihan.svg" alt="" width="18" height="18" /></span>
+              <span>
+                <strong>Pembayaran Tagihan</strong>
+                <small>Listrik, Air, Internet &amp; BPJS</small>
+              </span>
+            </a>
+            <a href="qris.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon"><img src="assests/qris.svg" alt="" width="18" height="18" /></span>
+              <span>
+                <strong>QRIS</strong>
+                <small>Scan &amp; Bayar Instan</small>
+              </span>
+            </a>
+            <a href="topup-ewallet.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon"><img src="assests/e-wallet.svg" alt="" width="18" height="18" /></span>
+              <span>
+                <strong>Top Up E-Wallet</strong>
+                <small>GoPay, OVO, DANA, ShopeePay</small>
+              </span>
+            </a>
+            <a href="riwayat-transaksi.html" class="dropdown-item" role="menuitem">
+              <span class="dd-icon"><img src="assests/riwayat.svg" alt="" width="18" height="18" /></span>
+              <span>
+                <strong>Riwayat Transaksi</strong>
+                <small>Mutasi &amp; Bukti Transaksi</small>
+              </span>
+            </a>
+            <a href="notifikasi-bantuan.html" class="dropdown-item is-current" role="menuitem">
+              <span class="dd-icon"><img src="assests/bantuan.svg" alt="" width="18" height="18" /></span>
+              <span>
+                <strong>Notifikasi dan Bantuan</strong>
+                <small>Pusat Info &amp; Asisten SAVI</small>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <a href="index.html#tentang-kami" class="nav-link">Tentang Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="notifikasi-bantuan.html" class="icon-btn" aria-label="Bantuan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M9.5 9.2a2.6 2.6 0 0 1 5 0.9c0 1.8-2.5 2.3-2.5 3.9"></path>
+            <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+
+        <a href="notifikasi-bantuan.html" class="icon-btn has-notif" aria-label="Notifikasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" id="headerNotifDot"></span>
+        </a>
+
+        <span class="header-divider" aria-hidden="true"></span>
+
+        <div class="user-pill">
+          <div class="user-info">
+            <span class="user-greeting">Halo, Nasabah</span>
+            <span class="user-balance" id="headerUserBalance">Saldo: Rp 12.500.000</span>
+          </div>
+          <div class="user-avatar">
+            <img
+              src="assests/avatar-nasabah.jpg"
+              alt="Foto Profil Nasabah"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="avatar-fallback" style="display: none;">AP</span>
+          </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ld-main">
+    <div class="container ld-wide-container">
+      <!-- Breadcrumb -->
+      <nav class="ld-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>›</span>
+        <a href="transfer-dana.html">Layanan Digital</a>
+        <span>›</span>
+        <strong>Notifikasi &amp; Bantuan</strong>
+      </nav>
+
+      <!-- Header Halaman -->
+      <div class="history-page-head">
+        <div>
+          <h1>Pusat Notifikasi &amp; Bantuan Nasabah</h1>
+          <p>Pantau aktivitas akun, notifikasi keamanan, panduan perbankan, serta bantuan asisten virtual Savi 24/7.</p>
+        </div>
+
+        <span class="system-status-pill">● SISTEM BEROPERASI NORMAL</span>
+      </div>
+
+      <!-- Kartu Notifikasi & Peringatan Akun -->
+      <section class="notif-center-card" aria-labelledby="notifSectionHeading">
+        <div class="notif-center-head">
+          <div class="notif-title-group">
+            <span class="notif-bell-badge">🔔</span>
+            <h2 id="notifSectionHeading">Notifikasi &amp; Peringatan Akun</h2>
+            <span class="notif-new-count" id="notifUnreadBadge">3 Baru</span>
+          </div>
+
+          <button type="button" class="btn-mark-all-read" id="markAllNotifReadBtn">✓✓ Tandai Semua Dibaca</button>
+        </div>
+
+        <div class="notif-feed-list" id="notifFeedList">
+          <!-- Dirender dinamis dari localStorage oleh script.js -->
+        </div>
+      </section>
+
+      <!-- Bagian Bawah: FAQ Kiri + Asisten Virtual Savi Kanan -->
+      <section class="help-assistant-grid" aria-label="FAQ dan Asisten Virtual Savi">
+        <!-- Kolom Kiri: Pertanyaan Umum (FAQ) & Kontak Resmi -->
+        <div class="faq-column-card">
+          <div class="faq-col-head">
+            <span class="faq-icon-box">❓</span>
+            <div>
+              <h2>Pertanyaan Umum (FAQ)</h2>
+              <p>Klik salah satu pertanyaan di bawah untuk melihat jawaban dan bertanya langsung ke Savi.</p>
+            </div>
+          </div>
+
+          <div class="faq-accordion-list" id="faqAccordionList">
+            <div class="faq-item is-open">
+              <button
+                type="button"
+                class="faq-question-btn"
+                data-faq-question="Berapa limit dan biaya transfer di Bank Samudana?"
+                data-faq-answer="Limit transfer harian adalah Rp 50.000.000/hari untuk antar bank via BI-FAST dan Rp 100.000.000/hari untuk sesama Bank Samudana. Biaya transfer gratis Rp 0 untuk sesama nasabah Bank Samudana dan hanya Rp 2.500 melalui layanan BI-FAST real-time 24/7."
+              >
+                <span>Berapa limit dan biaya transfer di Bank Samudana?</span>
+                <span class="faq-chevron">⌄</span>
+              </button>
+              <div class="faq-answer-panel">
+                Limit transfer harian adalah <strong>Rp 50.000.000/hari</strong>. Biaya transfer <strong class="text-blue-link">gratis Rp 0</strong> untuk sesama nasabah Bank Samudana dan hanya <strong>Rp 2.500</strong> melalui layanan BI-FAST real-time 24/7.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-question-btn"
+                data-faq-question="Apakah pembayaran tagihan dan top up e-wallet dikenakan biaya?"
+                data-faq-answer="Seluruh transaksi Pembayaran Tagihan (PLN, PDAM, BPJS, WiFi & TV) serta Top Up E-Wallet (DANA, ShopeePay, GoPay, OVO) di Bank Samudana bebas biaya admin alias Rp 0 (Gratis) 24/7."
+              >
+                <span>Apakah pembayaran tagihan dan top up e-wallet dikenakan biaya?</span>
+                <span class="faq-chevron">⌄</span>
+              </button>
+              <div class="faq-answer-panel">
+                Seluruh layanan Pembayaran Tagihan dan Top Up E-Wallet di Bank Samudana <strong>bebas biaya admin (Rp 0)</strong> untuk semua nominal transaksi.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button
+                type="button"
+                class="faq-question-btn"
+                data-faq-question="Bagaimana cara mengunduh bukti transaksi?"
+                data-faq-answer="Silakan buka menu Riwayat Transaksi, pilih transaksi Anda, lalu klik tombol Detail & Bukti untuk membuka resi elektronik dan mengunduhnya dalam format PDF resmi."
+              >
+                <span>Bagaimana cara mengunduh bukti transaksi?</span>
+                <span class="faq-chevron">⌄</span>
+              </button>
+              <div class="faq-answer-panel">
+                Buka menu <strong>Riwayat Transaksi</strong> pada navbar Layanan Digital, klik tombol <strong>Detail &amp; Bukti</strong> di baris transaksi yang diinginkan, lalu pilih <strong>Unduh PDF (Resi Resmi)</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Kontak Resmi -->
+          <div class="official-contact-box">
+            <h3>🎧 Butuh Bantuan Langsung? Hubungi Kontak Resmi:</h3>
+            <div class="contact-mini-grid">
+              <div class="contact-mini-card">
+                <small>📞 Halo Samudana</small>
+                <strong>1500-888</strong>
+                <span>Tersedia 24 Jam</span>
+              </div>
+
+              <div class="contact-mini-card">
+                <small>✉ Email Resmi</small>
+                <strong>support@banksamudana.id</strong>
+                <span>Respon maks 2 jam</span>
+              </div>
+
+              <div class="contact-mini-card">
+                <small>💬 WhatsApp Resmi</small>
+                <strong>0811-1500-888 ✓</strong>
+                <span>Akun Terverifikasi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Chatbot Asisten Virtual Savi -->
+        <aside class="savi-chat-card" aria-label="Asisten Virtual Savi">
+          <div class="savi-chat-header">
+            <div class="savi-avatar-wrap">🤖</div>
+            <div class="savi-header-info">
+              <div class="savi-name-row">
+                <strong>Savi</strong>
+                <span>• VIRTUAL ASSISTANT</span>
+              </div>
+              <small>Asisten Digital Bank Samudana</small>
+            </div>
+            <span class="savi-online-badge">● ONLINE 24/7</span>
+          </div>
+
+          <div class="savi-messages-body" id="saviMessagesBody">
+            <div class="savi-msg-group is-bot">
+              <div class="savi-mini-bot">🤖</div>
+              <div>
+                <div class="savi-bubble">
+                  Halo Nasabah! Saya <strong>Savi</strong>, asisten virtual Bank Samudana. Ada yang bisa saya bantu hari ini seputar transaksi atau rekening Anda?
+                </div>
+                <span class="savi-msg-time">09:41 WIB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="savi-chat-footer">
+            <div class="savi-quick-chips">
+              <button type="button" class="savi-chip-btn" data-prompt="Berapa limit dan biaya transfer di Bank Samudana?">Cek Limit Transfer</button>
+              <button type="button" class="savi-chip-btn" data-prompt="Bagaimana status pengajuan kredit saya?">Status Kredit</button>
+              <button type="button" class="savi-chip-btn" data-prompt="Bagaimana cara menghubungi CS Bank Samudana?">Hubungi CS</button>
+            </div>
+
+            <form class="savi-input-form" id="saviChatForm">
+              <input
+                type="text"
+                id="saviChatInput"
+                placeholder="Ketik pesan Anda di sini..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="savi-send-btn" aria-label="Kirim Pesan">➤</button>
+            </form>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= MODAL DETAIL BUKTI DARI NOTIFIKASI ================= -->
+  <div class="detail-modal-backdrop" id="receiptModalBackdrop" hidden>
+    <div class="receipt-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+      <div class="receipt-modal-top">
+        <div class="receipt-brand-row">
+          <div class="receipt-bank-badge">🏢</div>
+          <div>
+            <div class="receipt-bank-title-row">
+              <strong id="receiptModalTitle">Bank Samudana</strong>
+              <span class="receipt-valid-pill">BUKTI TRANSAKSI SAH</span>
+            </div>
+            <small>Resi Elektronik Transaksi Resmi</small>
+          </div>
+        </div>
+        <button type="button" class="receipt-close-x" id="closeReceiptModalBtn" aria-label="Tutup Bukti Transaksi">✕</button>
+      </div>
+
+      <div class="receipt-scroll-body">
+        <div class="receipt-hero-box">
+          <div class="receipt-check-circle">✓</div>
+          <h2>Transaksi Berhasil</h2>
+          <p class="receipt-datetime" id="rcpDateTime">28 November 2026, 09:20:14 WIB</p>
+          <div class="receipt-amount" id="rcpTotalHero">- Rp 502.500</div>
+          <span class="receipt-channel-badge" id="rcpChannelBadge">● BI-FAST Real-time • Terverifikasi BI &amp; LPS</span>
+        </div>
+
+        <div class="receipt-detail-card">
+          <div class="rcp-row">
+            <span>Nomor Referensi (No. Ref)</span>
+            <div class="rcp-ref-wrap">
+              <strong id="rcpRefNumber">TRX-20261128-09204481</strong>
+              <button type="button" class="btn-copy-ref" id="copyRefBtn">📋 Salin</button>
+            </div>
+          </div>
+          <div class="rcp-row">
+            <span>Jenis Transaksi</span>
+            <strong id="rcpType">Transfer Antar Bank (BI-FAST)</strong>
+          </div>
+          <div class="rcp-row">
+            <span>Sumber Dana</span>
+            <div class="rcp-multi-right">
+              <strong id="rcpSourceAcc">Tabungan Samudana Utama</strong>
+              <small id="rcpSourceNum">8801-2938-4756 (a.n. NASABAH)</small>
+            </div>
+          </div>
+          <div class="rcp-row">
+            <span id="rcpTargetLabel">Tujuan / Merchant</span>
+            <div class="rcp-multi-right">
+              <strong id="rcpTargetTitle">VEPI WARDA</strong>
+              <small id="rcpTargetSub">1234567890</small>
+            </div>
+          </div>
+          <div class="rcp-row">
+            <span>Nominal Transaksi</span>
+            <strong id="rcpBaseAmount">Rp 500.000</strong>
+          </div>
+          <div class="rcp-row">
+            <span>Biaya Administrasi</span>
+            <strong id="rcpAdminFee">Rp 2.500</strong>
+          </div>
+          <div class="rcp-row rcp-total-highlight">
+            <strong>Total Debit Rekening</strong>
+            <strong id="rcpFinalDebit">Rp 502.500</strong>
+          </div>
+          <div class="rcp-row">
+            <span>Catatan Transaksi</span>
+            <em id="rcpNote">"Pembayaran kebutuhan kuliah"</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="receipt-modal-actions">
+        <button type="button" class="btn-share-rcp" id="shareReceiptBtn">🔗 Bagikan Bukti</button>
+        <button type="button" class="btn-download-rcp" id="downloadReceiptPdfBtn">⬇ Unduh PDF (Resi Resmi)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand">
+            <img
+              src="assests/logo-samudana.png"
+              alt="Logo Samudana"
+              class="brand-logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="brand-fallback" style="display: none;">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4" stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1" stroke="#0060AB" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">samudana</span>
+              <span class="brand-sub">tempat kita bermuara</span>
+            </span>
+          </a>
+
+          <p class="footer-about">
+            Membangun ketahanan finansial masa depan Indonesia dengan layanan perbankan digital terdepan, tepercaya, dan berorientasi pada kemajuan seluruh lapisan masyarakat dan pelaku usaha.
+          </p>
+
+          <p class="footer-hotline">
+            <span>Hubungi Kami:</span>
+            <strong>1500-888</strong>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Produk &amp; Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="simpanan.html">Tabungan Pelajar</a></li>
+            <li><a href="simpanan.html">Tabungan Masyarakat</a></li>
+            <li><a href="simpanan.html">Giro Samudana</a></li>
+            <li><a href="simpanan.html">Deposito Samudana</a></li>
+            <li><a href="index.html#kredit">Kredit Usaha Rakyat (KUR)</a></li>
+            <li><a href="index.html#kredit">Kredit Tanpa Agunan (KTA)</a></li>
+            <li><a href="index.html#kredit">Kredit Kendaraan Bermotor (KKB)</a></li>
+            <li><a href="index.html#kredit">Kredit Modal Kerja (KMK)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Layanan Digital</h4>
+          <ul class="footer-links">
+            <li><a href="transfer-dana.html">Transfer Dana</a></li>
+            <li><a href="pembayaran-tagihan.html">Pembayaran Tagihan</a></li>
+            <li><a href="qris.html">QRIS Pembayaran Cepat</a></li>
+            <li><a href="topup-ewallet.html">Top Up E-Wallet</a></li>
+            <li><a href="riwayat-transaksi.html">Riwayat Transaksi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Pengawasan &amp; Regulasi</h4>
+          <p class="footer-reg-text">
+            PT Bank Samudana Indonesia Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK), serta merupakan peserta penjaminan Lembaga Penjamin Simpanan (LPS).
+          </p>
+
+          <div class="reg-badges">
+            <span class="reg-badge">OJK</span>
+            <span class="reg-badge">LPS</span>
+            <span class="reg-badge">PCI-DSS</span>
+            <span class="reg-badge">ISO 27001</span>
+          </div>
+
+          <div class="ssl-note">
+            Sistem keamanan berlapis terenkripsi 256-bit SSL untuk menjamin perlindungan menyeluruh setiap transaksi perbankan Anda.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 PT Bank Samudana Indonesia Tbk. Hak Cipta Dilindungi Undang-Undang.</span>
+        <div class="footer-legal-links">
+          <a href="#">Syarat &amp; Ketentuan</a>
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Keamanan Siber</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
