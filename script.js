@@ -784,3 +784,344 @@ if (billPaymentForm) {
   syncBillBalance();
   renderBillDetails();
 }
+// ================= 10. LOGIKA DINAMIS PEMBAYARAN QRIS =================
+const qrisPaymentForm = document.getElementById("qrisPaymentForm");
+
+if (qrisPaymentForm) {
+  let qrisNominal = 45000;
+  let merchantIndex = 0;
+
+  const sampleMerchants = [
+    { name: "Kopi Kenangan – Palembang Indah Mall", nmid: "ID1020304050607" },
+    { name: "Pempek Beringin – Dempo Palembang", nmid: "ID1020309988112" },
+    { name: "Gramedia World – Palembang", nmid: "ID1020307744551" },
+  ];
+
+  const qrisActiveBalance = document.getElementById("qrisActiveBalance");
+  const qrisCameraTab = document.getElementById("qrisCameraTab");
+  const qrisGalleryTab = document.getElementById("qrisGalleryTab");
+  const qrisCameraBox = document.getElementById("qrisCameraBox");
+  const qrisUploadBox = document.getElementById("qrisUploadBox");
+  const qrisFileInput = document.getElementById("qrisFileInput");
+  const qrisUploadedFileName = document.getElementById("qrisUploadedFileName");
+  const qrViewportTrigger = document.getElementById("qrViewportTrigger");
+  const qrisMerchantName = document.getElementById("qrisMerchantName");
+  const qrisMerchantNmid = document.getElementById("qrisMerchantNmid");
+  const qrisAmountInput = document.getElementById("qrisAmountInput");
+  const clearQrisAmountBtn = document.getElementById("clearQrisAmountBtn");
+  const qrisNoteInput = document.getElementById("qrisNoteInput");
+  const qrisTotalText = document.getElementById("qrisTotalText");
+  const qrisErrorBox = document.getElementById("qrisErrorBox");
+
+  function syncQrisUI() {
+    const state = loadSamudanaState();
+    qrisActiveBalance.textContent = formatRupiah(state.accounts.utama.balance);
+    qrisTotalText.textContent = formatRupiah(qrisNominal);
+  }
+
+  // Switch tab Kamera vs Galeri
+  qrisCameraTab.addEventListener("click", () => {
+    qrisCameraTab.classList.add("is-active");
+    qrisGalleryTab.classList.remove("is-active");
+    qrisCameraBox.hidden = false;
+    qrisUploadBox.hidden = true;
+  });
+
+  qrisGalleryTab.addEventListener("click", () => {
+    qrisGalleryTab.classList.add("is-active");
+    qrisCameraTab.classList.remove("is-active");
+    qrisCameraBox.hidden = true;
+    qrisUploadBox.hidden = false;
+  });
+
+  // Klik bingkai QR untuk simulasi ganti merchant
+  qrViewportTrigger.addEventListener("click", () => {
+    merchantIndex = (merchantIndex + 1) % sampleMerchants.length;
+    const m = sampleMerchants[merchantIndex];
+    qrisMerchantName.textContent = m.name;
+    qrisMerchantNmid.textContent = `NMID: ${m.nmid} • Merchant MPM`;
+  });
+
+  // Upload file QRIS dari galeri
+  qrisFileInput.addEventListener("change", () => {
+    const file = qrisFileInput.files[0];
+    if (file) {
+      qrisUploadedFileName.textContent = `File QR Terbaca: ${file.name}`;
+      merchantIndex = (merchantIndex + 1) % sampleMerchants.length;
+      const m = sampleMerchants[merchantIndex];
+      qrisMerchantName.textContent = m.name;
+      qrisMerchantNmid.textContent = `NMID: ${m.nmid} • Merchant MPM`;
+    }
+  });
+
+  // Input nominal & pilihan cepat
+  qrisAmountInput.addEventListener("input", () => {
+    const digits = qrisAmountInput.value.replace(/\D/g, "");
+    qrisNominal = Number(digits || 0);
+    qrisAmountInput.value = qrisNominal > 0 ? qrisNominal.toLocaleString("id-ID") : "";
+    document.querySelectorAll(".qris-chip").forEach((c) => {
+      c.classList.toggle("is-selected", Number(c.dataset.nominal) === qrisNominal);
+    });
+    syncQrisUI();
+  });
+
+  clearQrisAmountBtn.addEventListener("click", () => {
+    qrisNominal = 0;
+    qrisAmountInput.value = "";
+    document.querySelectorAll(".qris-chip").forEach((c) => c.classList.remove("is-selected"));
+    syncQrisUI();
+    qrisAmountInput.focus();
+  });
+
+  document.querySelectorAll(".qris-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      qrisNominal = Number(chip.dataset.nominal);
+      qrisAmountInput.value = qrisNominal.toLocaleString("id-ID");
+      document.querySelectorAll(".qris-chip").forEach((c) => c.classList.remove("is-selected"));
+      chip.classList.add("is-selected");
+      syncQrisUI();
+    });
+  });
+
+  // Modal Konfirmasi QRIS
+  const confirmQrisModal = document.getElementById("confirmQrisModal");
+  const cancelQrisConfirmBtn = document.getElementById("cancelQrisConfirmBtn");
+  const executeQrisBtn = document.getElementById("executeQrisBtn");
+
+  qrisPaymentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const state = loadSamudanaState();
+
+    if (qrisNominal < 1000) {
+      qrisErrorBox.hidden = false;
+      qrisErrorBox.textContent = "Minimal pembayaran QRIS adalah Rp 1.000.";
+      return;
+    }
+
+    if (qrisNominal > 10000000) {
+      qrisErrorBox.hidden = false;
+      qrisErrorBox.textContent = "Maksimal limit per transaksi QRIS adalah Rp 10.000.000.";
+      return;
+    }
+
+    if (qrisNominal > state.accounts.utama.balance) {
+      qrisErrorBox.hidden = false;
+      qrisErrorBox.textContent = "Saldo Tabungan Samudana Utama tidak mencukupi.";
+      return;
+    }
+
+    qrisErrorBox.hidden = true;
+    const m = sampleMerchants[merchantIndex];
+    document.getElementById("confQrisMerchant").textContent = m.name;
+    document.getElementById("confQrisNmid").textContent = m.nmid;
+    document.getElementById("confQrisNote").textContent = qrisNoteInput.value.trim() || "-";
+    document.getElementById("confQrisTotal").textContent = formatRupiah(qrisNominal);
+
+    confirmQrisModal.hidden = false;
+  });
+
+  cancelQrisConfirmBtn.addEventListener("click", () => {
+    confirmQrisModal.hidden = true;
+  });
+
+  executeQrisBtn.addEventListener("click", () => {
+    const state = loadSamudanaState();
+    const m = sampleMerchants[merchantIndex];
+
+    state.accounts.utama.balance -= qrisNominal;
+
+    const nowLabel = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    state.transactions.unshift({
+      id: "QRIS-" + Date.now(),
+      type: "Pembayaran QRIS",
+      title: `QRIS ${m.name}`,
+      account: state.accounts.utama.name,
+      amount: -qrisNominal,
+      note: qrisNoteInput.value.trim() || "Pembayaran QRIS Instan",
+      date: `Hari ini, ${nowLabel}`,
+      status: "Berhasil",
+    });
+
+    state.notifications.unshift({
+      id: "NOTIF-" + Date.now(),
+      title: "Pembayaran QRIS Berhasil",
+      message: `Pembayaran ${formatRupiah(qrisNominal)} di ${m.name} berhasil diproses.`,
+      time: `Baru saja (${nowLabel})`,
+      unread: true,
+    });
+
+    saveSamudanaState(state);
+    syncQrisUI();
+    syncHeaderBalanceUI();
+
+    confirmQrisModal.hidden = true;
+    alert(`Pembayaran QRIS sebesar ${formatRupiah(qrisNominal)} ke ${m.name} berhasil!`);
+  });
+
+  syncQrisUI();
+}
+
+// ================= 11. LOGIKA DINAMIS TOP UP E-WALLET =================
+const ewalletForm = document.getElementById("ewalletForm");
+
+if (ewalletForm) {
+  let selectedProvider = "DANA";
+  let ewalletNominal = 100000;
+
+  const ewalletActiveBalance = document.getElementById("ewalletActiveBalance");
+  const ewalletPhoneLabel = document.getElementById("ewalletPhoneLabel");
+  const ewalletPhoneInput = document.getElementById("ewalletPhoneInput");
+  const ewalletOwnerName = document.getElementById("ewalletOwnerName");
+  const ewalletAmountInput = document.getElementById("ewalletAmountInput");
+  const ewalletTotalText = document.getElementById("ewalletTotalText");
+  const ewalletErrorBox = document.getElementById("ewalletErrorBox");
+  const openFavoriteContactBtn = document.getElementById("openFavoriteContactBtn");
+  const favContactDrawer = document.getElementById("favContactDrawer");
+
+  const phoneOwnerLookup = {
+    "081234567890": "JENNY AL ZAIRO",
+    "081377881122": "RIANDIKA RAHMAT",
+    "085266113344": "SITI FATIMAH",
+  };
+
+  function syncEwalletUI() {
+    const state = loadSamudanaState();
+    ewalletActiveBalance.textContent = formatRupiah(state.accounts.utama.balance);
+    ewalletTotalText.textContent = formatRupiah(ewalletNominal);
+  }
+
+  // Pilih provider e-wallet
+  document.querySelectorAll(".ewallet-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll(".ewallet-card").forEach((c) => {
+        c.classList.remove("is-active");
+        c.setAttribute("aria-checked", "false");
+        c.querySelector(".ewallet-status").textContent = "Tersedia";
+      });
+
+      card.classList.add("is-active");
+      card.setAttribute("aria-checked", "true");
+      card.querySelector(".ewallet-status").textContent = "Terhubung Instan";
+
+      selectedProvider = card.dataset.provider;
+      ewalletPhoneLabel.textContent = `Nomor Ponsel / ID Akun ${selectedProvider}`;
+    });
+  });
+
+  // Kontak favorit toggle
+  openFavoriteContactBtn.addEventListener("click", () => {
+    favContactDrawer.hidden = !favContactDrawer.hidden;
+  });
+
+  document.querySelectorAll(".fav-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      ewalletPhoneInput.value = chip.dataset.phone;
+      ewalletOwnerName.textContent = chip.dataset.owner;
+      favContactDrawer.hidden = true;
+    });
+  });
+
+  ewalletPhoneInput.addEventListener("input", () => {
+    const cleanPhone = ewalletPhoneInput.value.replace(/\D/g, "");
+    ewalletOwnerName.textContent = phoneOwnerLookup[cleanPhone] || "PENGGUNA TERVERIFIKASI";
+  });
+
+  // Nominal cepat & input bebas
+  document.querySelectorAll(".ewallet-nominal-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      ewalletNominal = Number(chip.dataset.nominal);
+      ewalletAmountInput.value = ewalletNominal.toLocaleString("id-ID");
+      document.querySelectorAll(".ewallet-nominal-chip").forEach((c) => c.classList.remove("is-selected"));
+      chip.classList.add("is-selected");
+      syncEwalletUI();
+    });
+  });
+
+  ewalletAmountInput.addEventListener("input", () => {
+    const digits = ewalletAmountInput.value.replace(/\D/g, "");
+    ewalletNominal = Number(digits || 0);
+    ewalletAmountInput.value = ewalletNominal > 0 ? ewalletNominal.toLocaleString("id-ID") : "";
+    document.querySelectorAll(".ewallet-nominal-chip").forEach((c) => {
+      c.classList.toggle("is-selected", Number(c.dataset.nominal) === ewalletNominal);
+    });
+    syncEwalletUI();
+  });
+
+  // Modal Konfirmasi Top Up
+  const confirmEwalletModal = document.getElementById("confirmEwalletModal");
+  const cancelEwalletConfirmBtn = document.getElementById("cancelEwalletConfirmBtn");
+  const executeEwalletBtn = document.getElementById("executeEwalletBtn");
+
+  ewalletForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const state = loadSamudanaState();
+    const cleanPhone = ewalletPhoneInput.value.replace(/\D/g, "");
+
+    if (cleanPhone.length < 9) {
+      ewalletErrorBox.hidden = false;
+      ewalletErrorBox.textContent = "Nomor ponsel / ID e-wallet minimal 9 digit angka.";
+      return;
+    }
+
+    if (ewalletNominal < 10000 || ewalletNominal > 10000000) {
+      ewalletErrorBox.hidden = false;
+      ewalletErrorBox.textContent = "Nominal top up harus antara Rp 10.000 hingga Rp 10.000.000.";
+      return;
+    }
+
+    if (ewalletNominal > state.accounts.utama.balance) {
+      ewalletErrorBox.hidden = false;
+      ewalletErrorBox.textContent = "Saldo Tabungan Samudana Utama tidak mencukupi.";
+      return;
+    }
+
+    ewalletErrorBox.hidden = true;
+    document.getElementById("confEwalletProvider").textContent = selectedProvider;
+    document.getElementById("confEwalletPhone").textContent = ewalletPhoneInput.value.trim();
+    document.getElementById("confEwalletOwner").textContent = ewalletOwnerName.textContent;
+    document.getElementById("confEwalletTotal").textContent = formatRupiah(ewalletNominal);
+
+    confirmEwalletModal.hidden = false;
+  });
+
+  cancelEwalletConfirmBtn.addEventListener("click", () => {
+    confirmEwalletModal.hidden = true;
+  });
+
+  executeEwalletBtn.addEventListener("click", () => {
+    const state = loadSamudanaState();
+    const owner = ewalletOwnerName.textContent;
+    const phone = ewalletPhoneInput.value.trim();
+
+    state.accounts.utama.balance -= ewalletNominal;
+
+    const nowLabel = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    state.transactions.unshift({
+      id: "EWALLET-" + Date.now(),
+      type: "Top Up E-Wallet",
+      title: `Top Up ${selectedProvider} (${phone})`,
+      account: state.accounts.utama.name,
+      amount: -ewalletNominal,
+      note: `a.n. ${owner}`,
+      date: `Hari ini, ${nowLabel}`,
+      status: "Berhasil",
+    });
+
+    state.notifications.unshift({
+      id: "NOTIF-" + Date.now(),
+      title: `Top Up ${selectedProvider} Berhasil`,
+      message: `Isi saldo ${selectedProvider} sebesar ${formatRupiah(ewalletNominal)} ke ${owner} (${phone}) berhasil.`,
+      time: `Baru saja (${nowLabel})`,
+      unread: true,
+    });
+
+    saveSamudanaState(state);
+    syncEwalletUI();
+    syncHeaderBalanceUI();
+
+    confirmEwalletModal.hidden = true;
+    alert(`Top Up ${selectedProvider} sebesar ${formatRupiah(ewalletNominal)} ke ${owner} berhasil!`);
+  });
+
+  syncEwalletUI();
+}
