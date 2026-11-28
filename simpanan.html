@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produk Simpanan — Bank Samudana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="simpanan.css" />
+</head>
+<body>
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Beranda Bank Samudana">
+        <img
+          src="assets/logo-samudana.png"
+          alt="Logo Samudana"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="brand-fallback" style="display: none;">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4" stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1" stroke="#0060AB" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">samudana</span>
+          <span class="brand-sub">tempat kita bermuara</span>
+        </span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="simpanan.html" class="nav-link is-active">Simpanan</a>
+        <a href="index.html#kredit" class="nav-link">Kredit</a>
+        <a href="index.html#layanan-digital" class="nav-link">Layanan Digital</a>
+        <a href="index.html#tentang-kami" class="nav-link">Tentang Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" aria-label="Bantuan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M9.5 9.2a2.6 2.6 0 0 1 5 0.9c0 1.8-2.5 2.3-2.5 3.9"></path>
+            <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
+
+        <button class="icon-btn has-notif" type="button" aria-label="Notifikasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+
+        <span class="header-divider" aria-hidden="true"></span>
+
+        <div class="user-pill">
+          <div class="user-info">
+            <span class="user-greeting">Halo, Nasabah</span>
+            <span class="user-balance">Saldo: Rp 12.500.000</span>
+          </div>
+          <div class="user-avatar">
+            <img
+              src="assets/avatar-nasabah.jpg"
+              alt="Foto Profil Nasabah"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="avatar-fallback" style="display: none;">AP</span>
+          </div>
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= SECTION 1: HEADER HALAMAN & BANNER RINGKASAN SALDO ================= -->
+    <section class="sav-hero-section">
+      <div class="container">
+        <div class="sav-page-head">
+          <div class="sav-page-copy">
+            <span class="sav-eyebrow">LAYANAN SIMPANAN DIGITAL</span>
+            <h1>Produk Simpanan Bank Samudana</h1>
+            <p>
+              Kelola dana Anda dengan aman bersama solusi tabungan, giro, dan deposito berimbal hasil kompetitif.
+            </p>
+          </div>
+
+          <div class="lps-ojk-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#0d9488"/>
+              <path d="M9 12.2L11.1 14.3L15.3 10.1" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Dijamin LPS &amp; Diawasi OJK</span>
+          </div>
+        </div>
+
+        <!-- Banner Ringkasan Saldo Rekening -->
+        <div class="balance-banner">
+          <div class="balance-left">
+            <div class="balance-meta">
+              <span class="balance-caption">SALDO REKENING UTAMA</span>
+              <span class="status-pill">
+                <span class="status-dot"></span>
+                <span>Rekening Aktif</span>
+              </span>
+            </div>
+
+            <div class="balance-amount">Rp 12.500.000</div>
+
+            <div class="account-number-box">
+              <span class="acc-label">Nomor Rekening:</span>
+              <strong id="accountNumberText">8801-2938-4756</strong>
+              <button
+                type="button"
+                class="copy-acc-btn"
+                id="copyAccountBtn"
+                aria-label="Salin Nomor Rekening"
+                title="Salin Nomor Rekening"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="growth-card">
+            <div class="growth-copy">
+              <span class="growth-eyebrow">PERTUMBUHAN BULAN INI</span>
+              <strong class="growth-value">+4,2%</strong>
+              <span class="growth-sub">Bunga &amp; arus kas stabil</span>
+            </div>
+            <svg class="growth-sparkline" width="96" height="44" viewBox="0 0 96 44" fill="none" aria-hidden="true">
+              <path
+                d="M4 36C16 33 22 25 34 24C46 23 52 15 64 14C74 13 82 9 90 5"
+                stroke="#67e8f9"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <circle cx="90" cy="5" r="3.5" fill="#67e8f9" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: KARTU PERBANDINGAN PRODUK SIMPANAN ================= -->
+    <section class="sav-products-section">
+      <div class="container">
+        <div class="sav-section-head">
+          <span class="sav-eyebrow">PILIHAN PRODUK</span>
+          <h2>Bandingkan Produk Simpanan Kami</h2>
+        </div>
+
+        <div class="sav-grid">
+          <!-- 1. Tabungan Samudana Pelajar -->
+          <article class="sav-card">
+            <div class="sav-card-top">
+              <div class="sav-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <span class="sav-badge">PELAJAR TK – KULIAH</span>
+            </div>
+
+            <h3>Tabungan Samudana Pelajar</h3>
+            <p class="sav-desc">
+              Tabungan edukatif khusus pelajar &amp; mahasiswa bebas biaya admin dengan kemudahan menabung sejak dini.
+            </p>
+
+            <ul class="sav-checklist">
+              <li>Gratis transfer BI-FAST antar bank</li>
+              <li>Kartu debit edisi khusus pelajar &amp; QRIS</li>
+            </ul>
+
+            <div class="sav-spec-box">
+              <div class="spec-row">
+                <span>Setoran Awal</span>
+                <strong>Rp 5.000</strong>
+              </div>
+              <div class="spec-row">
+                <span>Saldo Minimum</span>
+                <strong>Rp 0</strong>
+              </div>
+              <div class="spec-row">
+                <span>Biaya Admin</span>
+                <strong>Rp 0/ bulan</strong>
+              </div>
+              <div class="spec-row">
+                <span>Persyaratan</span>
+                <strong>Kartu Pelajar / KTM / KIA</strong>
+              </div>
+              <div class="spec-row">
+                <span>Suku Bunga</span>
+                <span class="rate-pill">1.00% p.a. per tahun</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="sav-detail-btn"
+              data-product="pelajar"
+            >
+              Lihat Detail
+            </button>
+          </article>
+
+          <!-- 2. Tabungan Samudana Umum -->
+          <article class="sav-card">
+            <div class="sav-card-top">
+              <div class="sav-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path>
+                  <path d="M2 9v1c0 1.1.9 2 2 2h1"></path>
+                </svg>
+              </div>
+              <span class="sav-badge">UMUM &amp; POPULER</span>
+            </div>
+
+            <h3>Tabungan Samudana Umum</h3>
+            <p class="sav-desc">
+              Tabungan harian fleksibel untuk nasabah umum dengan bebas biaya bulanan dan transaksi tanpa batas.
+            </p>
+
+            <ul class="sav-checklist">
+              <li>Gratis transfer BI-FAST tanpa kuota</li>
+              <li>Kartu debit fisik &amp; virtual langsung aktif</li>
+            </ul>
+
+            <div class="sav-spec-box">
+              <div class="spec-row">
+                <span>Setoran Awal</span>
+                <strong>Rp 50.000</strong>
+              </div>
+              <div class="spec-row">
+                <span>Saldo Minimum</span>
+                <strong>Rp 20.000</strong>
+              </div>
+              <div class="spec-row">
+                <span>Biaya Admin</span>
+                <strong>Rp 10.000 / bulan</strong>
+              </div>
+              <div class="spec-row">
+                <span>Persyaratan</span>
+                <strong>e-KTP (Usia 17+)</strong>
+              </div>
+              <div class="spec-row">
+                <span>Suku Bunga</span>
+                <span class="rate-pill">0.50 % p.a. per tahun</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="sav-detail-btn"
+              data-product="umum"
+            >
+              Lihat Detail
+            </button>
+          </article>
+
+          <!-- 3. Giro Samudana -->
+          <article class="sav-card">
+            <div class="sav-card-top">
+              <div class="sav-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="3" y1="22" x2="21" y2="22"></line>
+                  <line x1="6" y1="18" x2="6" y2="11"></line>
+                  <line x1="10" y1="18" x2="10" y2="11"></line>
+                  <line x1="14" y1="18" x2="14" y2="11"></line>
+                  <line x1="18" y1="18" x2="18" y2="11"></line>
+                  <polygon points="12 2 20 7 4 7"></polygon>
+                </svg>
+              </div>
+              <span class="sav-badge">BISNIS &amp; UMKM</span>
+            </div>
+
+            <h3>Giro Samudana</h3>
+            <p class="sav-desc">
+              Rekening transaksi bisnis dengan fasilitas cek, bilyet giro, dan laporan mutasi real-time.
+            </p>
+
+            <ul class="sav-checklist">
+              <li>Mendukung transaksi Cek &amp; Bilyet Giro</li>
+              <li>Multi-otorisasi Internet Banking Bisnis</li>
+            </ul>
+
+            <div class="sav-spec-box">
+              <div class="spec-row">
+                <span>Setoran Awal</span>
+                <strong>Rp 500.000</strong>
+              </div>
+              <div class="spec-row">
+                <span>Biaya Administrasi</span>
+                <strong>Rp 25.000 / bulan</strong>
+              </div>
+              <div class="spec-row">
+                <span>Persyaratan</span>
+                <strong>e-KTP, NPWP, Dokumen Usaha</strong>
+              </div>
+              <div class="spec-row">
+                <span>Jasa Giro</span>
+                <strong>1% per tahun</strong>
+              </div>
+              <div class="spec-row">
+                <span>Penalti Saldo di bawah Minimum</span>
+                <strong>20.000</strong>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="sav-detail-btn"
+              data-product="giro"
+            >
+              Lihat Detail
+            </button>
+          </article>
+
+          <!-- 4. Deposito Samudana -->
+          <article class="sav-card">
+            <div class="sav-card-top">
+              <div class="sav-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </div>
+              <span class="sav-badge">IMBAL HASIL OPTIMAL</span>
+            </div>
+
+            <h3>Deposito Samudana</h3>
+            <p class="sav-desc">
+              Simpanan berjangka aman dengan pilihan tenor fleksibel dan suku bunga kompetitif.
+            </p>
+
+            <ul class="sav-checklist">
+              <li>Perpanjangan otomatis (ARO)</li>
+              <li>Bilyet deposito digital instan</li>
+            </ul>
+
+            <div class="sav-spec-box">
+              <div class="spec-row">
+                <span>Min. Penempatan</span>
+                <strong>Rp 1.000.000</strong>
+              </div>
+              <div class="spec-row">
+                <span>Pilihan Tenor</span>
+                <strong>1, 3, 6, 12 Bulan</strong>
+              </div>
+              <div class="spec-row">
+                <span>Penalti Sebelum Jatuh Tempo</span>
+                <strong>0,5%</strong>
+              </div>
+              <div class="spec-row">
+                <span>Pajak bunga</span>
+                <strong>20% (&gt; Rp 7.500.000)</strong>
+              </div>
+              <div class="spec-row">
+                <span>Suku Bunga</span>
+                <span class="rate-pill">hingga 3.75% p.a.</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="sav-detail-btn"
+              data-product="deposito"
+            >
+              Lihat Detail
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: FORMULIR SIMULASI PEMBUKAAN REKENING ================= -->
+    <section id="form-simulasi" class="sav-form-section">
+      <div class="container">
+        <div class="sim-form-card">
+          <div class="sim-form-grid">
+            <!-- Kolom Kiri -->
+            <div class="sim-form-info">
+              <span class="sav-eyebrow">FORMULIR PENGAJUAN</span>
+              <h2>Simulasi Pembukaan Rekening Tabungan Samudana</h2>
+              <p>
+                Lengkapi data diri di samping untuk memulai simulasi pembukaan rekening secara instan. Proses verifikasi berlangsung cepat dan aman.
+              </p>
+
+              <div class="iso-notice-box">
+                <div class="iso-notice-head">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0060AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <rect x="9" y="10" width="6" height="5" rx="1"></rect>
+                    <path d="M10 10V8a2 2 0 1 1 4 0v2"></path>
+                  </svg>
+                  <strong>Enkripsi Data Standar Perbankan</strong>
+                </div>
+                <p>
+                  Seluruh informasi pribadi Anda dilindungi dengan enkripsi end-to-end sesuai standar keamanan ISO 27001.
+                </p>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Form -->
+            <form id="accountSimForm" class="sim-inputs-grid">
+              <div class="field-group">
+                <label for="fullName">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="Contoh: Budi Santoso"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="nikInput">NIK (Nomor Induk Kependudukan)</label>
+                <input
+                  type="text"
+                  id="nikInput"
+                  name="nikInput"
+                  inputmode="numeric"
+                  maxlength="16"
+                  placeholder="16 digit angka sesuai KTP"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="phoneInput">Nomor HP</label>
+                <input
+                  type="tel"
+                  id="phoneInput"
+                  name="phoneInput"
+                  placeholder="Contoh: 081234567890"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="productSelect">Pilihan Jenis Tabungan</label>
+                <div class="select-wrap">
+                  <select id="productSelect" name="productSelect">
+                    <option value="pelajar">Tabungan Samudana Pelajar</option>
+                    <option value="umum">Tabungan Samudana Umum</option>
+                    <option value="giro">Giro Samudana</option>
+                    <option value="deposito">Deposito Samudana</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="initialDeposit">Setoran Awal</label>
+                <div class="currency-input">
+                  <span>Rp</span>
+                  <input
+                    type="number"
+                    id="initialDeposit"
+                    name="initialDeposit"
+                    value="20000"
+                    min="5000"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="openingFee">Biaya Pembukaan Rekening</label>
+                <div class="currency-input is-readonly">
+                  <span>Rp</span>
+                  <input
+                    type="number"
+                    id="openingFee"
+                    name="openingFee"
+                    value="20000"
+                    readonly
+                  />
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="submit-cyan-btn">
+                  <span>Ajukan Pembukaan Rekening</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="simResultAlert" class="sim-result-alert" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL DETAIL PRODUK ================= -->
+  <div class="product-modal-backdrop" id="productModal" hidden>
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <div class="modal-head">
+        <div>
+          <span class="sav-badge" id="modalProductBadge">PRODUK SIMPANAN</span>
+          <h3 id="modalProductTitle">Detail Produk</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Tutup">✕</button>
+      </div>
+      <p id="modalProductSummary" class="modal-summary"></p>
+      <ul id="modalProductBenefits" class="sav-checklist modal-list"></ul>
+      <div class="modal-actions">
+        <button type="button" class="submit-cyan-btn" id="selectProductForFormBtn">
+          Pilih Produk Ini untuk Simulasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand">
+            <img
+              src="assets/logo-samudana.png"
+              alt="Logo Samudana"
+              class="brand-logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="brand-fallback" style="display: none;">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M18.5 7.5C16.2 5.7 12.4 5.8 10.6 7.8C8.8 9.8 9.6 12.2 13.5 13.3C17.4 14.4 18.4 17 16.4 19.2C14.4 21.4 10.5 21.4 8.2 19.4" stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M20.5 9.2C18.2 7.4 14.4 7.5 12.6 9.5C10.8 11.5 11.6 13.9 15.5 15C19.4 16.1 20.4 18.7 18.4 20.9C16.4 23.1 12.5 23.1 10.2 21.1" stroke="#0060AB" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">samudana</span>
+              <span class="brand-sub">tempat kita bermuara</span>
+            </span>
+          </a>
+
+          <p class="footer-about">
+            Solusi perbankan terpercaya yang menggabungkan keamanan institusional dengan kecepatan teknologi perbankan modern di Indonesia.
+          </p>
+
+          <p class="footer-hotline">
+            <span class="hotline-kicker">KONTAK &amp; LAYANAN NASABAH</span>
+            <strong>Halo Samudana 1500-888</strong>
+            <span class="hotline-mail">support@samudana.id</span>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Produk &amp; Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="simpanan.html">Tabungan Samudana Utama</a></li>
+            <li><a href="simpanan.html">Giro Samudana</a></li>
+            <li><a href="simpanan.html">Investasi &amp; Deposito Valas</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Layanan Digital</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#layanan-digital">Samudana Mobile</a></li>
+            <li><a href="index.html#layanan-digital">Pembayaran QRIS Nasional</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Pengawasan &amp; Regulasi</h4>
+          <div class="reg-stack">
+            <div class="reg-card">
+              <strong>OJK</strong>
+              <span>Terdaftar &amp; Diawasi</span>
+            </div>
+            <div class="reg-card">
+              <strong>LPS</strong>
+              <span>Peserta Penjaminan</span>
+            </div>
+          </div>
+          <p class="footer-reg-text">
+            Tersertifikasi ISO 27001 Information Security Management &amp; PCI-DSS Compliant.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Simulasi Aplikasi Layanan Perbankan Digital - Bank Samudana. Terdaftar dan diawasi oleh Otoritas Jasa Keuangan (OJK) serta peserta penjaminan LPS.</span>
+        <span>© 2025 PT Bank Samudana Indonesia Tbk</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notifikasi Salin -->
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">
+    Nomor rekening berhasil disalin
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
