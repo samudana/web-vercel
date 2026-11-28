@@ -512,11 +512,9 @@
     </section>
   </main>
 
- <!-- ================= MODAL 1: DETAIL TABUNGAN PELAJAR ================= -->
+<!-- ================= MODAL 1: DETAIL TABUNGAN PELAJAR ================= -->
   <div class="detail-modal-backdrop" id="modalPelajar" hidden>
     <div class="detail-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pelajarModalTitle">
-      
-      <!-- Bagian Header Modal (Sudah sesuai desain) -->
       <div class="detail-modal-header">
         <div class="detail-header-top">
           <span class="detail-category-badge badge-cyan">
@@ -546,13 +544,11 @@
             <span>Setoran Awal:</span>
             <strong class="text-blue">Rp 20.000</strong>
           </div>
-
           <div class="detail-stat-pill">
             <span class="pill-dot dot-teal"></span>
             <span>Saldo Min.:</span>
             <strong class="text-blue">Rp 0</strong>
           </div>
-
           <div class="detail-stat-pill">
             <span class="pill-dot dot-gold"></span>
             <span>Admin:</span>
@@ -561,14 +557,574 @@
         </div>
       </div>
 
-      <!-- SLOT ISI MODAL (Nanti bagian bawah desainmu ditempel di sini) -->
-      <div class="detail-modal-body" id="pelajarModalBody">
-        <!-- Menunggu potongan gambar isi & footer modal -->
+      <div class="detail-modal-body">
+        <div class="detail-info-grid">
+          <!-- Kotak 1: Fitur Utama -->
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+                </svg>
+              </span>
+              <h3>Fitur Utama</h3>
+            </div>
+            <ul class="detail-check-list">
+              <li>Bebas biaya transfer antarbank via <strong>BI-FAST</strong> (kuota hingga 25×/bulan)</li>
+              <li>Kartu debit fisik edisi khusus pelajar &amp; akses pembayaran <strong>QRIS instan</strong></li>
+              <li>Notifikasi transaksi real-time &amp; fitur kunci target tabungan (<strong>Goal Saver</strong>)</li>
+            </ul>
+          </div>
+
+          <!-- Kotak 2: Manfaat bagi Nasabah -->
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-teal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </span>
+              <h3>Manfaat bagi Nasabah</h3>
+            </div>
+            <ul class="detail-check-list">
+              <li>Melatih pengelolaan keuangan mandiri tanpa potongan saldo minimum</li>
+              <li>Praktis untuk kebutuhan sekolah/kampus &amp; transaksi nontunai harian</li>
+              <li>Dana aman, terdaftar dan diawasi <strong>OJK</strong> serta dijamin <strong>LPS</strong></li>
+            </ul>
+          </div>
+
+          <!-- Kotak 3: Rincian Biaya & Suku Bunga -->
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-gold">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+              </span>
+              <h3>Rincian Biaya &amp; Suku Bunga</h3>
+            </div>
+            <div class="detail-fee-table">
+              <div class="fee-row">
+                <span>Setoran Awal</span>
+                <strong>Rp 20.000</strong>
+              </div>
+              <div class="fee-row">
+                <span>Saldo Minimum</span>
+                <strong>Rp 0</strong>
+              </div>
+              <div class="fee-row">
+                <span>Biaya Admin Bulanan</span>
+                <strong>Rp 5.000 / bulan</strong>
+              </div>
+              <div class="fee-row">
+                <span>Ganti Kartu Hilang/Rusak</span>
+                <strong>Rp 15.000</strong>
+              </div>
+              <div class="fee-row">
+                <span>Suku Bunga</span>
+                <span class="fee-rate-badge">0,50% – 1,00% p.a.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak 4: Persyaratan & Ketentuan -->
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </span>
+              <h3>Persyaratan &amp; Ketentuan</h3>
+            </div>
+            <ul class="detail-req-list">
+              <li>WNI berstatus pelajar aktif (TK, SD, SMP, SMA, atau Mahasiswa)</li>
+              <li>Kartu Pelajar / KTM / Surat Keterangan Sekolah aktif</li>
+              <li>NIK / Kartu Keluarga (dan KTP orang tua/wali jika di bawah 17 tahun)</li>
+            </ul>
+          </div>
+        </div>
       </div>
 
+      <div class="detail-modal-footer">
+        <button type="button" class="btn-modal-close" data-close-modal="modalPelajar">Tutup</button>
+        <button type="button" class="btn-modal-cta" data-select-product="pelajar">
+          <span>Buka Tabungan Pelajar Sekarang</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- ================= MODAL 2: DETAIL TABUNGAN MASYARAKAT ================= -->
+  <div class="detail-modal-backdrop" id="modalUmum" hidden>
+    <div class="detail-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="umumModalTitle">
+      <div class="detail-modal-header">
+        <div class="detail-header-top">
+          <span class="detail-category-badge badge-gold-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.2"></circle>
+              <path d="M12 6.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"></path>
+            </svg>
+            <span>PRODUK POPULER • MASYARAKAT UMUM</span>
+          </span>
+
+          <button type="button" class="detail-close-btn" data-close-modal="modalUmum" aria-label="Tutup Detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <h2 id="umumModalTitle" class="detail-modal-title">Tabungan Samudana Masyarakat</h2>
+        <p class="detail-modal-subtitle">
+          Rekening tabungan harian fleksibel untuk masyarakat umum dan profesional dengan limit transaksi besar serta suku bunga kompetitif.
+        </p>
+
+        <div class="detail-pills-row">
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-teal"></span>
+            <span>Setoran Awal:</span>
+            <strong class="text-blue">Rp 20.000</strong>
+          </div>
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-blue"></span>
+            <span>Bunga:</span>
+            <strong class="text-blue">1,50% – 2,00% p.a.</strong>
+          </div>
+          <div class="detail-stat-pill pill-gold-soft">
+            <span class="pill-dot dot-gold"></span>
+            <span>Gratis Transfer:</span>
+            <strong class="text-amber">50×/bln</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-modal-body">
+        <div class="detail-info-grid">
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-teal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <h3>Fitur Utama</h3>
+            </div>
+            <ul class="detail-check-list">
+              <li>Gratis biaya transfer antarbank via <strong>BI-FAST</strong> hingga <strong>50×/bulan</strong></li>
+              <li>Kartu debit fisik &amp; virtual instan langsung aktif setelah pembukaan</li>
+              <li>Tarik tunai tanpa kartu (<strong>cardless</strong>) di ATM mitra &amp; e-Statement otomatis</li>
+            </ul>
+          </div>
+
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+                </svg>
+              </span>
+              <h3>Manfaat bagi Nasabah</h3>
+            </div>
+            <ul class="detail-check-list">
+              <li>Kemudahan mengatur arus kas harian dalam satu aplikasi terintegrasi</li>
+              <li>Imbal hasil tabungan lebih optimal dibanding tabungan konvensional</li>
+              <li>Keamanan berlapis dengan otentikasi biometrik &amp; enkripsi data standar perbankan</li>
+            </ul>
+          </div>
+
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-gold">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+              </span>
+              <h3>Rincian Biaya &amp; Suku Bunga</h3>
+            </div>
+            <div class="detail-fee-table">
+              <div class="fee-row">
+                <span>Setoran Awal</span>
+                <strong>Rp 20.000</strong>
+              </div>
+              <div class="fee-row">
+                <span>Saldo Minimum</span>
+                <strong>Rp 20.000</strong>
+              </div>
+              <div class="fee-row">
+                <span>Biaya Admin Bulanan</span>
+                <strong>Rp 25.000 / bulan</strong>
+              </div>
+              <div class="fee-row">
+                <span>Penalti Saldo &lt; Minimum</span>
+                <strong class="text-amber">Rp 5.000 / bulan</strong>
+              </div>
+              <div class="fee-row">
+                <span>Suku Bunga</span>
+                <span class="fee-rate-badge">1,50% – 2,00% p.a.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </span>
+              <h3>Persyaratan &amp; Ketentuan</h3>
+            </div>
+            <ul class="detail-req-list">
+              <li>Warga Negara Indonesia (WNI) berusia minimal 17 tahun</li>
+              <li>Memiliki <strong>e-KTP</strong> yang sah dan nomor ponsel/email aktif</li>
+              <li>Melakukan setoran awal minimal <strong>Rp 20.000</strong> saat aktivasi rekening</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-modal-footer">
+        <button type="button" class="btn-modal-close" data-close-modal="modalUmum">Tutup</button>
+        <button type="button" class="btn-modal-cta" data-select-product="umum">
+          <span>Buka Tabungan Masyarakat Sekarang</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: DETAIL DEPOSITO SAMUDANA ================= -->
+  <div class="detail-modal-backdrop" id="modalDeposito" hidden>
+    <div class="detail-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="depositoModalTitle">
+      <div class="detail-modal-header">
+        <div class="detail-header-top">
+          <span class="detail-category-badge badge-gold-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>SIMPANAN BERJANGKA • DIJAMIN LPS</span>
+          </span>
+
+          <button type="button" class="detail-close-btn" data-close-modal="modalDeposito" aria-label="Tutup Detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <h2 id="depositoModalTitle" class="detail-modal-title">Deposito Samudana</h2>
+        <p class="detail-modal-subtitle">
+          Simpanan berjangka dengan tingkat suku bunga kompetitif dan pilihan tenor fleksibel untuk mengoptimalkan pengembangan dana secara aman.
+        </p>
+
+        <div class="detail-pills-row">
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-teal"></span>
+            <span>Min. Penempatan:</span>
+            <strong class="text-navy">Rp 500.000</strong>
+          </div>
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-blue"></span>
+            <span>Admin:</span>
+            <strong class="text-blue">Rp 0 (Gratis)</strong>
+          </div>
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-gold"></span>
+            <span>Bunga:</span>
+            <strong class="text-amber">s.d. 3,75% p.a.</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-modal-body">
+        <div class="detail-info-grid">
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-teal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <h3>Fitur Utama</h3>
+            </div>
+            <ul class="detail-check-list">
+              <li>Pilihan jangka waktu (tenor) fleksibel: <strong>1, 3, 6, dan 12 bulan</strong></li>
+              <li>Fitur perpanjangan otomatis: <strong>ARO (Pokok / Pokok+Bunga)</strong> &amp; <strong>Non-ARO</strong></li>
+              <li>Penerbitan <strong>Bilyet Deposito Digital</strong> secara instan di aplikasi</li>
+            </ul>
+          </div>
+
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+                </svg>
+              </span>
+              <h3>Manfaat bagi Nasabah</h3>
+            </div>
+            <ul class="detail-check-list">
+              <li>Kepastian <strong>imbal hasil tetap</strong> tanpa terpengaruh fluktuasi pasar harian</li>
+              <li><strong>Bebas biaya administrasi</strong> bulanan sehingga nilai pokok tetap utuh</li>
+              <li>Dijamin <strong>Lembaga Penjamin Simpanan (LPS)</strong> sesuai ketentuan berlaku</li>
+            </ul>
+          </div>
+
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-gold">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path>
+                </svg>
+              </span>
+              <h3>Rincian Biaya &amp; Suku Bunga</h3>
+            </div>
+            <div class="detail-fee-table">
+              <div class="fee-row">
+                <span>Min. Penempatan</span>
+                <strong>Rp 500.000</strong>
+              </div>
+              <div class="fee-row">
+                <span>Biaya Admin Bulanan</span>
+                <strong class="text-teal">Gratis (Rp 0)</strong>
+              </div>
+              <div class="fee-row">
+                <span>Penalti Break Tenor</span>
+                <strong>0,50% dari pokok</strong>
+              </div>
+              <div class="fee-row">
+                <span>Pajak Bunga</span>
+                <strong>20% (&gt; Rp 7,5 Juta)</strong>
+              </div>
+            </div>
+
+            <div class="tenor-section">
+              <span class="tenor-heading">BUNGA PER TENOR (P.A.)</span>
+              <div class="tenor-grid">
+                <div class="tenor-box">
+                  <span>1 Bln:</span>
+                  <strong>3,00%</strong>
+                </div>
+                <div class="tenor-box">
+                  <span>3 Bln:</span>
+                  <strong>3,25%</strong>
+                </div>
+                <div class="tenor-box">
+                  <span>6 Bln:</span>
+                  <strong>3,50%</strong>
+                </div>
+                <div class="tenor-box tenor-highlight">
+                  <span>12 Bln:</span>
+                  <strong class="text-amber">3,75%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </span>
+              <h3>Persyaratan &amp; Ketentuan</h3>
+            </div>
+            <ul class="detail-req-list">
+              <li>Memiliki rekening <strong>Tabungan Samudana aktif</strong> sebagai rekening sumber dana</li>
+              <li>Melampirkan <strong>e-KTP</strong> yang masih berlaku dan <strong>NPWP</strong> (opsional)</li>
+              <li>Pencairan sebelum tanggal jatuh tempo dikenakan penalti sesuai ketentuan yang berlaku</li>
+            </ul>
+            <div class="lps-shield-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Simpanan Deposito dilindungi LPS s.d. Rp 2 Miliar per nasabah</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-modal-footer">
+        <button type="button" class="btn-modal-close" data-close-modal="modalDeposito">Tutup</button>
+        <button type="button" class="btn-modal-cta btn-cta-navy" data-select-product="deposito">
+          <span>Simulasi Pembukaan Deposito (via Google Form)</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+<!-- ================= MODAL 4: DETAIL GIRO SAMUDANA ================= -->
+  <div class="detail-modal-backdrop" id="modalGiro" hidden>
+    <div class="detail-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="giroModalTitle">
+      <div class="detail-modal-header">
+        <div class="detail-header-top">
+          <span class="detail-category-badge badge-slate">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            <span>BISNIS, UMKM &amp; KORPORAT</span>
+          </span>
+
+          <button type="button" class="detail-close-btn" data-close-modal="modalGiro" aria-label="Tutup Detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <h2 id="giroModalTitle" class="detail-modal-title">Giro Samudana</h2>
+        <p class="detail-modal-subtitle">
+          Rekening transaksi bisnis dan korporasi yang dirancang untuk kelancaran arus kas usaha, transaksi volume tinggi, serta kemudahan administrasi keuangan.
+        </p>
+
+        <div class="detail-pills-row">
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-teal"></span>
+            <span>Setoran Awal:</span>
+            <strong class="text-blue">Rp 1.000.000</strong>
+          </div>
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-teal"></span>
+            <span>Jasa Giro:</span>
+            <strong class="text-blue">1,00% p.a.</strong>
+          </div>
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-gold"></span>
+            <strong class="text-navy">Cek &amp; Bilyet Giro</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-modal-body">
+        <div class="detail-info-grid">
+          <!-- Kotak 1: Fitur Utama -->
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path>
+                </svg>
+              </span>
+              <h3>Fitur Utama</h3>
+            </div>
+            <ul class="detail-check-list">
+              <li>Mendukung penarikan &amp; pembayaran menggunakan <strong>Cek dan Bilyet Giro (BG)</strong></li>
+              <li>Fasilitas <strong>e-Statement</strong> komprehensif real-time 24/7 untuk pembukuan</li>
+              <li>Integrasi payroll karyawan &amp; sistem <strong>multi-user approval</strong> perusahaan</li>
+            </ul>
+          </div>
+
+          <!-- Kotak 2: Manfaat bagi Nasabah -->
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-teal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </span>
+              <h3>Manfaat bagi Nasabah</h3>
+            </div>
+            <ul class="detail-check-list">
+              <li>Memisahkan keuangan pribadi dan operasional bisnis secara profesional</li>
+              <li>Meningkatkan kredibilitas transaksi usaha dengan mitra &amp; supplier</li>
+              <li>Pemantauan arus kas masuk dan keluar secara akurat kapan saja</li>
+            </ul>
+          </div>
+
+          <!-- Kotak 3: Rincian Biaya & Jasa Giro -->
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-gold">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+              </span>
+              <h3>Rincian Biaya &amp; Jasa Giro</h3>
+            </div>
+            <div class="detail-fee-table">
+              <div class="fee-row">
+                <span>Setoran Awal</span>
+                <strong>Rp 1.000.000</strong>
+              </div>
+              <div class="fee-row">
+                <span>Saldo Minimum</span>
+                <strong>Rp 500.000</strong>
+              </div>
+              <div class="fee-row">
+                <span>Biaya Admin Bulanan</span>
+                <strong>Rp 25.000 / bulan</strong>
+              </div>
+              <div class="fee-row">
+                <span>Penalti Saldo &lt; Minimum</span>
+                <strong>Rp 20.000 / bulan</strong>
+              </div>
+              <div class="fee-row">
+                <span>Jasa Giro</span>
+                <span class="fee-rate-badge">1,00% p.a.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kotak 4: Persyaratan & Ketentuan -->
+          <div class="detail-subcard">
+            <div class="subcard-head">
+              <span class="subcard-icon icon-soft-blue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </span>
+              <h3>Persyaratan &amp; Ketentuan</h3>
+            </div>
+            <ul class="detail-req-list">
+              <li>Berlaku untuk Perorangan (Pelaku Usaha/UMKM) maupun Badan Usaha (PT/CV)</li>
+              <li>Melampirkan e-KTP pemilik/pengurus &amp; NPWP (pribadi/badan usaha)</li>
+              <li>Dokumen legalitas usaha: NIB / Surat Keterangan Usaha / Akta Pendirian</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-modal-footer">
+        <button type="button" class="btn-modal-close" data-close-modal="modalGiro">Tutup</button>
+        <button type="button" class="btn-modal-cta btn-cta-navy" data-select-product="giro">
+          <span>Simulasi Pembukaan Giro (via Google Form)</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="container">
