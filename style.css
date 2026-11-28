@@ -801,7 +801,9 @@ a {
   .quick-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* ================= SHARED SECTION HEADING ================= */
+  
+}
+/* ================= SHARED SECTION HEADING ================= */
 .section-heading {
   max-width: 720px;
   margin: 0 auto 3rem;
@@ -1475,5 +1477,4 @@ a {
   .car-right {
     text-align: left;
   }
-}
 }
