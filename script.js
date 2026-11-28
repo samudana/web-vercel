@@ -1,4 +1,4 @@
-// Toggle navigasi mobile
+// ================= 1. MENU NAVIGASI MOBILE =================
 const mobileToggle = document.getElementById("mobileToggle");
 const navMenu = document.getElementById("navMenu");
 
@@ -9,7 +9,7 @@ if (mobileToggle && navMenu) {
   });
 }
 
-// Efek 3D Tilt & Sheen pada Kartu ATM saat di-hover
+// ================= 2. EFEK 3D TILT KARTU ATM (HALAMAN BERANDA) =================
 const atmCard = document.getElementById("atmCard");
 const atmSheen = document.getElementById("atmSheen");
 
@@ -38,7 +38,8 @@ if (atmCard) {
     atmCard.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0)";
   });
 }
-// ================= HALAMAN SIMPANAN INTERAKSI =================
+
+// ================= 3. SALIN NOMOR REKENING (HALAMAN SIMPANAN) =================
 const copyAccountBtn = document.getElementById("copyAccountBtn");
 const accountNumberText = document.getElementById("accountNumberText");
 const copyToast = document.getElementById("copyToast");
@@ -49,7 +50,7 @@ if (copyAccountBtn && accountNumberText) {
     try {
       await navigator.clipboard.writeText(accNum);
     } catch (_) {
-      // Fallback jika izin clipboard dibatasi
+      // Abaikan jika browser membatasi clipboard
     }
     if (copyToast) {
       copyToast.classList.add("is-visible");
@@ -61,119 +62,83 @@ if (copyAccountBtn && accountNumberText) {
   });
 }
 
-// Data Detail Produk Simpanan
-const savingsProducts = {
-  pelajar: {
-    badge: "PELAJAR TK – KULIAH",
-    title: "Tabungan Samudana Pelajar",
-    summary:
-      "Dirancang khusus untuk pelajar dan mahasiswa agar terbiasa menabung tanpa potongan biaya admin bulanan.",
-    benefits: [
-      "Setoran awal ringan mulai Rp 5.000 dengan saldo minimum Rp 0",
-      "Gratis biaya administrasi bulanan dan gratis transfer BI-FAST",
-      "Suku bunga kompetitif 1.00% p.a. per tahun dengan kartu debit khusus pelajar",
-    ],
-    defaultDeposit: 20000,
-    openingFee: 20000,
-  },
-  umum: {
-    badge: "UMUM & POPULER",
-    title: "Tabungan Samudana Umum",
-    summary:
-      "Rekening transaksi harian serba cepat dengan dukungan kartu debit fisik & virtual yang langsung aktif.",
-    benefits: [
-      "Setoran awal Rp 50.000 dengan saldo minimum Rp 20.000",
-      "Gratis transfer BI-FAST tanpa kuota dan dukungan QRIS instan",
-      "Suku bunga tabungan 0.50% p.a. per tahun",
-    ],
-    defaultDeposit: 50000,
-    openingFee: 0,
-  },
-  giro: {
-    badge: "BISNIS & UMKM",
-    title: "Giro Samudana",
-    summary:
-      "Solusi arus kas operasional usaha dan UMKM dengan fasilitas Cek, Bilyet Giro, dan multi-otorisasi.",
-    benefits: [
-      "Setoran awal Rp 500.000 dengan jasa giro 1% per tahun",
-      "Mendukung transaksi Cek, Bilyet Giro, serta Internet Banking Bisnis",
-      "Laporan mutasi real-time untuk mempermudah pembukuan usaha",
-    ],
-    defaultDeposit: 500000,
-    openingFee: 25000,
-  },
-  deposito: {
-    badge: "IMBAL HASIL OPTIMAL",
-    title: "Deposito Samudana",
-    summary:
-      "Simpanan berjangka dengan pilihan tenor 1, 3, 6, hingga 12 bulan dan bilyet deposito digital instan.",
-    benefits: [
-      "Penempatan mulai Rp 1.000.000 dengan suku bunga hingga 3.75% p.a.",
-      "Tersedia fitur perpanjangan otomatis (Automatic Roll Over / ARO)",
-      "Dijamin LPS sesuai ketentuan yang berlaku",
-    ],
-    defaultDeposit: 1000000,
-    openingFee: 0,
-  },
+// ================= 4. POP-UP DETAIL PER PRODUK SIMPANAN =================
+const detailModalMap = {
+  pelajar: "modalPelajar",
+  umum: "modalUmum",
+  giro: "modalGiro",
+  deposito: "modalDeposito",
 };
 
-const productModal = document.getElementById("productModal");
-const closeModalBtn = document.getElementById("closeModalBtn");
-const modalProductBadge = document.getElementById("modalProductBadge");
-const modalProductTitle = document.getElementById("modalProductTitle");
-const modalProductSummary = document.getElementById("modalProductSummary");
-const modalProductBenefits = document.getElementById("modalProductBenefits");
-const selectProductForFormBtn = document.getElementById("selectProductForFormBtn");
+function openDetailModal(modalId) {
+  const targetModal = document.getElementById(modalId);
+  if (!targetModal) return;
+  targetModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeDetailModal(targetModal) {
+  if (!targetModal) return;
+  targetModal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+// Klik tombol "Lihat Detail" -> buka modal yang sesuai
+document.querySelectorAll(".sav-detail-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const productKey = btn.getAttribute("data-product");
+    const modalId = detailModalMap[productKey];
+    if (modalId) {
+      openDetailModal(modalId);
+    }
+  });
+});
+
+// Klik tombol X -> tutup modal
+document.querySelectorAll("[data-close-modal]").forEach((closeBtn) => {
+  closeBtn.addEventListener("click", () => {
+    const modalId = closeBtn.getAttribute("data-close-modal");
+    closeDetailModal(document.getElementById(modalId));
+  });
+});
+
+// Klik area gelap di luar kotak modal -> tutup modal
+document.querySelectorAll(".detail-modal-backdrop").forEach((backdrop) => {
+  backdrop.addEventListener("click", (event) => {
+    if (event.target === backdrop) {
+      closeDetailModal(backdrop);
+    }
+  });
+});
+
+// Tekan tombol Escape -> tutup modal yang terbuka
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    document
+      .querySelectorAll(".detail-modal-backdrop:not([hidden])")
+      .forEach((openModal) => {
+        closeDetailModal(openModal);
+      });
+  }
+});
+
+// ================= 5. FORMULIR SIMULASI PEMBUKAAN REKENING =================
+const productDefaults = {
+  pelajar: { defaultDeposit: 20000, openingFee: 20000 },
+  umum: { defaultDeposit: 50000, openingFee: 0 },
+  giro: { defaultDeposit: 500000, openingFee: 25000 },
+  deposito: { defaultDeposit: 1000000, openingFee: 0 },
+};
+
 const productSelect = document.getElementById("productSelect");
 const initialDepositInput = document.getElementById("initialDeposit");
 const openingFeeInput = document.getElementById("openingFee");
 
-let activeModalProductKey = "pelajar";
-
 function syncProductDefaults(key) {
-  const item = savingsProducts[key];
+  const item = productDefaults[key];
   if (!item || !initialDepositInput || !openingFeeInput) return;
   initialDepositInput.value = item.defaultDeposit;
   openingFeeInput.value = item.openingFee;
-}
-
-document.querySelectorAll(".sav-detail-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const key = btn.getAttribute("data-product");
-    const item = savingsProducts[key];
-    if (!item || !productModal) return;
-
-    activeModalProductKey = key;
-    modalProductBadge.textContent = item.badge;
-    modalProductTitle.textContent = item.title;
-    modalProductSummary.textContent = item.summary;
-    modalProductBenefits.innerHTML = item.benefits
-      .map((benefit) => `<li>${benefit}</li>`)
-      .join("");
-
-    productModal.hidden = false;
-  });
-});
-
-if (closeModalBtn && productModal) {
-  closeModalBtn.addEventListener("click", () => {
-    productModal.hidden = true;
-  });
-
-  productModal.addEventListener("click", (event) => {
-    if (event.target === productModal) {
-      productModal.hidden = true;
-    }
-  });
-}
-
-if (selectProductForFormBtn && productSelect) {
-  selectProductForFormBtn.addEventListener("click", () => {
-    productSelect.value = activeModalProductKey;
-    syncProductDefaults(activeModalProductKey);
-    productModal.hidden = true;
-    document.getElementById("form-simulasi")?.scrollIntoView({ behavior: "smooth" });
-  });
 }
 
 if (productSelect) {
@@ -181,6 +146,22 @@ if (productSelect) {
     syncProductDefaults(event.target.value);
   });
 }
+
+// Tombol "Pilih Produk Ini" dari dalam modal detail (jika nanti dipakai)
+document.querySelectorAll("[data-select-product]").forEach((selectBtn) => {
+  selectBtn.addEventListener("click", () => {
+    const productKey = selectBtn.getAttribute("data-select-product");
+    if (productSelect && productDefaults[productKey]) {
+      productSelect.value = productKey;
+      syncProductDefaults(productKey);
+    }
+    const parentModal = selectBtn.closest(".detail-modal-backdrop");
+    closeDetailModal(parentModal);
+    document
+      .getElementById("form-simulasi")
+      ?.scrollIntoView({ behavior: "smooth" });
+  });
+});
 
 const accountSimForm = document.getElementById("accountSimForm");
 const simResultAlert = document.getElementById("simResultAlert");
@@ -191,15 +172,19 @@ if (accountSimForm && simResultAlert) {
     const name = document.getElementById("fullName").value.trim();
     const nik = document.getElementById("nikInput").value.trim();
     const productLabel =
-      productSelect.options[productSelect.selectedIndex]?.text || "Tabungan Samudana";
-    const depositVal = Number(initialDepositInput.value || 0).toLocaleString("id-ID");
+      productSelect.options[productSelect.selectedIndex]?.text ||
+      "Tabungan Samudana";
+    const depositVal = Number(initialDepositInput.value || 0).toLocaleString(
+      "id-ID",
+    );
 
     if (nik.length !== 16 || !/^\d+$/.test(nik)) {
       simResultAlert.hidden = false;
       simResultAlert.style.background = "#fef2f2";
       simResultAlert.style.borderColor = "#fecaca";
       simResultAlert.style.color = "#991b1b";
-      simResultAlert.textContent = "NIK harus terdiri dari 16 digit angka sesuai KTP.";
+      simResultAlert.textContent =
+        "NIK harus terdiri dari 16 digit angka sesuai KTP.";
       return;
     }
 

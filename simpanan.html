@@ -460,8 +460,7 @@
                   <select id="productSelect" name="productSelect">
                     <option value="pelajar">Tabungan Samudana Pelajar</option>
                     <option value="umum">Tabungan Samudana Umum</option>
-                    <option value="giro">Giro Samudana</option>
-                    <option value="deposito">Deposito Samudana</option>
+
                   </select>
                 </div>
               </div>
@@ -513,27 +512,63 @@
     </section>
   </main>
 
-  <!-- ================= MODAL DETAIL PRODUK ================= -->
-  <div class="product-modal-backdrop" id="productModal" hidden>
-    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
-      <div class="modal-head">
-        <div>
-          <span class="sav-badge" id="modalProductBadge">PRODUK SIMPANAN</span>
-          <h3 id="modalProductTitle">Detail Produk</h3>
+ <!-- ================= MODAL 1: DETAIL TABUNGAN PELAJAR ================= -->
+  <div class="detail-modal-backdrop" id="modalPelajar" hidden>
+    <div class="detail-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pelajarModalTitle">
+      
+      <!-- Bagian Header Modal (Sudah sesuai desain) -->
+      <div class="detail-modal-header">
+        <div class="detail-header-top">
+          <span class="detail-category-badge badge-cyan">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            <span>TABUNGAN PELAJAR &amp; MAHASISWA</span>
+          </span>
+
+          <button type="button" class="detail-close-btn" data-close-modal="modalPelajar" aria-label="Tutup Detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
-        <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Tutup">✕</button>
+
+        <h2 id="pelajarModalTitle" class="detail-modal-title">Tabungan Samudana Pelajar</h2>
+        <p class="detail-modal-subtitle">
+          Rekening simpanan khusus pelajar dan mahasiswa untuk membangun kebiasaan menabung sejak dini dengan biaya ringan dan akses digital penuh.
+        </p>
+
+        <div class="detail-pills-row">
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-teal"></span>
+            <span>Setoran Awal:</span>
+            <strong class="text-blue">Rp 20.000</strong>
+          </div>
+
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-teal"></span>
+            <span>Saldo Min.:</span>
+            <strong class="text-blue">Rp 0</strong>
+          </div>
+
+          <div class="detail-stat-pill">
+            <span class="pill-dot dot-gold"></span>
+            <span>Admin:</span>
+            <strong class="text-navy">Rp 5.000/bln</strong>
+          </div>
+        </div>
       </div>
-      <p id="modalProductSummary" class="modal-summary"></p>
-      <ul id="modalProductBenefits" class="sav-checklist modal-list"></ul>
-      <div class="modal-actions">
-        <button type="button" class="submit-cyan-btn" id="selectProductForFormBtn">
-          Pilih Produk Ini untuk Simulasi
-        </button>
+
+      <!-- SLOT ISI MODAL (Nanti bagian bawah desainmu ditempel di sini) -->
+      <div class="detail-modal-body" id="pelajarModalBody">
+        <!-- Menunggu potongan gambar isi & footer modal -->
       </div>
+
     </div>
   </div>
 
-  <!-- ================= FOOTER ================= -->
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="container">
