@@ -801,4 +801,679 @@ a {
   .quick-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* ================= SHARED SECTION HEADING ================= */
+.section-heading {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.section-pill {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.pill-blue {
+  background: #e8f1fc;
+  color: var(--blue-700);
+}
+
+.section-heading h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.65rem, 2.8vw, 2rem); /* 32px */
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--navy-950);
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--slate-600);
+}
+
+/* ================= SECTION 3: IDENTITAS & PRINSIP UTAMA ================= */
+.identity-section {
+  padding: 3.5rem 0 4.5rem;
+  background-color: var(--slate-50);
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.identity-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid #edf2f7;
+  border-radius: 16px;
+  padding: 1.6rem 1.45rem;
+  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.identity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(11, 42, 74, 0.08);
+}
+
+.id-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.id-blue {
+  background: #eaf2fc;
+  color: var(--blue-700);
+}
+
+.id-teal {
+  background: #e6f7f5;
+  color: var(--teal-600);
+}
+
+.identity-card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem; /* 16px */
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--navy-950);
+}
+
+.identity-card p {
+  margin: 0 0 1.4rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+  flex: 1;
+}
+
+.id-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.id-tag-blue {
+  background: #eef5fd;
+  color: var(--blue-700);
+}
+
+.id-tag-teal {
+  background: #eaf8f6;
+  color: var(--teal-600);
+}
+
+.car-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1.4rem 1.75rem;
+  border-radius: 16px;
+  background: #eaf1fb;
+  border: 1px solid #d5e4f8;
+}
+
+.car-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.car-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--navy-950);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.car-left h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-950);
+}
+
+.car-left p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--slate-600);
+}
+
+.car-right {
+  text-align: right;
+}
+
+.car-label {
+  display: block;
+  font-size: 0.625rem; /* 10px */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--slate-500);
+  margin-bottom: 0.2rem;
+}
+
+.car-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--blue-700);
+}
+
+/* ================= SECTION 4: TIGA PILAR LAYANAN UTAMA ================= */
+.pillars-section {
+  padding: 4.5rem 0;
+  background: var(--white);
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid #e9eef5;
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 8px 24px rgba(11, 42, 74, 0.04);
+}
+
+.pillar-featured {
+  border: 1.5px solid #cde0f8;
+  box-shadow: 0 18px 40px rgba(0, 96, 171, 0.1);
+}
+
+.featured-ribbon {
+  position: absolute;
+  top: -13px;
+  left: 1.75rem;
+  background: var(--gold-400);
+  color: var(--navy-950);
+  font-size: 0.625rem; /* 10px */
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+}
+
+.pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.pillar-chip {
+  font-size: 0.625rem; /* 10px */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+}
+
+.chip-blue {
+  background: #eaf2fc;
+  color: var(--blue-700);
+}
+
+.chip-teal {
+  background: #e6f7f5;
+  color: var(--teal-600);
+}
+
+.chip-gold {
+  background: #fef6e4;
+  color: #b45309;
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.icon-blue {
+  background: #eaf2fc;
+  color: var(--blue-700);
+}
+
+.icon-teal {
+  background: #e6f7f5;
+  color: var(--teal-600);
+}
+
+.pillar-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy-950);
+}
+
+.pillar-desc {
+  margin: 0 0 1.35rem;
+  font-size: 0.825rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+.pillar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+  display: grid;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.pillar-list li {
+  position: relative;
+  padding-left: 1.55rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--slate-900);
+}
+
+.pillar-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.list-blue li::before {
+  border: 1.5px solid var(--blue-700);
+  color: var(--blue-700);
+}
+
+.list-teal li::before {
+  border: 1.5px solid var(--teal-600);
+  color: var(--teal-600);
+}
+
+.pillar-footer {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pillar-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.note-blue {
+  background: #f0f6fe;
+  color: var(--navy-900);
+}
+
+.note-teal {
+  background: #eaf8f6;
+  color: #0f524c;
+}
+
+.pillar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pillar-btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-soft-blue {
+  background: #f3f7fd;
+  color: var(--blue-700);
+}
+
+.btn-soft-neutral {
+  background: #f6f8fb;
+  color: var(--navy-950);
+}
+
+.btn-primary-blue {
+  background: var(--blue-700);
+  color: var(--white);
+}
+
+.btn-primary-blue:hover {
+  background: #004f8f;
+}
+
+/* ================= SECTION 5: KEUNGGULAN & BANNER BANTUAN ================= */
+.advantage-section {
+  padding: 4.5rem 0 5rem;
+  background: var(--slate-50);
+}
+
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.adv-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid #edf2f7;
+  border-radius: 16px;
+  padding: 1.6rem 1.45rem;
+  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.04);
+}
+
+.adv-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #eaf2fc;
+  color: var(--blue-700);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.15rem;
+}
+
+.adv-card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.975rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--navy-950);
+}
+
+.adv-card p {
+  margin: 0 0 1.4rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+  flex: 1;
+}
+
+.adv-kicker {
+  padding-top: 0.85rem;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.625rem; /* 10px */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--blue-700);
+}
+
+/* Banner Bantuan */
+.support-banner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 2.25rem;
+  padding: 2.5rem 2.75rem;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #0b2a4a 0%, #054480 55%, #0060ab 100%);
+  color: var(--white);
+  box-shadow: 0 20px 44px rgba(11, 42, 74, 0.18);
+}
+
+.support-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+}
+
+.support-copy h3 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+}
+
+.support-copy p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.support-links {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.support-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  font-size: 0.8375rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.support-item:hover {
+  transform: translateX(3px);
+}
+
+.support-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.support-item-primary {
+  background: var(--white);
+  color: var(--navy-950);
+}
+
+.support-item-glass {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
+.support-item-glass:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+  background-color: var(--navy-900);
+  color: rgba(255, 255, 255, 0.72);
+  padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 0.85fr 1.25fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-about {
+  margin: 1.25rem 0 1.35rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-hotline {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.footer-hotline strong {
+  color: var(--white);
+  margin-left: 0.35rem;
+}
+
+.footer-heading {
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+  font-size: 0.8125rem;
+}
+
+.footer-links a:hover {
+  color: var(--white);
+}
+
+.footer-reg-text {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.reg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.reg-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--white);
+  padding: 0.35rem 0.65rem;
+  border-radius: 7px;
+  background: rgba(0, 21, 45, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ssl-note {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(0, 21, 45, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-legal-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-legal-links a:hover {
+  color: var(--white);
+}
+
+/* ================= RESPONSIVE TAMBAHAN ================= */
+@media (max-width: 1024px) {
+  .identity-grid,
+  .advantage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-banner {
+    grid-template-columns: 1fr;
+    padding: 2rem 1.75rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .identity-grid,
+  .advantage-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .car-right {
+    text-align: left;
+  }
+}
 }
