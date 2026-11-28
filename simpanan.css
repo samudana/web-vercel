@@ -351,6 +351,7 @@
 .sav-form-section {
   padding: 0 0 4.5rem;
   background-color: var(--slate-50);
+  scroll-margin-top: 96px; /* Jarak aman di bawah header sticky */
 }
 
 .sim-form-card {
