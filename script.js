@@ -266,11 +266,19 @@ function formatRupiah(num) {
 function syncHeaderBalanceUI() {
   const state = loadSamudanaState();
   const mainBalance = state.accounts.utama.balance;
+
+  // Sinkronkan saldo di header semua halaman
   document
     .querySelectorAll(".user-balance, #headerUserBalance")
     .forEach((el) => {
       el.textContent = "Saldo: " + formatRupiah(mainBalance);
     });
+
+  // Sinkronkan saldo aktif rekening utama di halaman simpanan.html
+  const simpananBalanceEl = document.getElementById("simpananActiveBalance");
+  if (simpananBalanceEl) {
+    simpananBalanceEl.textContent = formatRupiah(mainBalance);
+  }
 }
 
 syncHeaderBalanceUI();
