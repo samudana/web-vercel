@@ -1,0 +1,267 @@
+/* ================= HALAMAN KREDIT & PEMBIAYAAN (BAGIAN ATAS) ================= */
+.kredit-main {
+  padding: 2rem 0 4rem;
+  background: #f4f7fb;
+}
+
+.kredit-hero {
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+
+.kredit-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.85rem, 3.1vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--navy-950);
+}
+
+.kredit-hero p {
+  margin: 0 0 1.4rem;
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: var(--slate-600);
+}
+
+.kredit-feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.kredit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy-950);
+  box-shadow: 0 4px 12px rgba(11, 42, 74, 0.03);
+}
+
+.kp-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+}
+
+.kp-icon.is-navy { background: #e8eef7; color: var(--navy-950); }
+.kp-icon.is-teal { background: #e1f6f5; color: #0d9488; }
+.kp-icon.is-blue { background: #e6f0fc; color: var(--blue-700); }
+
+/* Katalog Pilihan Produk Pembiayaan */
+.kredit-catalog-head {
+  margin-bottom: 1.35rem;
+}
+
+.kredit-catalog-head h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy-950);
+}
+
+.kredit-catalog-head p {
+  margin: 0;
+  font-size: 0.825rem;
+  color: var(--slate-600);
+}
+
+/* Tab Filter Kategori */
+.kredit-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.kredit-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: var(--white);
+  color: var(--slate-600);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.kredit-tab-btn .tab-count-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #f1f5fb;
+  color: var(--slate-600);
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.kredit-tab-btn.is-active {
+  background: var(--navy-950);
+  border-color: var(--navy-950);
+  color: var(--white);
+}
+
+.kredit-tab-btn.is-active .tab-count-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
+/* Grid 2x2 Kartu Produk Kredit */
+.kredit-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.kredit-product-card {
+  background: var(--white);
+  border: 1px solid #e6edf5;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 30px rgba(11, 42, 74, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+}
+
+.kredit-product-card[hidden] {
+  display: none;
+}
+
+.product-tag-pill {
+  display: inline-block;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.85rem;
+}
+
+.product-tag-pill.is-cyan {
+  background: #dff6f7;
+  color: #0e7490;
+}
+
+.product-tag-pill.is-blue {
+  background: #e1eefc;
+  color: var(--blue-700);
+}
+
+.kredit-product-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy-950);
+}
+
+.product-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+/* Kotak Abu-abu Spesifikasi Kredit */
+.product-spec-box {
+  background: #f4f7fc;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8rem;
+}
+
+.spec-row > span:first-child {
+  color: var(--slate-500);
+}
+
+.spec-row strong {
+  color: var(--navy-950);
+  font-weight: 700;
+  text-align: right;
+}
+
+.rate-chip {
+  padding: 0.22rem 0.65rem;
+  border-radius: 7px;
+  background: #dcebfa;
+  color: var(--blue-700);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* 2 Tombol Bawah Kartu */
+.product-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.btn-kredit-detail {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: var(--white);
+  color: var(--navy-950);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-kredit-detail:hover {
+  border-color: #cbd5e1;
+  background: #f8fafd;
+}
+
+.btn-kredit-apply {
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: var(--blue-700);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-kredit-apply:hover {
+  background: #004f8f;
+}
+
+@media (max-width: 860px) {
+  .kredit-products-grid {
+    grid-template-columns: 1fr;
+  }
+}

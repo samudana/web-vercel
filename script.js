@@ -1752,3 +1752,131 @@ if (downloadArchiveBtn) {
     );
   });
 }
+// ================= 16. KATALOG & DETAIL PRODUK KREDIT (BAGIAN ATAS) =================
+const kreditProductsGrid = document.getElementById("kreditProductsGrid");
+
+if (kreditProductsGrid) {
+  const kreditProductInfo = {
+    kta: {
+      tag: "KREDIT PERORANGAN • TANPA JAMINAN",
+      title: "Kredit Tanpa Agunan (KTA) Samudana",
+      subtitle: "Pencairan dana cepat 1×24 jam tanpa jaminan aset untuk berbagai kebutuhan pribadi.",
+      specs: [
+        { label: "Plafon Pinjaman", value: "Rp 5.000.000 – Rp 100.000.000" },
+        { label: "Suku Bunga", value: "0,85% / bulan (Flat Tetap)" },
+        { label: "Tenor Angsuran", value: "6, 12, 24, hingga 36 Bulan" },
+        { label: "Syarat Dokumen", value: "e-KTP, NPWP, Slip Gaji / Mutasi 3 Bulan" },
+        { label: "Persetujuan", value: "Otomatis via e-KYC Bank Samudana" },
+      ],
+    },
+    kur: {
+      tag: "UMKM • BUNGA RENDAH 6% P.A.",
+      title: "Kredit Usaha Rakyat (KUR) Samudana",
+      subtitle: "Dukungan pembiayaan bersubsidi pemerintah bagi pelaku UMKM untuk modal kerja maupun investasi.",
+      specs: [
+        { label: "Plafon Pinjaman", value: "Rp 10.000.000 – Rp 500.000.000" },
+        { label: "Suku Bunga", value: "6,00% / tahun (Efektif)" },
+        { label: "Biaya Provisi & Admin", value: "Rp 0 (Gratis)" },
+        { label: "Agunan", value: "Tanpa Agunan Tambahan s.d. Rp 100 Juta" },
+        { label: "Syarat Dokumen", value: "e-KTP, NIB / SKU, Usaha Aktif Min. 6 Bulan" },
+      ],
+    },
+    kkb: {
+      tag: "MOBIL BARU, BEKAS & MOTOR",
+      title: "Kredit Kendaraan Bermotor (KKB) Samudana",
+      subtitle: "Wujudkan kendaraan impian dengan uang muka ringan dan perlindungan asuransi All Risk / TLO.",
+      specs: [
+        { label: "Plafon Pinjaman", value: "Rp 10.000.000 – Rp 500.000.000" },
+        { label: "Uang Muka (DP)", value: "Mulai 20% (Baru) / 30% (Bekas)" },
+        { label: "Suku Bunga", value: "Mulai 2,00% / tahun (Flat Tetap)" },
+        { label: "Tenor Angsuran", value: "12 – 60 Bulan" },
+        { label: "Syarat Dokumen", value: "e-KTP, KK, NPWP, Rekening Koran 3 Bulan" },
+      ],
+    },
+    kmk: {
+      tag: "SKALA BISNIS • PLAFON S.D. 1 M",
+      title: "Kredit Modal Kerja (KMK) Samudana",
+      subtitle: "Fasilitas pembiayaan fleksibel untuk perputaran kas, pengadaan stok, dan ekspansi bisnis.",
+      specs: [
+        { label: "Plafon Pinjaman", value: "Rp 50.000.000 – Rp 1.000.000.000" },
+        { label: "Suku Bunga", value: "10,50% / tahun (Efektif)" },
+        { label: "Tenor Angsuran", value: "12 – 60 Bulan" },
+        { label: "Agunan Pokok", value: "SHM/SHGB, BPKB Kendaraan, atau Deposito" },
+        { label: "Syarat Dokumen", value: "Legalitas Usaha, Laporan Keuangan 2 Tahun" },
+      ],
+    },
+  };
+
+  let activeModalProductKey = "kur";
+
+  // Filter tab kategori (Semua Produk / Kredit Konsumtif / Kredit Produktif)
+  document.querySelectorAll(".kredit-tab-btn").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".kredit-tab-btn").forEach((t) => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+
+      const filter = tab.dataset.kreditFilter;
+      document.querySelectorAll(".kredit-product-card").forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.category !== filter;
+      });
+    });
+  });
+
+  // Modal Lihat Detail
+  const kreditDetailModal = document.getElementById("kreditDetailModal");
+  const closeKreditDetailBtn = document.getElementById("closeKreditDetailBtn");
+  const applyFromDetailBtn = document.getElementById("applyFromDetailBtn");
+
+  document.querySelectorAll(".btn-kredit-detail").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeModalProductKey = btn.dataset.productKey;
+      const info = kreditProductInfo[activeModalProductKey];
+      if (!info) return;
+
+      document.getElementById("kdTag").textContent = info.tag;
+      document.getElementById("kreditDetailTitle").textContent = info.title;
+      document.getElementById("kdSubtitle").textContent = info.subtitle;
+      document.getElementById("kdSpecList").innerHTML = info.specs
+        .map(
+          (row) => `
+          <div class="confirm-row">
+            <span>${row.label}</span>
+            <strong>${row.value}</strong>
+          </div>
+        `
+        )
+        .join("");
+
+      kreditDetailModal.hidden = false;
+    });
+  });
+
+  if (closeKreditDetailBtn) {
+    closeKreditDetailBtn.addEventListener("click", () => {
+      kreditDetailModal.hidden = true;
+    });
+  }
+
+  // Tombol Ajukan di kartu & modal siap diarahkan ke Simulasi Angsuran
+  function jumpToSimulasiKredit(productKey) {
+    const selectEl = document.getElementById("simulasiProductSelect");
+    if (selectEl) {
+      selectEl.value = productKey;
+      selectEl.dispatchEvent(new Event("change"));
+      selectEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      alert("Bagian Simulasi Angsuran Kredit akan segera disambungkan di bawah bagian ini!");
+    }
+  }
+
+  document.querySelectorAll(".btn-kredit-apply").forEach((btn) => {
+    btn.addEventListener("click", () => jumpToSimulasiKredit(btn.dataset.selectSimulasi));
+  });
+
+  if (applyFromDetailBtn) {
+    applyFromDetailBtn.addEventListener("click", () => {
+      kreditDetailModal.hidden = true;
+      jumpToSimulasiKredit(activeModalProductKey);
+    });
+  }
+}
