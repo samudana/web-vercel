@@ -2076,3 +2076,314 @@ if (kreditProductsGrid) {
     });
   });
 }
+// ================= 17. KALKULATOR SIMULASI ANGSURAN KREDIT DINAMIS =================
+const simulasiProductSelect = document.getElementById("simulasiProductSelect");
+
+if (simulasiProductSelect) {
+  const SIMULASI_GFORM_URL =
+    "https://docs.google.com/forms/d/1G6Aq6VBUzyvC4FodeMGPs8MlHlnNRRuJSj46dfZCLoI/edit";
+
+  function formatRupiahNumber(num) {
+    return Math.round(num).toLocaleString("id-ID");
+  }
+
+  function formatJutaShort(num) {
+    if (num >= 1000000000) {
+      const m = num / 1000000000;
+      return `Rp ${Number.isInteger(m) ? m : m.toFixed(1).replace(".", ",")} Miliar`;
+    }
+    const jt = num / 1000000;
+    return `Rp ${Number.isInteger(jt) ? jt : jt.toFixed(1).replace(".", ",")} Jt`;
+  }
+
+  const simulasiProductsConfig = {
+    kur: {
+      icon: "🏪",
+      amountLabel: "Nominal Pinjaman",
+      maxBadge: "Maks. Rp 500 Jt",
+      min: 10000000,
+      max: 500000000,
+      step: 5000000,
+      defaultAmount: 50000000,
+      tenors: [6, 12, 24, 36, 48, 60],
+      defaultTenor: 24,
+      methodBadge: "Efektif Anuitas",
+      showChoiceScale: true,
+      getTierPill: (amount) => (amount <= 100000000 ? "KUR Mikro" : "KUR Kecil"),
+      infoHtml:
+        'Suku bunga acuan KUR: <strong>6,00% efektif per tahun.</strong> Bebas biaya provisi &amp; administrasi (KUR Mikro s.d. Rp 100 Jt tanpa agunan tambahan).',
+      getDisclaimer: (amount) =>
+        amount <= 100000000
+          ? "Simulasi bersifat estimasi untuk KUR Mikro (usaha berjalan min. 6 bulan). Biaya e-Materai Rp 10.000 & asuransi mengikuti ketentuan."
+          : "Simulasi bersifat estimasi untuk KUR Kecil (> Rp 100 Jt – Rp 500 Jt dengan agunan tambahan). Biaya notaris & appraisal mengikuti ketentuan.",
+      calculate: (P, n) => {
+        const annualRate = 0.06;
+        const r = annualRate / 12;
+        const monthly = Math.round((P * r) / (1 - Math.pow(1 + r, -n)));
+        const avgPrincipal = Math.round(P / n);
+        const avgInterest = monthly - avgPrincipal;
+        return {
+          monthly,
+          rows: [
+            { label: "Rata-rata Pokok:", value: `Rp ${formatRupiahNumber(avgPrincipal)} / bln` },
+            { label: "Rata-rata Bunga (6% Efektif):", value: `Rp ${formatRupiahNumber(avgInterest)} / bln` },
+            { label: "Biaya Provisi:", value: "Rp 0 (Gratis)", isGreen: true },
+            { label: "Biaya Admin:", value: "Rp 0 (Gratis)", isGreen: true },
+          ],
+        };
+      },
+    },
+
+    kkb: {
+      icon: "🚗",
+      amountLabel: "Pokok Pembiayaan (Setelah DP 20%)",
+      maxBadge: "Maks. Rp 500 Jt",
+      min: 10000000,
+      max: 500000000,
+      step: 5000000,
+      defaultAmount: 160000000,
+      tenors: [12, 24, 36, 48, 60],
+      defaultTenor: 36,
+      methodBadge: "Bunga Flat Tetap",
+      showChoiceScale: true,
+      getTierPill: (amount) => `Harga OTR: ${formatJutaShort(Math.round(amount / 0.8))}`,
+      infoHtml:
+        "Simulasi Mobil Baru (DP min. 20%, bunga flat 3,25%/tahun untuk tenor 36 bulan). Bebas biaya provisi &amp; administrasi via online.",
+      getDisclaimer: () =>
+        "Simulasi bersifat estimasi. BPKB dijaminkan dengan pengikatan fidusia dan total angsuran maksimal 40% dari penghasilan bulanan.",
+      calculate: (P, n) => {
+        const rateByMonths = { 12: 2.0, 24: 2.75, 36: 3.25, 48: 4.0, 60: 4.75 };
+        const annualPct = rateByMonths[n] || 3.25;
+        const years = n / 12;
+        const principalPerMonth = Math.round(P / n);
+        const interestPerMonth = Math.round((P * (annualPct / 100) * years) / n);
+        const monthly = principalPerMonth + interestPerMonth;
+        const rateLabel = annualPct.toFixed(2).replace(".", ",");
+        return {
+          monthly,
+          rows: [
+            { label: "Pokok Pinjaman:", value: `Rp ${formatRupiahNumber(principalPerMonth)} / bln` },
+            { label: `Bunga (${rateLabel}% Flat/Thn):`, value: `Rp ${formatRupiahNumber(interestPerMonth)} / bln` },
+            { label: "Biaya Provisi (Online):", value: "Rp 0 (Gratis)", isGreen: true },
+            { label: "Biaya Admin:", value: "Rp 0 (Gratis)", isGreen: true },
+          ],
+        };
+      },
+    },
+
+    kta: {
+      icon: "💳",
+      amountLabel: "Nominal Pinjaman",
+      maxBadge: "Maks. Rp 100 Jt",
+      min: 5000000,
+      max: 100000000,
+      step: 1000000,
+      defaultAmount: 20000000,
+      tenors: [6, 12, 24, 36, 48, 60],
+      defaultTenor: 12,
+      methodBadge: "Bunga Flat",
+      showChoiceScale: false,
+      getTierPill: () => "",
+      infoHtml:
+        "Suku bunga acuan KTA: 0,85% flat per bulan. Bebas biaya administrasi untuk pengajuan online.",
+      getDisclaimer: () =>
+        "Simulasi bersifat estimasi. Total angsuran maksimal yang disarankan adalah 40% dari total penghasilan bulanan debitur.",
+      calculate: (P, n) => {
+        const monthlyRate = 0.0085;
+        const principalPerMonth = Math.round(P / n);
+        const interestPerMonth = Math.round(P * monthlyRate);
+        const monthly = principalPerMonth + interestPerMonth;
+        const provisi = Math.max(100000, Math.round(P * 0.01));
+        return {
+          monthly,
+          rows: [
+            { label: "Pokok Pinjaman:", value: `Rp ${formatRupiahNumber(principalPerMonth)} / bln` },
+            { label: "Bunga (0,85% Flat):", value: `Rp ${formatRupiahNumber(interestPerMonth)} / bln` },
+            { label: "Biaya Provisi (1%):", value: `Rp ${formatRupiahNumber(provisi)}` },
+            { label: "Biaya Admin:", value: "Rp 0" },
+          ],
+        };
+      },
+    },
+
+    kmk: {
+      icon: "🏢",
+      amountLabel: "Nominal Pinjaman",
+      maxBadge: "Maks. Rp 1 Miliar",
+      min: 50000000,
+      max: 1000000000,
+      step: 10000000,
+      defaultAmount: 150000000,
+      tenors: [12, 24, 36, 48, 60],
+      defaultTenor: 24,
+      methodBadge: "Efektif Anuitas",
+      showChoiceScale: true,
+      getTierPill: () => "KMK Mikro & Usaha",
+      infoHtml:
+        'Suku bunga acuan KMK: <strong>10,50% efektif per tahun</strong> (mengikuti suku bunga pasar). Wajib agunan minimal 100% dari plafon &amp; rekening Giro Samudana.',
+      getDisclaimer: () =>
+        "Simulasi bersifat estimasi untuk usaha berjalan minimal 2 tahun. Biaya notaris, appraisal, dan asuransi agunan dibayar ke pihak ketiga.",
+      calculate: (P, n) => {
+        const annualRate = 0.105;
+        const r = annualRate / 12;
+        const monthly = Math.round((P * r) / (1 - Math.pow(1 + r, -n)));
+        const avgPrincipal = Math.round(P / n);
+        const avgInterest = monthly - avgPrincipal;
+        const provisi = Math.round(P * 0.01);
+        return {
+          monthly,
+          rows: [
+            { label: "Rata-rata Pokok:", value: `Rp ${formatRupiahNumber(avgPrincipal)} / bln` },
+            { label: "Rata-rata Bunga (10,5% Efektif):", value: `Rp ${formatRupiahNumber(avgInterest)} / bln` },
+            { label: "Biaya Provisi (1,00%):", value: `Rp ${formatRupiahNumber(provisi)}` },
+            { label: "Biaya Admin:", value: "Rp 500.000" },
+          ],
+        };
+      },
+    },
+  };
+
+  let activeProductKey = "kur";
+  let activeAmount = simulasiProductsConfig.kur.defaultAmount;
+  let activeTenor = simulasiProductsConfig.kur.defaultTenor;
+
+  const simProductIcon = document.getElementById("simProductIcon");
+  const simAmountLabel = document.getElementById("simAmountLabel");
+  const simMaxBadge = document.getElementById("simMaxBadge");
+  const simAmountInput = document.getElementById("simAmountInput");
+  const simTierPill = document.getElementById("simTierPill");
+  const simAmountSlider = document.getElementById("simAmountSlider");
+  const simMinLabel = document.getElementById("simMinLabel");
+  const simChoiceLabel = document.getElementById("simChoiceLabel");
+  const simMaxLabel = document.getElementById("simMaxLabel");
+  const simTenorPills = document.getElementById("simTenorPills");
+  const simInfoText = document.getElementById("simInfoText");
+  const simMethodBadge = document.getElementById("simMethodBadge");
+  const simMonthlyTotal = document.getElementById("simMonthlyTotal");
+  const simTenorCaption = document.getElementById("simTenorCaption");
+  const simBreakdownList = document.getElementById("simBreakdownList");
+  const simDisclaimerText = document.getElementById("simDisclaimerText");
+  const simApplyGformBtn = document.getElementById("simApplyGformBtn");
+
+  simApplyGformBtn?.setAttribute("href", SIMULASI_GFORM_URL);
+
+  function renderSimulasiResult() {
+    const cfg = simulasiProductsConfig[activeProductKey];
+    const clampedAmount = Math.min(cfg.max, Math.max(cfg.min, activeAmount));
+    activeAmount = clampedAmount;
+
+    simAmountInput.value = formatRupiahNumber(clampedAmount);
+    simAmountSlider.value = clampedAmount;
+
+    const pillText = cfg.getTierPill(clampedAmount);
+    if (pillText) {
+      simTierPill.hidden = false;
+      simTierPill.textContent = pillText;
+    } else {
+      simTierPill.hidden = true;
+    }
+
+    if (cfg.showChoiceScale) {
+      simChoiceLabel.hidden = false;
+      simChoiceLabel.textContent = `${formatJutaShort(clampedAmount)} (Pilihan)`;
+    } else {
+      simChoiceLabel.hidden = true;
+    }
+
+    if (activeProductKey === "kkb") {
+      const rateByMonths = { 12: "2,00%", 24: "2,75%", 36: "3,25%", 48: "4,00%", 60: "4,75%" };
+      simInfoText.innerHTML = `Simulasi Mobil Baru (DP min. 20%, bunga flat ${rateByMonths[activeTenor] || "3,25%"}/tahun untuk tenor ${activeTenor} bulan). Bebas biaya provisi &amp; administrasi via online.`;
+    }
+
+    const res = cfg.calculate(clampedAmount, activeTenor);
+    simMonthlyTotal.textContent = `Rp ${formatRupiahNumber(res.monthly)}`;
+    simTenorCaption.textContent = `/ bulan (Tenor ${activeTenor} Bulan)`;
+    simDisclaimerText.textContent = cfg.getDisclaimer(clampedAmount);
+
+    simBreakdownList.innerHTML = res.rows
+      .map(
+        (r) => `
+        <div class="sim-bk-row">
+          <span>${r.label}</span>
+          <strong class="${r.isGreen ? "is-green" : ""}">${r.value}</strong>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  function loadSimulasiProduct(key) {
+    const cfg = simulasiProductsConfig[key];
+    if (!cfg) return;
+
+    activeProductKey = key;
+    activeAmount = cfg.defaultAmount;
+    activeTenor = cfg.defaultTenor;
+
+    simProductIcon.textContent = cfg.icon;
+    simAmountLabel.textContent = cfg.amountLabel;
+    simMaxBadge.textContent = cfg.maxBadge;
+    simMethodBadge.textContent = cfg.methodBadge;
+    simInfoText.innerHTML = cfg.infoHtml;
+
+    simAmountSlider.min = cfg.min;
+    simAmountSlider.max = cfg.max;
+    simAmountSlider.step = cfg.step;
+    simMinLabel.textContent = formatJutaShort(cfg.min);
+    simMaxLabel.textContent = formatJutaShort(cfg.max);
+
+    simTenorPills.innerHTML = cfg.tenors
+      .map(
+        (m) => `
+        <button type="button" class="sim-tenor-btn ${m === activeTenor ? "is-active" : ""}" data-tenor="${m}">
+          ${m} Bln
+        </button>
+      `
+      )
+      .join("");
+
+    simTenorPills.querySelectorAll(".sim-tenor-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simTenorPills.querySelectorAll(".sim-tenor-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeTenor = Number(btn.dataset.tenor);
+        renderSimulasiResult();
+      });
+    });
+
+    renderSimulasiResult();
+  }
+
+  simulasiProductSelect.addEventListener("change", (e) => {
+    loadSimulasiProduct(e.target.value);
+  });
+
+  simAmountSlider.addEventListener("input", (e) => {
+    activeAmount = Number(e.target.value);
+    renderSimulasiResult();
+  });
+
+  simAmountInput.addEventListener("input", (e) => {
+    const rawDigits = e.target.value.replace(/\D/g, "");
+    const parsed = rawDigits ? Number(rawDigits) : 0;
+    e.target.value = rawDigits ? formatRupiahNumber(parsed) : "";
+    if (parsed > 0) {
+      const cfg = simulasiProductsConfig[activeProductKey];
+      activeAmount = Math.min(cfg.max, parsed);
+      if (activeAmount >= cfg.min) {
+        renderSimulasiResult();
+      }
+    }
+  });
+
+  simAmountInput.addEventListener("blur", () => {
+    const cfg = simulasiProductsConfig[activeProductKey];
+    const rawDigits = simAmountInput.value.replace(/\D/g, "");
+    const parsed = rawDigits ? Number(rawDigits) : cfg.min;
+    activeAmount = Math.min(cfg.max, Math.max(cfg.min, parsed));
+    renderSimulasiResult();
+  });
+
+  // Inisialisasi awal dengan KUR
+  loadSimulasiProduct("kur");
+}

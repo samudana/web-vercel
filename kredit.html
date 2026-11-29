@@ -361,8 +361,119 @@
       </section>
 
       <!-- SLOT BAGIAN BAWAH: SIMULASI ANGSURAN KREDIT -->
-      <div id="simulasiAngsuranSlot"></div>
-    </div>
+<!-- ================= SIMULASI ANGSURAN KREDIT ================= -->
+      <section class="simulasi-kredit-card" id="simulasiKreditSection" aria-labelledby="simulasiHeading">
+        <div class="simulasi-head">
+          <h2 id="simulasiHeading">Simulasi Angsuran Kredit</h2>
+          <p>Hitung perkiraan angsuran bulanan berdasarkan produk pembiayaan, jumlah pinjaman, dan tenor yang Anda butuhkan.</p>
+        </div>
+
+        <div class="simulasi-grid">
+          <!-- Kolom Kiri: Kontrol Input Dinamis -->
+          <div class="simulasi-controls">
+            <div class="sim-field">
+              <label for="simulasiProductSelect">Pilih Produk Kredit</label>
+              <div class="sim-select-wrap">
+                <span class="sim-product-icon" id="simProductIcon">🏪</span>
+                <select id="simulasiProductSelect">
+                  <option value="kur">Kredit Usaha Rakyat (KUR) Samudana</option>
+                  <option value="kta">Kredit Tanpa Agunan (KTA) Samudana</option>
+                  <option value="kkb">Kredit Kendaraan Bermotor (KKB) Samudana</option>
+                  <option value="kmk">Kredit Modal Kerja (KMK) Samudana</option>
+                </select>
+                <span class="sim-chevron">⌄</span>
+              </div>
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-label-row">
+                <label for="simAmountInput" id="simAmountLabel">Nominal Pinjaman</label>
+                <span class="sim-max-badge" id="simMaxBadge">Maks. Rp 500 Jt</span>
+              </div>
+
+              <div class="sim-amount-box">
+                <div class="sim-amount-input-group">
+                  <span class="sim-rp-prefix">Rp</span>
+                  <input type="text" id="simAmountInput" inputmode="numeric" value="50.000.000" aria-label="Nominal Pinjaman" />
+                </div>
+                <span class="sim-tier-pill" id="simTierPill">KUR Mikro</span>
+              </div>
+
+              <input type="range" id="simAmountSlider" class="sim-range-slider" min="10000000" max="500000000" step="1000000" value="50000000" />
+
+              <div class="sim-slider-scale">
+                <span id="simMinLabel">Rp 10 Jt</span>
+                <span class="sim-current-choice" id="simChoiceLabel">Rp 50 Jt (Pilihan)</span>
+                <span id="simMaxLabel">Rp 500 Jt</span>
+              </div>
+            </div>
+
+            <div class="sim-field">
+              <label>Jangka Waktu (Tenor)</label>
+              <div class="sim-tenor-pills" id="simTenorPills"></div>
+            </div>
+
+            <div class="sim-info-callout">
+              <span class="sim-info-dot" id="simInfoIcon">i</span>
+              <p id="simInfoText">
+                Suku bunga acuan KUR: <strong>6,00% efektif per tahun.</strong> Bebas biaya provisi &amp; administrasi (KUR Mikro s.d. Rp 100 Jt tanpa agunan tambahan).
+              </p>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Kartu Hasil Perhitungan Gelap -->
+          <div class="simulasi-result-panel">
+            <div>
+              <div class="sim-res-top">
+                <span class="sim-res-kicker">ESTIMASI ANGSURAN PER BULAN</span>
+                <span class="sim-method-badge" id="simMethodBadge">Efektif Anuitas</span>
+              </div>
+
+              <div class="sim-monthly-total" id="simMonthlyTotal">Rp 2.216.031</div>
+              <div class="sim-tenor-caption" id="simTenorCaption">/ bulan (Tenor 24 Bulan)</div>
+
+              <hr class="sim-res-divider" />
+
+              <div class="sim-breakdown-list" id="simBreakdownList"></div>
+            </div>
+
+            <div>
+              <div class="sim-disclaimer-box">
+                <span class="sim-check-badge">✓</span>
+                <p id="simDisclaimerText">
+                  Simulasi bersifat estimasi untuk KUR Mikro (usaha berjalan min. 6 bulan). Biaya e-Materai Rp 10.000 &amp; asuransi mengikuti ketentuan.
+                </p>
+              </div>
+
+              <a
+                href="https://docs.google.com/forms/d/1G6Aq6VBUzyvC4FodeMGPs8MlHlnNRRuJSj46dfZCLoI/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-sim-apply-now"
+                id="simApplyGformBtn"
+              >
+                Ajukan Kredit Ini Sekarang →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BANNER KONSULTASI PERBANKAN GRATIS ================= -->
+      <section class="kredit-consult-banner" aria-labelledby="consultBannerTitle">
+        <div class="consult-copy">
+          <span class="consult-kicker">KONSULTASI PERBANKAN GRATIS</span>
+          <h2 id="consultBannerTitle">Butuh Bantuan Memilih Skema Pembiayaan yang Tepat?</h2>
+          <p>
+            Relationship Officer Bank Samudana siap menganalisis profil finansial usaha atau personal Anda untuk struktur kredit paling efisien.
+          </p>
+        </div>
+
+        <div class="consult-actions">
+          <a href="notifikasi-bantuan.html" class="btn-consult-outline">Jadwalkan Konsultasi</a>
+          <a href="notifikasi-bantuan.html" class="btn-consult-primary">🎧 Hubungi Kami</a>
+        </div>
+      </section>
   </main>
 
   <!-- ================= MODAL POPUP DETAIL PRODUK KREDIT ================= -->
