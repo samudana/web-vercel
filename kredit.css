@@ -1,4 +1,4 @@
-/* ================= HALAMAN KREDIT & PEMBIAYAAN (BAGIAN ATAS) ================= */
+/* ================= HALAMAN KREDIT & PEMBIAYAAN ================= */
 .kredit-main {
   padding: 2rem 0 4rem;
   background: #f4f7fb;
@@ -76,7 +76,6 @@
   color: var(--slate-600);
 }
 
-/* Tab Filter Kategori */
 .kredit-filter-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -182,7 +181,6 @@
   color: var(--slate-600);
 }
 
-/* Kotak Abu-abu Spesifikasi Kredit */
 .product-spec-box {
   background: #f4f7fc;
   border-radius: 14px;
@@ -218,7 +216,6 @@
   font-weight: 700;
 }
 
-/* 2 Tombol Bawah Kartu */
 .product-card-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -235,11 +232,9 @@
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-kredit-detail:hover {
-  border-color: #cbd5e1;
   background: #f8fafd;
 }
 
@@ -253,15 +248,279 @@
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s ease;
 }
 
 .btn-kredit-apply:hover {
   background: #004f8f;
 }
 
+/* ================= MODAL DETAIL PRODUK KREDIT (SESUAI GAMBAR) ================= */
+.kd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(6, 20, 38, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.kd-modal-backdrop[hidden] {
+  display: none;
+}
+
+.kd-modal-dialog {
+  width: 100%;
+  max-width: 780px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--white);
+  border-radius: 22px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 28px 60px rgba(6, 20, 38, 0.28);
+}
+
+.kd-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.kd-modal-kicker {
+  display: inline-block;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: #dff6f7;
+  color: #0e7490;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.kd-modal-kicker.is-blue {
+  background: #e1eefc;
+  color: var(--blue-700);
+}
+
+.kd-modal-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5fb;
+  color: var(--slate-600);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kd-modal-close:hover {
+  background: #e2e8f0;
+  color: var(--navy-950);
+}
+
+.kd-modal-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--navy-950);
+}
+
+.kd-modal-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+/* 3 Highlight Pills di dalam Modal */
+.kd-highlights-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.kd-highlight-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: #f5f8fd;
+  border: 1px solid #e6edf5;
+}
+
+.kd-hl-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e1eefc;
+  color: var(--blue-700);
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kd-highlight-chip small {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+.kd-highlight-chip strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--navy-950);
+}
+
+.kd-highlight-chip strong.is-blue {
+  color: var(--blue-700);
+}
+
+/* 4 Kotak Informasi 2x2 */
+.kd-boxes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.kd-info-box {
+  background: #f4f7fc;
+  border: 1px solid #e6edf5;
+  border-radius: 16px;
+  padding: 1.2rem 1.25rem;
+}
+
+.kd-box-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.kd-box-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #e1eefc;
+  color: var(--blue-700);
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kd-box-head h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--navy-950);
+}
+
+.kd-bullet-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.kd-bullet-list li {
+  font-size: 0.76rem;
+  line-height: 1.52;
+  color: var(--slate-600);
+}
+
+.kd-bullet-list li::marker {
+  color: var(--blue-700);
+}
+
+.kd-bullet-list li strong {
+  color: var(--navy-950);
+}
+
+/* Footer Modal */
+.kd-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid #e6edf5;
+}
+
+.kd-ojk-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--slate-500);
+}
+
+.kd-footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.btn-kd-tutup {
+  height: 40px;
+  padding: 0 1.15rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: var(--white);
+  color: var(--navy-950);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-kd-tutup:hover {
+  background: #f8fafd;
+}
+
+.btn-kd-gform {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  background: var(--blue-700);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-kd-gform:hover {
+  background: #004f8f;
+}
+
 @media (max-width: 860px) {
-  .kredit-products-grid {
+  .kredit-products-grid,
+  .kd-boxes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kd-highlights-row {
     grid-template-columns: 1fr;
   }
 }
