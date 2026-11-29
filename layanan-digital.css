@@ -2739,3 +2739,41 @@
     grid-template-columns: 1fr;
   }
 }
+/* ================= PERBAIKAN WRAP KOLOM TABEL RIWAYAT TRANSAKSI ================= */
+.riwayat-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.riwayat-table th,
+.riwayat-table td {
+  vertical-align: middle;
+}
+
+/* Cegah Nominal (- Rp 502.500), Status (• Berhasil), dan Tombol (Detail & Bukti) turun baris */
+.riwayat-table td:nth-child(4),
+.riwayat-table td:nth-child(5),
+.riwayat-table td:nth-child(6),
+.riwayat-table th:nth-child(4),
+.riwayat-table th:nth-child(5),
+.riwayat-table th:nth-child(6) {
+  white-space: nowrap;
+}
+
+/* Pastikan pill badge & tombol tetap sejajar satu baris */
+.riwayat-table .status-pill,
+.riwayat-table .service-pill,
+.riwayat-table .btn-detail-bukti,
+.riwayat-table td:nth-child(5) span,
+.riwayat-table td:nth-child(6) button,
+.riwayat-table td:nth-child(6) a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+/* Beri ruang proporsional untuk kolom Keterangan Transaksi agar tidak mendorong kolom kanan */
+.riwayat-table td:nth-child(3) {
+  max-width: 310px;
+}
