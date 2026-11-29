@@ -1752,64 +1752,232 @@ if (downloadArchiveBtn) {
     );
   });
 }
-// ================= 16. KATALOG & DETAIL PRODUK KREDIT (BAGIAN ATAS) =================
+// ================= 16. KATALOG & MODAL DETAIL PRODUK KREDIT =================
 const kreditProductsGrid = document.getElementById("kreditProductsGrid");
 
 if (kreditProductsGrid) {
-  const kreditProductInfo = {
+  const SAMUDANA_KREDIT_GFORM_URL =
+    "https://docs.google.com/forms/d/1G6Aq6VBUzyvC4FodeMGPs8MlHlnNRRuJSj46dfZCLoI/edit";
+
+  const kreditModalCatalog = {
     kta: {
-      tag: "KREDIT PERORANGAN • TANPA JAMINAN",
+      kicker: "⚡ KREDIT PERORANGAN • TANPA JAMINAN",
+      kickerBlue: false,
       title: "Kredit Tanpa Agunan (KTA) Samudana",
-      subtitle: "Pencairan dana cepat 1×24 jam tanpa jaminan aset untuk berbagai kebutuhan pribadi.",
-      specs: [
-        { label: "Plafon Pinjaman", value: "Rp 5.000.000 – Rp 100.000.000" },
-        { label: "Suku Bunga", value: "0,85% / bulan (Flat Tetap)" },
-        { label: "Tenor Angsuran", value: "6, 12, 24, hingga 36 Bulan" },
-        { label: "Syarat Dokumen", value: "e-KTP, NPWP, Slip Gaji / Mutasi 3 Bulan" },
-        { label: "Persetujuan", value: "Otomatis via e-KYC Bank Samudana" },
+      subtitle:
+        "Fasilitas kredit perorangan tanpa jaminan untuk memenuhi kebutuhan pribadi dan keluarga, dibayar dengan angsuran bulanan selama jangka waktu tertentu.",
+      ctaText: "Ajukan KTA Samudana Sekarang →",
+      highlights: [
+        { icon: "💵", label: "Plafon Cair", value: "Rp 5 Jt – Rp 100 Jt", isBlue: false },
+        { icon: "🕒", label: "Jangka Waktu", value: "Tenor 6 – 36 Bulan", isBlue: false },
+        { icon: "%", label: "Suku Bunga", value: "Bunga 0,85%/bln Flat", isBlue: true },
+      ],
+      boxes: [
+        {
+          icon: "🎯",
+          title: "Sasaran & Tujuan Kredit",
+          items: [
+            { label: "Sasaran Nasabah", text: "Masyarakat berpenghasilan tetap (karyawan swasta/BUMN/ASN) dan pensiunan terverifikasi." },
+            { label: "Tujuan Kredit", text: "Renovasi rumah, biaya kesehatan darurat, dana pendidikan, serta kebutuhan konsumtif legal keluarga." },
+            { label: "Ketentuan Rasio", text: "Total beban angsuran maksimal 40% dari take-home pay bulanan." },
+          ],
+        },
+        {
+          icon: "📈",
+          title: "Plafon, Tenor & Bunga",
+          items: [
+            { label: "Plafon Kredit", text: "Rp 5.000.000 hingga Rp 100.000.000 dengan pencairan langsung ke rekening." },
+            { label: "Jangka Waktu (Tenor)", text: "6, 12, 24, sampai dengan 36 bulan fleksibel." },
+            { label: "Suku Bunga", text: "Ringan 0,85% per bulan dengan metode perhitungan flat angsuran tetap." },
+            { label: "Sistem Pembayaran", text: "Otomatis autodebet bulanan terjadwal dari rekening TAMA Samudana." },
+          ],
+        },
+        {
+          icon: "🧾",
+          title: "Rincian Biaya & Denda",
+          items: [
+            { label: "Biaya Provisi", text: "1,00% dari total plafon disetujui (minimal Rp 100.000 sekali bayar saat pencairan)." },
+            { label: "Biaya Administrasi", text: "Rp 0 (Bebas Biaya Administrasi)." },
+            { label: "Denda Keterlambatan", text: "0,25% per hari kalender dihitung dari nominal pokok angsuran tertunggak." },
+            { label: "Agunan / Kolateral", text: "Tidak diperlukan aset fisik penjamin (Murni Tanpa Agunan)." },
+          ],
+        },
+        {
+          icon: "📋",
+          title: "Persyaratan Pengajuan",
+          items: [
+            { label: "", text: "WNI bertempat tinggal di Indonesia, usia minimum 21 tahun dan maksimal 65 tahun saat fasilitas kredit berakhir lunas." },
+            { label: "", text: "e-KTP fisik & NPWP valid (khusus permohonan s.d. Rp 50 Juta tanpa NPWP dapat melampirkan surat pernyataan resmi)." },
+            { label: "", text: "Penghasilan tetap min. Rp 3.000.000/bulan dibuktikan e-Slip gaji 3 bulan terakhir atau SK pensiun sah." },
+            { label: "", text: "Memiliki rekening aktif Tabungan TAMA Samudana untuk jalur autodebet tagihan bulanan." },
+          ],
+        },
       ],
     },
+
     kur: {
-      tag: "UMKM • BUNGA RENDAH 6% P.A.",
+      kicker: "🏪 PEMBIAYAAN UMKM • BUNGA RENDAH 6% P.A.",
+      kickerBlue: true,
       title: "Kredit Usaha Rakyat (KUR) Samudana",
-      subtitle: "Dukungan pembiayaan bersubsidi pemerintah bagi pelaku UMKM untuk modal kerja maupun investasi.",
-      specs: [
-        { label: "Plafon Pinjaman", value: "Rp 10.000.000 – Rp 500.000.000" },
-        { label: "Suku Bunga", value: "6,00% / tahun (Efektif)" },
-        { label: "Biaya Provisi & Admin", value: "Rp 0 (Gratis)" },
-        { label: "Agunan", value: "Tanpa Agunan Tambahan s.d. Rp 100 Juta" },
-        { label: "Syarat Dokumen", value: "e-KTP, NIB / SKU, Usaha Aktif Min. 6 Bulan" },
+      subtitle:
+        "Fasilitas kredit modal kerja atau investasi untuk pelaku usaha mikro dan kecil yang belum memiliki agunan cukup, dengan bunga rendah dan angsuran bulanan yang terjangkau.",
+      ctaText: "Ajukan KUR Samudana Sekarang →",
+      highlights: [
+        { icon: "💵", label: "Plafon Mikro", value: "s.d. Rp 100 Jt", isBlue: false },
+        { icon: "🏢", label: "Plafon Kecil", value: "> 100 Jt – 500 Jt", isBlue: false },
+        { icon: "%", label: "Suku Bunga", value: "6,00% p.a. Efektif", isBlue: true },
+      ],
+      boxes: [
+        {
+          icon: "🎯",
+          title: "Sasaran, Jenis & Tujuan Kredit",
+          items: [
+            { label: "Sasaran Debitur", text: "Pengusaha mikro & kecil (perorangan/badan usaha), usaha produktif berjalan min. 6 bulan." },
+            { label: "Pilihan Plafon", text: "KUR Mikro (Rp 10 Jt – Rp 100 Jt) dan KUR Kecil (> Rp 100 Jt – Rp 500 Jt)." },
+            { label: "Tujuan Penggunaan", text: "Modal kerja (pembelian persediaan, bahan baku, operasional) & investasi (peremajaan alat, perluasan gerai)." },
+          ],
+        },
+        {
+          icon: "🛡",
+          title: "Tenor, Bunga & Ketentuan Agunan",
+          items: [
+            { label: "Tenor Modal Kerja", text: "6 – 48 bulan (maksimal 4 tahun masa pinjaman)." },
+            { label: "Tenor Investasi", text: "6 – 60 bulan (maksimal 5 tahun masa pinjaman)." },
+            { label: "Suku Bunga", text: "6,00% per tahun (efektif / anuitas tahunan)." },
+            { label: "Ketentuan Agunan", text: "Plafon s.d. Rp 100 Jt tanpa agunan fisik tambahan. Di atas Rp 100 Jt menyertakan SHM/SHGB, kios, BPKB kendaraan, atau mesin usaha." },
+          ],
+        },
+        {
+          icon: "🧾",
+          title: "Rincian Biaya Transparan",
+          items: [
+            { label: "Biaya Provisi", text: "Rp 0 (Bebas Biaya / Gratis)." },
+            { label: "Biaya Administrasi", text: "Rp 0 (Bebas Biaya / Gratis)." },
+            { label: "Biaya Tambahan Lainnya", text: "Jasa notaris, penilaian agunan (appraisal), serta premi asuransi jiwa/kredit sesuai tarif institusi penjamin." },
+            { label: "Denda Keterlambatan", text: "Dikenakan sesuai klausul baku perjanjian kredit Bank Samudana." },
+          ],
+        },
+        {
+          icon: "📋",
+          title: "Persyaratan Pengajuan",
+          items: [
+            { label: "Kualifikasi Umum", text: "WNI ber-KTP-el (min. 21 thn / sudah menikah), tidak sedang memiliki kredit modal kerja produktif perbankan lain." },
+            { label: "Berkas Perorangan", text: "KTP-el debitur & pasangan, KK, NPWP (> Rp 50 Jt), Surat Keterangan Usaha (SKU) / NIB." },
+            { label: "Badan Usaha", text: "Akta pendirian, KTP pengurus, NPWP perusahaan, NIB & kepesertaan BPJS Ketenagakerjaan aktif." },
+            { label: "Rekening Operasional", text: "Memiliki Giro / Tabungan Samudana Utama dengan catatan mutasi 3 bulan terakhir." },
+          ],
+        },
       ],
     },
+
     kkb: {
-      tag: "MOBIL BARU, BEKAS & MOTOR",
+      kicker: "🚗 KREDIT KENDARAAN • BUNGA FLAT TETAP",
+      kickerBlue: true,
       title: "Kredit Kendaraan Bermotor (KKB) Samudana",
-      subtitle: "Wujudkan kendaraan impian dengan uang muka ringan dan perlindungan asuransi All Risk / TLO.",
-      specs: [
-        { label: "Plafon Pinjaman", value: "Rp 10.000.000 – Rp 500.000.000" },
-        { label: "Uang Muka (DP)", value: "Mulai 20% (Baru) / 30% (Bekas)" },
-        { label: "Suku Bunga", value: "Mulai 2,00% / tahun (Flat Tetap)" },
-        { label: "Tenor Angsuran", value: "12 – 60 Bulan" },
-        { label: "Syarat Dokumen", value: "e-KTP, KK, NPWP, Rekening Koran 3 Bulan" },
+      subtitle:
+        "Fasilitas kredit untuk membeli kendaraan bermotor. Kendaraan yang dibeli menjadi agunan dengan pembayaran uang muka (DP) di awal dan angsuran bulanan tetap.",
+      ctaText: "Ajukan KKB Samudana Sekarang →",
+      highlights: [
+        { icon: "💵", label: "", value: "Plafon Rp 10 Jt – Rp 500 Jt", isBlue: false },
+        { icon: "⊕", label: "", value: "DP Mulai 20%", isBlue: false },
+        { icon: "✓", label: "", value: "Provisi Rp 0 (Online)", isBlue: true },
+      ],
+      boxes: [
+        {
+          icon: "👥",
+          title: "Sasaran, Tujuan & Uang Muka (DP)",
+          items: [
+            { label: "Sasaran Nasabah", text: "Masyarakat berpenghasilan tetap, wiraswasta, dan profesional." },
+            { label: "Tujuan Kredit", text: "Pembelian mobil baru, mobil bekas, dan sepeda motor baru." },
+            { label: "Uang Muka Minimal", text: "Mobil baru 20%, Mobil bekas 30%, Sepeda motor baru 20% dari harga." },
+            { label: "Agunan", text: "Kendaraan yang dibiayai (BPKB dijaminkan di Samudana & diikat fidusia)." },
+          ],
+        },
+        {
+          icon: "%",
+          title: "Plafon, Tenor & Suku Bunga Flat/Tahun",
+          items: [
+            { label: "Plafon & Tenor", text: "Rp 10.000.000 – Rp 500.000.000 | Tenor: Mobil baru 12–60 bln, Mobil bekas 12–48 bln, Motor 12–36 bln." },
+            { label: "Bunga Mobil Baru", text: "1 thn 2,00% | 2 thn 2,75% | 3 thn 3,25% | 4 thn 4,00% | 5 thn 4,75%." },
+            { label: "Bunga Mobil Bekas", text: "Tarif mobil baru + 1,00% | Sepeda Motor: Tarif mobil baru + 2,00%." },
+          ],
+        },
+        {
+          icon: "🧾",
+          title: "Rincian Biaya & Pihak Ketiga",
+          items: [
+            { label: "Provisi & Administrasi", text: "Provisi Rp 0 (pengajuan online via website) | Admin Rp 0." },
+            { label: "Denda & Pelunasan", text: "Denda 0,25%/hari | Pelunasan dipercepat 2,00% dari sisa pokok." },
+            { label: "Biaya Pihak Ketiga", text: "Fidusia & notaris (sesuai pokok utang), e-Materai Rp 10.000, premi asuransi kendaraan (komprehensif thn ke-1, min. TLO thn berikutnya), & asuransi jiwa kredit (opsional)." },
+          ],
+        },
+        {
+          icon: "📋",
+          title: "Persyaratan Pengajuan",
+          items: [
+            { label: "Kriteria", text: "WNI, usia min. 21 thn (atau sudah menikah) dan maks. 65 thn saat kredit lunas." },
+            { label: "Masa Kerja / Usaha", text: "Karyawan tetap min. 1 tahun bekerja, atau wiraswasta dengan usaha berjalan min. 2 tahun." },
+            { label: "Berkas Dokumen", text: "KTP pemohon & pasangan, KK, NPWP, slip gaji 3 bln (karyawan) / SKU & mutasi 3 bln." },
+            { label: "Rekening", text: "Rekening TAMA/Giro Samudana (autodebet), rasio angsuran maks. 40% penghasilan." },
+          ],
+        },
       ],
     },
+
     kmk: {
-      tag: "SKALA BISNIS • PLAFON S.D. 1 M",
+      kicker: "💼 PEMBIAYAAN USAHA • PLAFON S.D. RP 1 MILIAR",
+      kickerBlue: false,
       title: "Kredit Modal Kerja (KMK) Samudana",
-      subtitle: "Fasilitas pembiayaan fleksibel untuk perputaran kas, pengadaan stok, dan ekspansi bisnis.",
-      specs: [
-        { label: "Plafon Pinjaman", value: "Rp 50.000.000 – Rp 1.000.000.000" },
-        { label: "Suku Bunga", value: "10,50% / tahun (Efektif)" },
-        { label: "Tenor Angsuran", value: "12 – 60 Bulan" },
-        { label: "Agunan Pokok", value: "SHM/SHGB, BPKB Kendaraan, atau Deposito" },
-        { label: "Syarat Dokumen", value: "Legalitas Usaha, Laporan Keuangan 2 Tahun" },
+      subtitle:
+        "Fasilitas kredit untuk membiayai kebutuhan operasional usaha sehari-hari, dibayar dengan angsuran bulanan selama jangka waktu tertentu.",
+      ctaText: "Ajukan KMK Samudana Sekarang →",
+      highlights: [
+        { icon: "💵", label: "", value: "Plafon Rp 50 Jt – Rp 1 Miliar", isBlue: false },
+        { icon: "📅", label: "", value: "Tenor 12 – 60 Bulan", isBlue: false },
+        { icon: "%", label: "", value: "Bunga 10,50% p.a. Efektif", isBlue: true },
+      ],
+      boxes: [
+        {
+          icon: "🏢",
+          title: "Sasaran & Tujuan Kredit",
+          items: [
+            { label: "Sasaran Nasabah", text: "Pengusaha dan pelaku usaha (perorangan maupun badan usaha) yang usahanya sudah berjalan dan membutuhkan dana lebih besar dari plafon KUR." },
+            { label: "Tujuan Kredit", text: "Pembelian stok barang dan bahan baku, pembiayaan piutang usaha, serta biaya operasional sehari-hari." },
+          ],
+        },
+        {
+          icon: "🛡",
+          title: "Plafon, Tenor, Bunga & Agunan",
+          items: [
+            { label: "Plafon & Tenor", text: "Rp 50.000.000 – Rp 1.000.000.000 | Tenor fleksibel 12 – 60 bulan." },
+            { label: "Suku Bunga", text: "10,50% per tahun (efektif, dapat disesuaikan mengikuti suku bunga acuan pasar)." },
+            { label: "Agunan", text: "Properti (SHM/SHGB), armada transportasi usaha, atau deposito Samudana min. 100% plafon." },
+          ],
+        },
+        {
+          icon: "🧾",
+          title: "Rincian Biaya & Pihak Ketiga",
+          items: [
+            { label: "Provisi & Administrasi", text: "Provisi 1,00% plafon | Administrasi Rp 500.000 per fasilitas." },
+            { label: "Denda Keterlambatan", text: "0,25% per hari dari nominal angsuran yang tertunggak." },
+            { label: "Pelunasan Dipercepat", text: "Dikenakan penalti 1,00% dari sisa baki debet pokok." },
+            { label: "Biaya Notaris & Appraisal", text: "Biaya pengikatan agunan APHT/Fidusia serta asuransi agunan." },
+          ],
+        },
+        {
+          icon: "📋",
+          title: "Persyaratan Pengajuan",
+          items: [
+            { label: "Kriteria Pemohon", text: "WNI, usia 21–65 thn saat lunas, profil bersih SLIK OJK, usaha aktif min. 2 thn." },
+            { label: "Dokumen Legalitas", text: "KTP debitur & pasangan, KK, NPWP, NIB/SKU, dan Akta (Badan Usaha)." },
+            { label: "Rekening & Keuangan", text: "Rekening koran 3–4 bln terakhir, neraca/laba rugi, & Giro Samudana." },
+          ],
+        },
       ],
     },
   };
 
-  let activeModalProductKey = "kur";
-
-  // Filter tab kategori (Semua Produk / Kredit Konsumtif / Kredit Produktif)
+  // Tab filter kategori produk
   document.querySelectorAll(".kredit-tab-btn").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".kredit-tab-btn").forEach((t) => t.classList.remove("is-active"));
@@ -1822,61 +1990,89 @@ if (kreditProductsGrid) {
     });
   });
 
-  // Modal Lihat Detail
-  const kreditDetailModal = document.getElementById("kreditDetailModal");
-  const closeKreditDetailBtn = document.getElementById("closeKreditDetailBtn");
-  const applyFromDetailBtn = document.getElementById("applyFromDetailBtn");
+  // Buka Modal Detail
+  const kdModal = document.getElementById("kreditDetailModal");
+  const kdKicker = document.getElementById("kdModalKicker");
+  const kdTitle = document.getElementById("kdModalTitle");
+  const kdSubtitle = document.getElementById("kdModalSubtitle");
+  const kdHighlightsRow = document.getElementById("kdHighlightsRow");
+  const kdBoxesGrid = document.getElementById("kdBoxesGrid");
+  const kdApplyGformBtn = document.getElementById("kdApplyGformBtn");
 
-  document.querySelectorAll(".btn-kredit-detail").forEach((btn) => {
+  document.querySelectorAll("[data-open-kredit-detail]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      activeModalProductKey = btn.dataset.productKey;
-      const info = kreditProductInfo[activeModalProductKey];
-      if (!info) return;
+      const key = btn.dataset.openKreditDetail;
+      const data = kreditModalCatalog[key];
+      if (!data) return;
 
-      document.getElementById("kdTag").textContent = info.tag;
-      document.getElementById("kreditDetailTitle").textContent = info.title;
-      document.getElementById("kdSubtitle").textContent = info.subtitle;
-      document.getElementById("kdSpecList").innerHTML = info.specs
+      kdKicker.textContent = data.kicker;
+      kdKicker.classList.toggle("is-blue", data.kickerBlue);
+      kdTitle.textContent = data.title;
+      kdSubtitle.textContent = data.subtitle;
+      kdApplyGformBtn.textContent = data.ctaText;
+      kdApplyGformBtn.setAttribute("href", SAMUDANA_KREDIT_GFORM_URL);
+
+      kdHighlightsRow.innerHTML = data.highlights
         .map(
-          (row) => `
-          <div class="confirm-row">
-            <span>${row.label}</span>
-            <strong>${row.value}</strong>
+          (hl) => `
+          <div class="kd-highlight-chip">
+            <span class="kd-hl-icon">${hl.icon}</span>
+            <div>
+              ${hl.label ? `<small>${hl.label}</small>` : ""}
+              <strong class="${hl.isBlue ? "is-blue" : ""}">${hl.value}</strong>
+            </div>
           </div>
         `
         )
         .join("");
 
-      kreditDetailModal.hidden = false;
+      kdBoxesGrid.innerHTML = data.boxes
+        .map(
+          (box) => `
+          <div class="kd-info-box">
+            <div class="kd-box-head">
+              <span class="kd-box-icon">${box.icon}</span>
+              <h3>${box.title}</h3>
+            </div>
+            <ul class="kd-bullet-list">
+              ${box.items
+                .map((it) =>
+                  it.label
+                    ? `<li><strong>${it.label}:</strong> ${it.text}</li>`
+                    : `<li>${it.text}</li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+        `
+        )
+        .join("");
+
+      kdModal.hidden = false;
     });
   });
 
-  if (closeKreditDetailBtn) {
-    closeKreditDetailBtn.addEventListener("click", () => {
-      kreditDetailModal.hidden = true;
-    });
+  // Tutup Modal
+  function closeKreditDetailModal() {
+    kdModal.hidden = true;
   }
 
-  // Tombol Ajukan di kartu & modal siap diarahkan ke Simulasi Angsuran
-  function jumpToSimulasiKredit(productKey) {
-    const selectEl = document.getElementById("simulasiProductSelect");
-    if (selectEl) {
-      selectEl.value = productKey;
-      selectEl.dispatchEvent(new Event("change"));
-      selectEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    } else {
-      alert("Bagian Simulasi Angsuran Kredit akan segera disambungkan di bawah bagian ini!");
-    }
-  }
+  document.getElementById("kdCloseTopBtn")?.addEventListener("click", closeKreditDetailModal);
+  document.getElementById("kdCloseBottomBtn")?.addEventListener("click", closeKreditDetailModal);
+  kdModal?.addEventListener("click", (e) => {
+    if (e.target === kdModal) closeKreditDetailModal();
+  });
 
+  // Tombol Ajukan di kartu luar (scroll ke bagian Simulasi Angsuran di bawah)
   document.querySelectorAll(".btn-kredit-apply").forEach((btn) => {
-    btn.addEventListener("click", () => jumpToSimulasiKredit(btn.dataset.selectSimulasi));
-  });
-
-  if (applyFromDetailBtn) {
-    applyFromDetailBtn.addEventListener("click", () => {
-      kreditDetailModal.hidden = true;
-      jumpToSimulasiKredit(activeModalProductKey);
+    btn.addEventListener("click", () => {
+      const productKey = btn.dataset.selectSimulasi;
+      const selectEl = document.getElementById("simulasiProductSelect");
+      if (selectEl) {
+        selectEl.value = productKey;
+        selectEl.dispatchEvent(new Event("change"));
+        selectEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     });
-  }
+  });
 }
