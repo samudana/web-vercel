@@ -236,7 +236,7 @@
             </div>
 
             <div class="product-card-actions">
-              <button type="button" class="btn-kredit-detail" data-open-kredit-detail="kta">Lihat Detail</button>
+              <button type="button" class="btn-kredit-detail" data-product-key="kta">Lihat Detail</button>
               <button type="button" class="btn-kredit-apply" data-select-simulasi="kta">Ajukan KTA →</button>
             </div>
           </article>
@@ -275,7 +275,7 @@
             </div>
 
             <div class="product-card-actions">
-              <button type="button" class="btn-kredit-detail" data-open-kredit-detail="kur">Lihat Detail</button>
+              <button type="button" class="btn-kredit-detail" data-product-key="kur">Lihat Detail</button>
               <button type="button" class="btn-kredit-apply" data-select-simulasi="kur">Ajukan KUR →</button>
             </div>
           </article>
@@ -314,7 +314,7 @@
             </div>
 
             <div class="product-card-actions">
-              <button type="button" class="btn-kredit-detail" data-open-kredit-detail="kkb">Lihat Detail</button>
+              <button type="button" class="btn-kredit-detail" data-product-key="kkb">Lihat Detail</button>
               <button type="button" class="btn-kredit-apply" data-select-simulasi="kkb">Ajukan KKB →</button>
             </div>
           </article>
@@ -353,49 +353,32 @@
             </div>
 
             <div class="product-card-actions">
-              <button type="button" class="btn-kredit-detail" data-open-kredit-detail="kmk">Lihat Detail</button>
+              <button type="button" class="btn-kredit-detail" data-product-key="kmk">Lihat Detail</button>
               <button type="button" class="btn-kredit-apply" data-select-simulasi="kmk">Ajukan KMK →</button>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- SLOT BAGIAN BAWAH: SIMULASI ANGSURAN KREDIT -->
+      <!-- SLOT BAGIAN BAWAH: SIMULASI ANGSURAN KREDIT (AKAN DILANJUTKAN TAHAP BERIKUTNYA) -->
       <div id="simulasiAngsuranSlot"></div>
     </div>
   </main>
 
-  <!-- ================= MODAL POPUP DETAIL PRODUK KREDIT (SESUAI DESAIN) ================= -->
-  <div class="kd-modal-backdrop" id="kreditDetailModal" hidden>
-    <div class="kd-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="kdModalTitle">
-      <div class="kd-modal-top">
-        <span class="kd-modal-kicker" id="kdModalKicker">⚡ KREDIT PERORANGAN • TANPA JAMINAN</span>
-        <button type="button" class="kd-modal-close" id="kdCloseTopBtn" aria-label="Tutup">✕</button>
+  <!-- ================= MODAL LIHAT DETAIL PRODUK KREDIT ================= -->
+  <div class="detail-modal-backdrop" id="kreditDetailModal" hidden>
+    <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="kreditDetailTitle">
+      <div class="confirm-head">
+        <span class="kanal-pill" id="kdTag">DETAIL PRODUK PEMBIAYAAN</span>
+        <h3 id="kreditDetailTitle">Kredit Tanpa Agunan (KTA) Samudana</h3>
+        <p id="kdSubtitle">Informasi syarat dokumen dan keunggulan fasilitas kredit.</p>
       </div>
 
-      <h2 class="kd-modal-title" id="kdModalTitle">Kredit Tanpa Agunan (KTA) Samudana</h2>
-      <p class="kd-modal-subtitle" id="kdModalSubtitle">
-        Fasilitas kredit perorangan tanpa jaminan untuk memenuhi kebutuhan pribadi dan keluarga, dibayar dengan angsuran bulanan selama jangka waktu tertentu.
-      </p>
+      <div class="confirm-summary-list" id="kdSpecList"></div>
 
-      <!-- 3 Highlight Ringkas -->
-      <div class="kd-highlights-row" id="kdHighlightsRow"></div>
-
-      <!-- 4 Kotak Informasi Detail (2x2 Grid) -->
-      <div class="kd-boxes-grid" id="kdBoxesGrid"></div>
-
-      <!-- Footer Modal -->
-      <div class="kd-modal-footer">
-        <div class="kd-ojk-note">
-          <span>🛡</span>
-          <span>Diawasi oleh OJK • Terdaftar &amp; Dijamin LPS</span>
-        </div>
-
-        <div class="kd-footer-btns">
-          <button type="button" class="btn-kd-tutup" id="kdCloseBottomBtn">Tutup</button>
-          <!-- Tombol Ajukan memakai href="#" siap diisi link Google Form -->
-          <a href="#" class="btn-kd-gform" id="kdApplyGformBtn">Ajukan KTA Samudana Sekarang →</a>
-        </div>
+      <div class="confirm-actions">
+        <button type="button" class="btn-cancel-confirm" id="closeKreditDetailBtn">Tutup</button>
+        <button type="button" class="btn-exec-transfer" id="applyFromDetailBtn">Lanjut ke Simulasi →</button>
       </div>
     </div>
   </div>
