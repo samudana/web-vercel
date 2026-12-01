@@ -1874,3 +1874,9 @@ a {
     padding: 1.5rem;
   }
 }
+.dep-sim-card {
+  width: min(100% - 2rem, 1140px);
+  max-width: 1140px;
+  margin: 2.5rem auto;
+  box-sizing: border-box;
+}
