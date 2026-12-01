@@ -1757,7 +1757,7 @@ const kreditProductsGrid = document.getElementById("kreditProductsGrid");
 
 if (kreditProductsGrid) {
   const SAMUDANA_KREDIT_GFORM_URL =
-    "https://docs.google.com/forms/d/1G6Aq6VBUzyvC4FodeMGPs8MlHlnNRRuJSj46dfZCLoI/edit";
+    "https://forms.gle/5YjVdp5NbWmsR4Re7";
 
   const kreditModalCatalog = {
     kta: {
@@ -2081,7 +2081,7 @@ const simulasiProductSelect = document.getElementById("simulasiProductSelect");
 
 if (simulasiProductSelect) {
   const SIMULASI_GFORM_URL =
-    "https://docs.google.com/forms/d/1G6Aq6VBUzyvC4FodeMGPs8MlHlnNRRuJSj46dfZCLoI/edit";
+    "https://forms.gle/5YjVdp5NbWmsR4Re7";
 
   function formatRupiahNumber(num) {
     return Math.round(num).toLocaleString("id-ID");
