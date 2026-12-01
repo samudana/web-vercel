@@ -1478,3 +1478,399 @@ a {
     text-align: left;
   }
 }
+/* ================= SIMULASI IMBAL HASIL DEPOSITO (HALAMAN SIMPANAN) ================= */
+.dep-sim-card {
+  background: var(--white);
+  border: 1px solid #e6edf5;
+  border-radius: 24px;
+  padding: 2.25rem 2.4rem;
+  box-shadow: 0 18px 42px rgba(11, 42, 74, 0.06);
+  margin: 2.5rem 0;
+}
+
+.dep-sim-head {
+  margin-bottom: 1.75rem;
+}
+
+.dep-sim-head h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy-950);
+}
+
+.dep-sim-head p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--slate-600);
+}
+
+.dep-sim-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 2.15rem;
+  align-items: stretch;
+}
+
+.dep-sim-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+}
+
+.dep-field > label,
+.dep-label-row label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy-950);
+  margin-bottom: 0.55rem;
+}
+
+.dep-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.dep-label-row label {
+  margin-bottom: 0;
+}
+
+.dep-min-pill {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #e1eefc;
+  color: var(--blue-700);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Dropdown Instruksi ARO */
+.dep-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  border: 1px solid #dce5f0;
+  background: var(--white);
+}
+
+.dep-aro-icon {
+  color: var(--blue-700);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-right: 0.65rem;
+}
+
+.dep-select-wrap select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-950);
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+  padding-right: 1.5rem;
+}
+
+.dep-chevron {
+  position: absolute;
+  right: 1rem;
+  color: var(--slate-500);
+  pointer-events: none;
+}
+
+/* Kotak Input Nominal */
+.dep-amount-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #f5f8fd;
+  border: 1px solid #e2eaf4;
+  border-radius: 14px;
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.dep-amount-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.dep-rp-prefix {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy-950);
+}
+
+#depAmountInput {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy-950);
+  outline: none;
+}
+
+.dep-idr-tag {
+  padding: 0.28rem 0.65rem;
+  border-radius: 7px;
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--slate-500);
+}
+
+.dep-range-slider {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  accent-color: var(--blue-700);
+  cursor: pointer;
+  margin: 0.2rem 0 0.45rem;
+}
+
+.dep-slider-scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--slate-500);
+}
+
+.dep-choice-label {
+  font-weight: 700;
+  color: var(--blue-700);
+}
+
+/* 4 Tombol Tenor */
+.dep-tenor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.dep-tenor-pill {
+  height: 42px;
+  border-radius: 11px;
+  border: 1px solid #e6edf5;
+  background: #f4f7fc;
+  color: var(--navy-950);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.dep-tenor-pill:hover {
+  border-color: #cbd5e1;
+}
+
+.dep-tenor-pill.is-active {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(0, 96, 171, 0.24);
+}
+
+/* Info Callout Bawah Kiri */
+.dep-info-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #f3f7fd;
+  border: 1px solid #e3ecf8;
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
+}
+
+.dep-info-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d8e9fc;
+  color: var(--blue-700);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.dep-info-callout p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--slate-600);
+}
+
+.dep-info-callout strong {
+  color: var(--navy-950);
+}
+
+/* Kartu Hasil Kanan (Navy Gelap) */
+.dep-sim-result {
+  background: linear-gradient(165deg, #092646 0%, #05182e 100%);
+  border-radius: 20px;
+  padding: 1.85rem;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.45rem;
+}
+
+.dep-res-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.dep-res-kicker {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #93b4d8;
+}
+
+.dep-optimal-badge {
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.dep-total-figure {
+  font-size: clamp(1.9rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--white);
+}
+
+.dep-sub-caption {
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  color: #93b4d8;
+}
+
+.dep-res-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 1.2rem 0;
+}
+
+.dep-breakdown-rows {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.dep-bk-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8rem;
+}
+
+.dep-bk-item > span:first-child {
+  color: #b8cde4;
+}
+
+.dep-bk-item strong {
+  font-weight: 700;
+  color: var(--white);
+  text-align: right;
+}
+
+.dep-bk-item strong.is-red {
+  color: #f87171;
+}
+
+.dep-bk-item strong.is-cyan {
+  color: #38bdf8;
+}
+
+.dep-disclaimer-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.dep-shield-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.18);
+  color: #34d399;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.dep-disclaimer-card p {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.btn-dep-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  background: #e8f1fc;
+  color: var(--navy-950);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-dep-cta:hover {
+  background: var(--white);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 920px) {
+  .dep-sim-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dep-sim-card {
+    padding: 1.5rem;
+  }
+}

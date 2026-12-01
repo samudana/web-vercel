@@ -658,7 +658,130 @@
           </div>
         </div>
       </section>
+<!-- ================= SIMULASI IMBAL HASIL DEPOSITO ================= -->
+      <section class="dep-sim-card" id="simulasiDepositoSection" aria-labelledby="depSimHeading">
+        <div class="dep-sim-head">
+          <h2 id="depSimHeading">Simulasi Imbal Hasil Deposito</h2>
+          <p>Hitung perkiraan bunga bersih dan total dana jatuh tempo berdasarkan nominal penempatan serta tenor yang Anda butuhkan.</p>
+        </div>
 
+        <div class="dep-sim-grid">
+          <!-- Kolom Kiri: Kontrol Input -->
+          <div class="dep-sim-controls">
+            <!-- Instruksi Jatuh Tempo (ARO) -->
+            <div class="dep-field">
+              <label for="depAroSelect">Instruksi Jatuh Tempo (ARO)</label>
+              <div class="dep-select-wrap">
+                <span class="dep-aro-icon">↻</span>
+                <select id="depAroSelect">
+                  <option value="aro-pokok">ARO Pokok (Perpanjangan Otomatis Pokok)</option>
+                  <option value="non-aro">Non-ARO (Pokok &amp; Bunga Cair ke Rekening Utama)</option>
+                  <option value="aro-plus">ARO Pokok + Bunga (Gulung Otomatis)</option>
+                </select>
+                <span class="dep-chevron">⌄</span>
+              </div>
+            </div>
+
+            <!-- Nominal Penempatan -->
+            <div class="dep-field">
+              <div class="dep-label-row">
+                <label for="depAmountInput">Nominal Penempatan</label>
+                <span class="dep-min-pill">Min. Rp 1 Jt</span>
+              </div>
+
+              <div class="dep-amount-box">
+                <div class="dep-amount-input-group">
+                  <span class="dep-rp-prefix">Rp</span>
+                  <input type="text" id="depAmountInput" inputmode="numeric" value="10.000.000" aria-label="Nominal Penempatan" />
+                </div>
+                <span class="dep-idr-tag">IDR</span>
+              </div>
+
+              <input type="range" id="depAmountSlider" class="dep-range-slider" min="1000000" max="2000000000" step="500000" value="10000000" />
+
+              <div class="dep-slider-scale">
+                <span>Rp 1 Jt</span>
+                <span class="dep-choice-label" id="depChoiceLabel">Rp 10 Jt (Pilihan)</span>
+                <span>Rp 2 Miliar</span>
+              </div>
+            </div>
+
+            <!-- Jangka Waktu (Tenor) -->
+            <div class="dep-field">
+              <label>Jangka Waktu (Tenor)</label>
+              <div class="dep-tenor-grid" id="depTenorGrid">
+                <button type="button" class="dep-tenor-pill" data-months="1" data-rate="3.00">1 Bln</button>
+                <button type="button" class="dep-tenor-pill" data-months="3" data-rate="3.25">3 Bln</button>
+                <button type="button" class="dep-tenor-pill" data-months="6" data-rate="3.50">6 Bln</button>
+                <button type="button" class="dep-tenor-pill is-active" data-months="12" data-rate="3.75">✓ 12 Bln</button>
+              </div>
+            </div>
+
+            <!-- Kotak Info Suku Bunga & Ketentuan Biaya -->
+            <div class="dep-info-callout">
+              <span class="dep-info-dot">i</span>
+              <p id="depInfoCalloutText">
+                Suku bunga acuan Deposito (12 Bln): <strong>3,75% p.a.</strong> Biaya pembukaan rekening deposito <strong>Rp 20.000</strong>. Pencairan sebelum jatuh tempo dikenakan penalti <strong>0,5%</strong> dari nominal pokok.
+              </p>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Kartu Hasil Navy Gelap -->
+          <div class="dep-sim-result">
+            <div>
+              <div class="dep-res-top">
+                <span class="dep-res-kicker">ESTIMASI DANA SAAT JATUH TEMPO</span>
+                <span class="dep-optimal-badge" id="depStatusBadge">Optimal</span>
+              </div>
+
+              <div class="dep-total-figure" id="depMaturityTotal">Rp 10.300.000</div>
+              <div class="dep-sub-caption" id="depSubCaption">/ jatuh tempo (Tenor 12 Bulan • 3,75% p.a.)</div>
+
+              <hr class="dep-res-divider" />
+
+              <div class="dep-breakdown-rows">
+                <div class="dep-bk-item">
+                  <span>Pokok Penempatan:</span>
+                  <strong id="depResPrincipal">Rp 10.000.000</strong>
+                </div>
+                <div class="dep-bk-item">
+                  <span id="depGrossLabel">Bunga Kotor (3,75% p.a.):</span>
+                  <strong id="depResGross">Rp 375.000</strong>
+                </div>
+                <div class="dep-bk-item">
+                  <span id="depTaxLabel">Pajak Bunga (20%):</span>
+                  <strong class="is-red" id="depResTax">- Rp 75.000</strong>
+                </div>
+                <div class="dep-bk-item">
+                  <span>Bunga Bersih Diterima:</span>
+                  <strong class="is-cyan" id="depResNet">Rp 300.000</strong>
+                </div>
+                <div class="dep-bk-item">
+                  <span>Biaya Pembukaan (Awal):</span>
+                  <strong>Rp 20.000</strong>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="dep-disclaimer-card">
+                <span class="dep-shield-check">✓</span>
+                <p id="depDisclaimerText">
+                  Simulasi bersifat estimasi. Bunga deposito di atas Rp 7,5 juta dikenakan pajak 20%, penalti pencairan awal 0,5% dari pokok, dan dijamin LPS s.d. Rp 2 Miliar.
+                </p>
+              </div>
+
+              <a
+                href="#simulasiBukaRekening"
+                class="btn-dep-cta"
+                id="depApplyCtaBtn"
+              >
+                Ajukan Deposito Sekarang →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
       <!-- ================= SECTION 3: FORMULIR SIMULASI PEMBUKAAN REKENING ================= -->
       <section id="form-simulasi" class="sav-form-section">
         <div class="container">

@@ -2387,3 +2387,139 @@ if (simulasiProductSelect) {
   // Inisialisasi awal dengan KUR
   loadSimulasiProduct("kur");
 }
+// ================= 18. SIMULASI IMBAL HASIL DEPOSITO (HALAMAN SIMPANAN) =================
+const depAmountInput = document.getElementById("depAmountInput");
+
+if (depAmountInput) {
+  const MIN_DEPOSITO = 1000000;       // Minimum penempatan Rp 1.000.000
+  const MAX_DEPOSITO = 2000000000;    // Maksimum penjaminan LPS Rp 2.000.000.000
+  const TAX_THRESHOLD = 7500000;      // Pajak PPh 20% untuk penempatan > Rp 7.500.000
+  const TAX_RATE = 0.20;
+  const OPENING_FEE = 20000;          // Biaya pembukaan deposito Rp 20.000
+  const EARLY_PENALTY_RATE = 0.005;   // Penalti pencairan sebelum jatuh tempo 0,5% pokok
+
+  const depAmountSlider = document.getElementById("depAmountSlider");
+  const depChoiceLabel = document.getElementById("depChoiceLabel");
+  const depAroSelect = document.getElementById("depAroSelect");
+  const depInfoCalloutText = document.getElementById("depInfoCalloutText");
+  const depStatusBadge = document.getElementById("depStatusBadge");
+  const depMaturityTotal = document.getElementById("depMaturityTotal");
+  const depSubCaption = document.getElementById("depSubCaption");
+  const depResPrincipal = document.getElementById("depResPrincipal");
+  const depGrossLabel = document.getElementById("depGrossLabel");
+  const depResGross = document.getElementById("depResGross");
+  const depTaxLabel = document.getElementById("depTaxLabel");
+  const depResTax = document.getElementById("depResTax");
+  const depResNet = document.getElementById("depResNet");
+  const depDisclaimerText = document.getElementById("depDisclaimerText");
+
+  let depAmount = 10000000;
+  let depMonths = 12;
+  let depAnnualRate = 3.75;
+
+  function fmtRupiah(val) {
+    return Math.round(val).toLocaleString("id-ID");
+  }
+
+  function fmtShortLabel(val) {
+    if (val >= 1000000000) {
+      const m = val / 1000000000;
+      return `Rp ${Number.isInteger(m) ? m : m.toFixed(1).replace(".", ",")} Miliar`;
+    }
+    const jt = val / 1000000;
+    return `Rp ${Number.isInteger(jt) ? jt : jt.toFixed(1).replace(".", ",")} Jt`;
+  }
+
+  const aroNotes = {
+    "aro-pokok":
+      "Mode ARO Pokok: Pada saat jatuh tempo, pokok deposito diperpanjang otomatis dan bunga bersih ditransfer ke rekening utama.",
+    "non-aro":
+      "Mode Non-ARO: Pada saat jatuh tempo, seluruh pokok dan bunga bersih langsung dicairkan ke rekening Tabungan Samudana.",
+    "aro-plus":
+      "Mode ARO Pokok + Bunga: Pokok dan bunga bersih digulung otomatis menjadi pokok deposito baru pada periode berikutnya.",
+  };
+
+  function updateDepositoSimulation() {
+    depAmount = Math.min(MAX_DEPOSITO, Math.max(MIN_DEPOSITO, depAmount));
+    depAmountInput.value = fmtRupiah(depAmount);
+    depAmountSlider.value = depAmount;
+    depChoiceLabel.textContent = `${fmtShortLabel(depAmount)} (Pilihan)`;
+
+    const rateStr = `${depAnnualRate.toFixed(2).replace(".", ",")}%`;
+
+    // Rumus Bunga Kotor: Pokok x Suku Bunga p.a. x (Bulan / 12)
+    const grossInterest = Math.round(depAmount * (depAnnualRate / 100) * (depMonths / 12));
+
+    // Pajak Bunga 20% hanya untuk penempatan > Rp 7.500.000
+    const isTaxable = depAmount > TAX_THRESHOLD;
+    const taxAmount = isTaxable ? Math.round(grossInterest * TAX_RATE) : 0;
+    const netInterest = grossInterest - taxAmount;
+    const maturityTotal = depAmount + netInterest;
+    const earlyPenalty = Math.round(depAmount * EARLY_PENALTY_RATE);
+
+    depStatusBadge.textContent = depMonths >= 12 ? "Optimal" : "Fleksibel";
+    depMaturityTotal.textContent = `Rp ${fmtRupiah(maturityTotal)}`;
+    depSubCaption.textContent = `/ jatuh tempo (Tenor ${depMonths} Bulan • ${rateStr} p.a.)`;
+
+    depResPrincipal.textContent = `Rp ${fmtRupiah(depAmount)}`;
+    depGrossLabel.textContent = `Bunga Kotor (${rateStr} p.a.):`;
+    depResGross.textContent = `Rp ${fmtRupiah(grossInterest)}`;
+
+    if (isTaxable) {
+      depTaxLabel.textContent = "Pajak Bunga (20%):";
+      depResTax.textContent = `- Rp ${fmtRupiah(taxAmount)}`;
+      depResTax.classList.add("is-red");
+    } else {
+      depTaxLabel.textContent = "Pajak Bunga (0%):";
+      depResTax.textContent = "Rp 0 (Bebas Pajak)";
+      depResTax.classList.remove("is-red");
+    }
+
+    depResNet.textContent = `Rp ${fmtRupiah(netInterest)}`;
+
+    depInfoCalloutText.innerHTML =
+      `Suku bunga acuan Deposito (${depMonths} Bln): <strong>${rateStr} p.a.</strong> Biaya pembukaan deposito <strong>Rp ${fmtRupiah(OPENING_FEE)}</strong>. Pencairan sebelum jatuh tempo dikenakan penalti <strong>0,5%</strong> (Rp ${fmtRupiah(earlyPenalty)}).`;
+
+    depDisclaimerText.textContent = `${aroNotes[depAroSelect.value]} Bunga di atas Rp 7,5 juta dikenakan pajak 20%, penalti pencairan awal 0,5% dari pokok, dan dijamin LPS s.d. Rp 2 Miliar.`;
+  }
+
+  depAmountSlider.addEventListener("input", (e) => {
+    depAmount = Number(e.target.value);
+    updateDepositoSimulation();
+  });
+
+  depAmountInput.addEventListener("input", (e) => {
+    const digits = e.target.value.replace(/\D/g, "");
+    const parsed = digits ? Number(digits) : 0;
+    e.target.value = digits ? fmtRupiah(parsed) : "";
+    if (parsed >= MIN_DEPOSITO) {
+      depAmount = Math.min(MAX_DEPOSITO, parsed);
+      updateDepositoSimulation();
+    }
+  });
+
+  depAmountInput.addEventListener("blur", () => {
+    const digits = depAmountInput.value.replace(/\D/g, "");
+    depAmount = digits ? Number(digits) : MIN_DEPOSITO;
+    updateDepositoSimulation();
+  });
+
+  document.querySelectorAll(".dep-tenor-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".dep-tenor-pill").forEach((b) => {
+        b.classList.remove("is-active");
+        b.textContent = `${b.dataset.months} Bln`;
+      });
+      btn.classList.add("is-active");
+      depMonths = Number(btn.dataset.months);
+      depAnnualRate = Number(btn.dataset.rate);
+      btn.textContent = `✓ ${depMonths} Bln`;
+      updateDepositoSimulation();
+    });
+  });
+
+  depAroSelect.addEventListener("change", updateDepositoSimulation);
+
+  // Inisialisasi awal (Rp 10.000.000, 12 Bulan, 3,75% p.a.)
+  updateDepositoSimulation();
+}
