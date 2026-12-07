@@ -2523,81 +2523,143 @@ if (depAmountInput) {
   // Inisialisasi awal (Rp 10.000.000, 12 Bulan, 3,75% p.a.)
   updateDepositoSimulation();
 }
-// ================= 19. METODE TRANSFER ANTARBANK (BI-FAST / SKN / RTGS) =================
-const transferMethodsGrid = document.getElementById("transferMethodsGrid");
+// ================= METODE TRANSFER ANTARBANK (BI-FAST / SKN / RTGS) =================
+(function initTransferMethods() {
+  const methodsGrid = document.getElementById("transferMethodsGrid");
+  if (!methodsGrid) return;
 
-if (transferMethodsGrid) {
-  window.currentTransferMethodName = "BI-FAST";
-  window.currentTransferAdminFee = 2500;
-  window.currentTransferMinAmount = 10000;
-
-  const transferMethodGroup = document.getElementById("transferMethodGroup");
+  const modeInternalBtn = document.getElementById("modeInternalBtn");
+  const modeBifastBtn = document.getElementById("modeBifastBtn");
+  const methodGroup = document.getElementById("transferMethodGroup");
   const accountLimitBadge = document.getElementById("accountLimitBadge");
+  const summaryLimitText = document.getElementById("summaryLimitText");
   const bankMethodBadge = document.getElementById("bankMethodBadge");
   const minNominalLabel = document.getElementById("minNominalLabel");
-  const dailyLimitCaption = document.getElementById("dailyLimitCaption");
-  const adminFeeSummaryText = document.getElementById("adminFeeSummaryText");
+  const limitHelperText = document.getElementById("limitHelperText");
+  const feeDescriptionText = document.getElementById("feeDescriptionText");
+  const totalDebitText = document.getElementById("totalDebitText");
   const transferAmountInput = document.getElementById("transferAmountInput");
-  const totalDebitDisplay = document.getElementById("totalDebitDisplay");
+  const transferForm = document.getElementById("transferForm");
+  const transferErrorBox = document.getElementById("transferErrorBox");
+  const confFee = document.getElementById("confFee");
+  const confTotal = document.getElementById("confTotal");
 
-  function fmtIdrTransfer(val) {
-    return Math.round(val).toLocaleString("id-ID");
+  window.samudanaTransferState = {
+    mode: "bifast",
+    methodName: "BI-FAST",
+    adminFee: 2500,
+    minAmount: 10000,
+    maxAmount: 250000000,
+  };
+
+  const fmtRp = (n) => Math.round(n).toLocaleString("id-ID");
+
+  function getNominal() {
+    const raw = (transferAmountInput?.value || "").replace(/\D/g, "");
+    return raw ? Number(raw) : 0;
   }
 
-  function recalculateTransferTotal() {
-    if (!transferAmountInput || !totalDebitDisplay) return;
-    const rawDigits = transferAmountInput.value.replace(/\D/g, "");
-    const nominal = rawDigits ? Number(rawDigits) : 0;
-    const totalDebit = nominal + window.currentTransferAdminFee;
-    totalDebitDisplay.textContent = `Rp ${fmtIdrTransfer(totalDebit)}`;
+  function updateSummary() {
+    const state = window.samudanaTransferState;
+    const nominal = getNominal();
+    const fee = state.mode === "internal" ? 0 : state.adminFee;
+    const total = nominal + fee;
+
+    if (feeDescriptionText) {
+      feeDescriptionText.textContent =
+        state.mode === "internal"
+          ? "Biaya Admin Sesama Samudana: Rp 0"
+          : `Biaya Admin ${state.methodName}: Rp ${fmtRp(fee)}`;
+    }
+    if (totalDebitText) totalDebitText.textContent = `Rp ${fmtRp(total)}`;
+    if (confFee) confFee.textContent = `Rp ${fmtRp(fee)}`;
+    if (confTotal) confTotal.textContent = `Rp ${fmtRp(total)}`;
   }
 
-  transferMethodsGrid.querySelectorAll(".method-card").forEach((card) => {
+  methodsGrid.querySelectorAll(".method-card").forEach((card) => {
     card.addEventListener("click", () => {
-      transferMethodsGrid.querySelectorAll(".method-card").forEach((c) => c.classList.remove("is-active"));
+      methodsGrid.querySelectorAll(".method-card").forEach((c) => c.classList.remove("is-active"));
       card.classList.add("is-active");
 
+      const methodCode = card.dataset.method;
       const methodName = card.dataset.name;
       const adminFee = Number(card.dataset.admin);
       const minAmount = Number(card.dataset.min);
+      const maxAmount = Number(card.dataset.max);
 
-      window.currentTransferMethodName = methodName;
-      window.currentTransferAdminFee = adminFee;
-      window.currentTransferMinAmount = minAmount;
+      window.samudanaTransferState = {
+        mode: "bifast",
+        methodName,
+        adminFee,
+        minAmount,
+        maxAmount,
+      };
 
       if (accountLimitBadge) {
-        accountLimitBadge.textContent = card.dataset.method === "bifast" ? "BI-FAST" : card.dataset.method.toUpperCase();
+        accountLimitBadge.textContent = methodCode === "bifast" ? "BI-FAST" : methodCode.toUpperCase();
       }
+      if (summaryLimitText) summaryLimitText.textContent = card.dataset.dailyLimit;
       if (bankMethodBadge) bankMethodBadge.textContent = card.dataset.bankBadge;
       if (minNominalLabel) {
         minNominalLabel.textContent =
-          minAmount > 100000000 ? "Min. > Rp 100 Jt" : `Min. Rp ${fmtIdrTransfer(minAmount)}`;
+          minAmount > 100000000 ? "Min. > Rp 100 Jt" : `Min. Rp ${fmtRp(minAmount)}`;
       }
-      if (dailyLimitCaption) dailyLimitCaption.textContent = card.dataset.limitText;
-      if (adminFeeSummaryText) {
-        adminFeeSummaryText.textContent = `Biaya Admin ${methodName}: Rp ${fmtIdrTransfer(adminFee)}`;
-      }
+      if (limitHelperText) limitHelperText.textContent = card.dataset.limitText;
+      if (transferErrorBox) transferErrorBox.hidden = true;
 
-      recalculateTransferTotal();
+      updateSummary();
     });
   });
 
-  // Sembunyikan kotak Pilih Metode jika berpindah ke tab "Sesama Bank Samudana"
-  document.querySelectorAll("[data-transfer-mode]").forEach((tabBtn) => {
-    tabBtn.addEventListener("click", () => {
-      const isInterbank = tabBtn.dataset.transferMode === "antarbank";
-      if (transferMethodGroup) transferMethodGroup.hidden = !isInterbank;
-      if (!isInterbank) {
-        window.currentTransferMethodName = "Sesama Samudana";
-        window.currentTransferAdminFee = 0;
-        window.currentTransferMinAmount = 10000;
-        if (adminFeeSummaryText) adminFeeSummaryText.textContent = "Biaya Admin Sesama Samudana: Rp 0";
-        if (minNominalLabel) minNominalLabel.textContent = "Min. Rp 10.000";
-        recalculateTransferTotal();
-      } else {
-        const activeCard = transferMethodsGrid.querySelector(".method-card.is-active");
-        activeCard?.click();
-      }
+  modeInternalBtn?.addEventListener("click", () => {
+    window.samudanaTransferState.mode = "internal";
+    window.samudanaTransferState.adminFee = 0;
+    window.samudanaTransferState.minAmount = 10000;
+    if (methodGroup) methodGroup.hidden = true;
+    if (accountLimitBadge) accountLimitBadge.textContent = "SAMUDANA";
+    if (bankMethodBadge) bankMethodBadge.textContent = "Sesama Samudana";
+    if (minNominalLabel) minNominalLabel.textContent = "Min. Rp 10.000";
+    updateSummary();
+  });
+
+  modeBifastBtn?.addEventListener("click", () => {
+    if (methodGroup) methodGroup.hidden = false;
+    const activeCard = methodsGrid.querySelector(".method-card.is-active");
+    activeCard?.click();
+  });
+
+  transferAmountInput?.addEventListener("input", () => {
+    setTimeout(updateSummary, 0);
+  });
+
+  document.querySelectorAll(".nominal-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      setTimeout(updateSummary, 0);
     });
   });
-}
+
+  // Validasi minimum/maksimum nominal sesuai metode sebelum submit
+  transferForm?.addEventListener(
+    "submit",
+    (e) => {
+      const state = window.samudanaTransferState;
+      const nominal = getNominal();
+      if (state.mode === "bifast" && nominal < state.minAmount) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (transferErrorBox) {
+          transferErrorBox.hidden = false;
+          transferErrorBox.textContent =
+            state.methodName === "RTGS"
+              ? "Metode RTGS hanya berlaku untuk nominal di atas Rp 100.000.000."
+              : `Minimal nominal transfer untuk ${state.methodName} adalah Rp ${fmtRp(state.minAmount)}.`;
+        }
+        return;
+      }
+      setTimeout(updateSummary, 0);
+    },
+    true
+  );
+
+  updateSummary();
+})();
