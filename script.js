@@ -218,6 +218,8 @@ const defaultAppState = {
   },
   dailyLimit: {
     bifast: 50000000,
+    skn: 1000000000,
+    rtgs: 1000000000,
     internal: 100000000,
   },
   transactions: [],
@@ -306,7 +308,47 @@ if (digitalDropdown && digitalDropdownBtn) {
 const transferForm = document.getElementById("transferForm");
 
 if (transferForm) {
-  let transferMode = "bifast"; // "bifast" | "internal"
+  // transferMode = kanal aktif: "internal" | "bifast" | "skn" | "rtgs"
+  let transferMode = "bifast";
+  let lastExternalMethod = "bifast"; // metode terakhir yg dipilih utk transfer antar bank
+  let isInternalView = false; // true bila daftar bank sedang dalam mode sesama Samudana
+
+  // Konfigurasi metode transfer antar bank
+  const TRANSFER_METHODS = {
+    bifast: {
+      label: "BI-FAST",
+      fee: 2500,
+      minNominal: 10000,
+      maxPerTrx: 250000000,
+      pill: "BI-FAST Realtime",
+      eta: "Dana diterima seketika, 24 jam setiap hari termasuk hari libur.",
+      minMessage: "",
+      maxMessage:
+        "Nominal melebihi batas BI-FAST (Rp 250.000.000/transaksi). Pilih SKN atau RTGS.",
+    },
+    skn: {
+      label: "SKN",
+      fee: 5000,
+      minNominal: 10000,
+      maxPerTrx: 1000000000,
+      pill: "SKN Terjadwal",
+      eta: "Diproses pada siklus kliring SKN di hari kerja. Dana tiba maksimal 1 hari kerja.",
+      minMessage: "",
+      maxMessage:
+        "Nominal melebihi batas SKN (Rp 1.000.000.000/transaksi). Pilih RTGS.",
+    },
+    rtgs: {
+      label: "RTGS",
+      fee: 30000,
+      minNominal: 100000001, // minimal di atas Rp 100 Jt
+      maxPerTrx: Infinity,
+      pill: "RTGS Nominal Besar",
+      eta: "Diproses real-time pada jam operasional RTGS di hari kerja. Dana tiba di hari yang sama.",
+      minMessage:
+        "Nominal RTGS harus di atas Rp 100.000.000. Pilih BI-FAST atau SKN untuk nominal lebih kecil.",
+      maxMessage: "",
+    },
+  };
   let selectedNominal = 500000;
   let verifiedName = "VEPI WARDA";
 
@@ -349,8 +391,22 @@ if (transferForm) {
   const summaryChannelPill = document.getElementById("summaryChannelPill");
   const summaryLimitText = document.getElementById("summaryLimitText");
 
+  const methodField = document.getElementById("methodField");
+  const methodNote = document.getElementById("methodNote");
+  const methodCards = Array.from(document.querySelectorAll(".method-card"));
+
   function getAdminFee() {
-    return transferMode === "internal" ? 0 : 2500;
+    const method = TRANSFER_METHODS[transferMode];
+    return method ? method.fee : 0;
+  }
+
+  // Cek apakah nominal sesuai batas metode yang dipilih. Return pesan error / "".
+  function getMethodProblem() {
+    const method = TRANSFER_METHODS[transferMode];
+    if (!method || selectedNominal <= 0) return "";
+    if (selectedNominal < method.minNominal) return method.minMessage;
+    if (selectedNominal > method.maxPerTrx) return method.maxMessage;
+    return "";
   }
 
   function refreshSourceOptions() {
@@ -367,6 +423,7 @@ if (transferForm) {
     const state = loadSamudanaState();
     const accKey = sourceAccountSelect.value;
     const activeAcc = state.accounts[accKey];
+    const method = TRANSFER_METHODS[transferMode]; // undefined bila internal
     const adminFee = getAdminFee();
     const limitLeft = state.dailyLimit[transferMode];
     const totalDebit = selectedNominal + adminFee;
@@ -374,52 +431,77 @@ if (transferForm) {
     summaryAccountName.textContent = activeAcc.name;
     summaryAccountNum.textContent = activeAcc.number;
     summaryBalanceText.textContent = formatRupiah(activeAcc.balance);
-    summaryChannelPill.textContent =
-      transferMode === "internal" ? "SESAMA" : "BI-FAST";
+    summaryChannelPill.textContent = method ? method.label : "SESAMA";
     summaryLimitText.textContent = formatRupiah(limitLeft);
 
-    feeDescriptionText.textContent =
-      transferMode === "internal"
-        ? "Biaya Admin Sesama Samudana: Rp 0"
-        : "Biaya Admin BI-FAST: Rp 2.500";
+    feeDescriptionText.textContent = method
+      ? `Biaya Admin ${method.label}: ${formatRupiah(adminFee)}`
+      : "Biaya Admin Sesama Samudana: Rp 0";
 
     totalDebitText.textContent = formatRupiah(totalDebit);
-    limitHelperText.textContent =
-      transferMode === "internal"
-        ? `Maksimal limit transfer harian ${formatRupiah(limitLeft)}/hari sesama Bank Samudana.`
-        : `Maksimal limit transfer harian ${formatRupiah(limitLeft)}/hari via kanal BI-FAST.`;
+    limitHelperText.textContent = method
+      ? `Maksimal limit transfer harian ${formatRupiah(limitLeft)}/hari via kanal ${method.label}.`
+      : `Maksimal limit transfer harian ${formatRupiah(limitLeft)}/hari sesama Bank Samudana.`;
+
+    // Catatan di bawah kartu metode: estimasi tiba, atau peringatan bila nominal tak sesuai
+    if (methodNote && method) {
+      const problem = getMethodProblem();
+      methodNote.textContent = problem || method.eta;
+      methodNote.classList.toggle("is-warn", Boolean(problem));
+    }
   }
 
   function setTransferMode(mode) {
     transferMode = mode;
     const isInternal = mode === "internal";
+    if (!isInternal) lastExternalMethod = mode;
 
     modeInternalBtn.classList.toggle("is-active", isInternal);
     modeInternalBtn.setAttribute("aria-selected", String(isInternal));
     modeBifastBtn.classList.toggle("is-active", !isInternal);
     modeBifastBtn.setAttribute("aria-selected", String(!isInternal));
 
-    if (isInternal) {
-      targetBankSelect.innerHTML = `<option value="Samudana">Bank Samudana (Sesama Bank)</option>`;
-      channelBadgeText.textContent = "Gratis Instan";
-    } else {
-      targetBankSelect.innerHTML = `
-        <option value="BCA">Bank Central Asia (BCA)</option>
-        <option value="Mandiri">Bank Mandiri</option>
-        <option value="BRI">Bank Rakyat Indonesia (BRI)</option>
-        <option value="BNI">Bank Negara Indonesia (BNI)</option>
-        <option value="BSI">Bank Syariah Indonesia (BSI)</option>
-        <option value="CIMB">CIMB Niaga</option>
-      `;
-      channelBadgeText.textContent = "BI-FAST Realtime";
+    // Kartu "Pilih Metode" hanya tampil untuk transfer ke bank lain
+    if (methodField) methodField.hidden = isInternal;
+    methodCards.forEach((card) => {
+      const active = card.dataset.method === mode;
+      card.classList.toggle("is-selected", active);
+      card.setAttribute("aria-checked", String(active));
+    });
+
+    // Daftar bank hanya dibangun ulang saat pindah antara internal <-> antar bank,
+    // supaya pilihan bank tidak ter-reset ketika ganti metode BI-FAST/SKN/RTGS.
+    if (isInternal !== isInternalView) {
+      isInternalView = isInternal;
+      if (isInternal) {
+        targetBankSelect.innerHTML = `<option value="Samudana">Bank Samudana (Sesama Bank)</option>`;
+      } else {
+        targetBankSelect.innerHTML = `
+          <option value="BCA">Bank Central Asia (BCA)</option>
+          <option value="Mandiri">Bank Mandiri</option>
+          <option value="BRI">Bank Rakyat Indonesia (BRI)</option>
+          <option value="BNI">Bank Negara Indonesia (BNI)</option>
+          <option value="BSI">Bank Syariah Indonesia (BSI)</option>
+          <option value="CIMB">CIMB Niaga</option>
+        `;
+      }
     }
+
+    channelBadgeText.textContent = isInternal
+      ? "Gratis Instan"
+      : TRANSFER_METHODS[mode].pill;
 
     verifiedRecipientBank.textContent = `(Terverifikasi ${targetBankSelect.value})`;
     updateTransferCalculations();
   }
 
   modeInternalBtn.addEventListener("click", () => setTransferMode("internal"));
-  modeBifastBtn.addEventListener("click", () => setTransferMode("bifast"));
+  modeBifastBtn.addEventListener("click", () =>
+    setTransferMode(lastExternalMethod),
+  );
+  methodCards.forEach((card) => {
+    card.addEventListener("click", () => setTransferMode(card.dataset.method));
+  });
   sourceAccountSelect.addEventListener("change", updateTransferCalculations);
 
   targetBankSelect.addEventListener("change", () => {
@@ -513,6 +595,13 @@ if (transferForm) {
       return;
     }
 
+    const methodProblem = getMethodProblem();
+    if (methodProblem) {
+      transferErrorBox.hidden = false;
+      transferErrorBox.textContent = methodProblem;
+      return;
+    }
+
     if (totalDebit > activeAcc.balance) {
       transferErrorBox.hidden = false;
       transferErrorBox.textContent = `Saldo ${activeAcc.name} tidak mencukupi untuk total debit ${formatRupiah(totalDebit)}.`;
@@ -531,6 +620,11 @@ if (transferForm) {
     document.getElementById("confRecipientName").textContent = verifiedName;
     document.getElementById("confBankAcc").textContent =
       `${targetBankSelect.value} — ${rawAcc}`;
+    document.getElementById("confMethod").textContent = TRANSFER_METHODS[
+      transferMode
+    ]
+      ? TRANSFER_METHODS[transferMode].label
+      : "Sesama Bank Samudana";
     document.getElementById("confNominal").textContent =
       formatRupiah(selectedNominal);
     document.getElementById("confFee").textContent = formatRupiah(adminFee);
@@ -561,9 +655,20 @@ if (transferForm) {
       hour: "2-digit",
       minute: "2-digit",
     });
+    const execMethod = TRANSFER_METHODS[transferMode];
+    const methodLabel = execMethod ? execMethod.label : "Sesama Samudana";
     state.transactions.unshift({
       id: "TRX-" + Date.now(),
       type: "Transfer Dana",
+      serviceLabel: execMethod
+        ? `Transfer Antar Bank (${methodLabel})`
+        : "Transfer Sesama Bank Samudana",
+      method: transferMode,
+      channel: execMethod
+        ? `${methodLabel} • Admin ${formatRupiah(adminFee)}`
+        : "Internal Samudana Transfer • Gratis Rp 0",
+      baseAmount: selectedNominal,
+      adminFee: adminFee,
       title: `Transfer ke ${verifiedName} (${targetBankSelect.value})`,
       account: state.accounts[accKey].name,
       amount: -totalDebit,
@@ -575,7 +680,7 @@ if (transferForm) {
     state.notifications.unshift({
       id: "NOTIF-" + Date.now(),
       title: "Transfer Dana Berhasil",
-      message: `Kirim ${formatRupiah(selectedNominal)} ke ${verifiedName} (${targetBankSelect.value} ${rawAcc}) berhasil diproses.`,
+      message: `Kirim ${formatRupiah(selectedNominal)} via ${methodLabel} ke ${verifiedName} (${targetBankSelect.value} ${rawAcc}) berhasil diproses.`,
       time: `Baru saja (${nowLabel})`,
       unread: true,
     });
@@ -1285,19 +1390,19 @@ function getNormalizedTransactions() {
     return {
       id: t.id,
       type: normType,
-      serviceLabel: t.type || normType,
+      serviceLabel: t.serviceLabel || t.type || normType,
       title: t.title,
       subtitle: `No. Ref: ${t.id}`,
       targetName: t.title,
       targetSub: t.note || "-",
       account: t.account || "Tabungan Samudana Utama",
-      baseAmount: absNominal,
-      adminFee: 0,
+      baseAmount: Number(t.baseAmount) || absNominal,
+      adminFee: Number(t.adminFee) || 0,
       amount: -absNominal,
       note: t.note || "-",
       date: dateParts[0] || "Hari ini",
       time: (dateParts[1] || "Baru saja").trim(),
-      channel: "Samudana Digital Banking • Terverifikasi BI & LPS",
+      channel: t.channel || "Samudana Digital Banking • Terverifikasi BI & LPS",
       status: t.status || "Berhasil",
     };
   });
@@ -1651,7 +1756,7 @@ if (saviChatForm && saviMessagesBody) {
       return `Saldo aktif <strong>Tabungan Samudana Utama</strong> Anda saat ini adalah <strong>${formatRupiah(state.accounts.utama.balance)}</strong>.`;
     }
     if (q.includes("limit") || q.includes("transfer")) {
-      return `Limit transfer harian via <strong>BI-FAST</strong> adalah <strong>Rp 50.000.000/hari</strong> (biaya Rp 2.500), sedangkan <strong>Sesama Bank Samudana</strong> gratis <strong>Rp 0</strong> hingga Rp 100.000.000/hari.`;
+      return `Limit transfer harian via <strong>BI-FAST</strong> adalah <strong>Rp 50.000.000/hari</strong> (biaya Rp 2.500), sedangkan <strong>Sesama Bank Samudana</strong> gratis <strong>Rp 0</strong> hingga Rp 100.000.000/hari. Untuk nominal besar tersedia <strong>SKN</strong> (admin Rp 5.000, hingga Rp 1 Miliar) dan <strong>RTGS</strong> (admin Rp 30.000, nominal di atas Rp 100 Juta).`;
     }
     if (q.includes("tagihan") || q.includes("wallet") || q.includes("biaya")) {
       return `Pembayaran Tagihan (PLN, PDAM, BPJS, WiFi) dan Top Up E-Wallet (DANA, GoPay, OVO, ShopeePay) di Bank Samudana <strong>bebas biaya admin (Rp 0)</strong> 24/7.`;

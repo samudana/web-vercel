@@ -358,7 +358,7 @@
               <h1 id="transferHeading">Transfer Dana</h1>
               <p>
                 Kirim dana dengan aman dan cepat ke sesama rekening Bank
-                Samudana atau seluruh bank di Indonesia secara real-time 24/7.
+                Samudana atau seluruh bank di Indonesia.
               </p>
             </div>
             <span class="tariff-badge">
@@ -434,8 +434,8 @@
                   points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
                 ></polygon>
               </svg>
-              <span>Antar Bank via BI-FAST</span>
-              <small>(Admin Rp 2.500)</small>
+              <span>Transfer ke Bank Lain</span>
+              <small>(Mulai Rp 2.500)</small>
             </button>
           </div>
 
@@ -481,6 +481,65 @@
                   >BI-FAST Realtime</span
                 >
               </div>
+            </div>
+
+            <!-- Pilih Metode (hanya untuk transfer ke bank lain) -->
+            <div class="tf-field" id="methodField">
+              <div class="tf-label-row">
+                <label id="methodLabel">Pilih Metode</label>
+              </div>
+              <div
+                class="method-grid"
+                id="methodGrid"
+                role="radiogroup"
+                aria-labelledby="methodLabel"
+              >
+                <button
+                  type="button"
+                  class="method-card is-selected"
+                  data-method="bifast"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  <span class="method-card-head">
+                    <strong class="method-name">BI-FAST</strong>
+                    <span class="method-badge badge-realtime">Real-time 24/7</span>
+                  </span>
+                  <span class="method-fee">Admin Rp 2.500</span>
+                  <span class="method-limit">Maks. Rp 250 Jt/transaksi</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="method-card"
+                  data-method="skn"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="method-card-head">
+                    <strong class="method-name">SKN (Kliring)</strong>
+                    <span class="method-badge badge-scheduled">Terjadwal</span>
+                  </span>
+                  <span class="method-fee">Admin Rp 5.000</span>
+                  <span class="method-limit">Hingga Rp 1 Miliar</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="method-card"
+                  data-method="rtgs"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="method-card-head">
+                    <strong class="method-name">RTGS</strong>
+                    <span class="method-badge badge-large">Nominal Besar</span>
+                  </span>
+                  <span class="method-fee">Admin Rp 30.000</span>
+                  <span class="method-limit">Minimal &gt; Rp 100 Jt</span>
+                </button>
+              </div>
+              <p class="method-note" id="methodNote" aria-live="polite"></p>
             </div>
 
             <!-- Nomor Rekening Tujuan -->
@@ -725,6 +784,10 @@
           <div class="confirm-row">
             <span>Bank &amp; No. Rekening</span>
             <strong id="confBankAcc">BCA — 1234567890</strong>
+          </div>
+          <div class="confirm-row">
+            <span>Metode Transfer</span>
+            <strong id="confMethod">BI-FAST</strong>
           </div>
           <div class="confirm-row">
             <span>Nominal Transfer</span>

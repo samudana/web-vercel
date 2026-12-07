@@ -2783,3 +2783,109 @@ main table td:nth-child(3) {
   width: auto;
   white-space: normal;
 }
+
+/* ================= PILIH METODE TRANSFER (BI-FAST / SKN / RTGS) ================= */
+.tf-field[hidden] {
+  display: none;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.method-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d5dde8;
+  border-radius: 12px;
+  background: var(--white);
+  font-family: inherit;
+  color: var(--navy-950);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.method-card:hover {
+  border-color: var(--blue-700);
+  transform: translateY(-1px);
+}
+
+.method-card:focus-visible {
+  outline: 2px solid var(--blue-700);
+  outline-offset: 2px;
+}
+
+.method-card.is-selected {
+  border-color: var(--blue-700);
+  background: #eef5fd;
+  box-shadow: 0 0 0 1px var(--blue-700);
+}
+
+.method-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.1rem;
+}
+
+.method-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.method-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-realtime {
+  background: #bdf1f7;
+  color: #0e6b7e;
+}
+
+.badge-scheduled {
+  background: #e3e9f5;
+  color: #475a7a;
+}
+
+.badge-large {
+  background: #fde0e3;
+  color: #b3202e;
+}
+
+.method-fee {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.method-limit {
+  font-size: 0.72rem;
+  color: var(--slate-500);
+}
+
+.method-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  color: var(--slate-500);
+}
+
+.method-note.is-warn {
+  color: #b3202e;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+}
