@@ -342,7 +342,7 @@
             <div>
               <div class="limit-head">
                 <span class="summary-kicker">SISA LIMIT HARIAN</span>
-                <span class="limit-pill" id="accountLimitBadge">BI-FAST</span>
+                <span class="kanal-pill" id="summaryChannelPill">BI-FAST</span>
               </div>
               <strong class="summary-limit" id="summaryLimitText"
                 >Rp 50.000.000</strong
@@ -477,77 +477,11 @@
                   <option value="BSI">Bank Syariah Indonesia (BSI)</option>
                   <option value="CIMB">CIMB Niaga</option>
                 </select>
-                <span class="bank-realtime-pill" id="bankMethodBadge">BI-FAST Realtime</span>
+                <span class="inline-realtime-pill" id="channelBadgeText"
+                  >BI-FAST Realtime</span
+                >
               </div>
             </div>
-            
-           <!-- Pilihan Metode Transfer Antarbank -->
-<div class="tf-field" id="transferMethodGroup">
-  <div class="tf-label-row">
-    <label>Pilih Metode</label>
-  </div>
-  <div class="transfer-methods-grid" id="transferMethodsGrid">
-    <button
-      type="button"
-      class="method-card is-active"
-      data-method="bifast"
-      data-name="BI-FAST"
-      data-admin="2500"
-      data-min="10000"
-      data-max="250000000"
-      data-daily-limit="Rp 50.000.000"
-      data-bank-badge="BI-FAST Realtime"
-      data-limit-text="Maksimal limit transfer harian Rp 50.000.000/hari via kanal BI-FAST."
-    >
-      <div class="method-card-top">
-        <strong>BI-FAST</strong>
-        <span class="method-badge is-cyan">Real-time 24/7</span>
-      </div>
-      <div class="method-fee">Admin Rp 2.500</div>
-      <small class="method-note">Maks. Rp 250 Jt/transaksi</small>
-    </button>
-
-    <button
-      type="button"
-      class="method-card"
-      data-method="skn"
-      data-name="SKN (Kliring)"
-      data-admin="5000"
-      data-min="10000"
-      data-max="1000000000"
-      data-daily-limit="Rp 1.000.000.000"
-      data-bank-badge="SKN Kliring"
-      data-limit-text="Maksimal limit transfer Rp 1.000.000.000/transaksi via kanal SKN (Kliring)."
-    >
-      <div class="method-card-top">
-        <strong>SKN (Kliring)</strong>
-        <span class="method-badge is-blue">Terjadwal</span>
-      </div>
-      <div class="method-fee">Admin Rp 5.000</div>
-      <small class="method-note">Hingga Rp 1 Miliar</small>
-    </button>
-
-    <button
-      type="button"
-      class="method-card"
-      data-method="rtgs"
-      data-name="RTGS"
-      data-admin="30000"
-      data-min="100000001"
-      data-max="5000000000"
-      data-daily-limit="Rp 5.000.000.000"
-      data-bank-badge="RTGS Priority"
-      data-limit-text="Transaksi nominal besar (> Rp 100 Jt) diproses melalui kanal RTGS."
-    >
-      <div class="method-card-top">
-        <strong>RTGS</strong>
-        <span class="method-badge is-red">Nominal Besar</span>
-      </div>
-      <div class="method-fee">Admin Rp 30.000</div>
-      <small class="method-note">Minimal &gt; Rp 100 Jt</small>
-    </button>
-  </div>
-</div>
 
             <!-- Nomor Rekening Tujuan -->
             <div class="tf-field">
