@@ -203,7 +203,7 @@ const defaultAppState = {
     utama: {
       name: "Tabungan Samudana Utama",
       number: "8801-2938-4756",
-      balance: 12500000,
+      balance: 125000000,
     },
     pelajar: {
       name: "Tabungan Samudana Pelajar",
