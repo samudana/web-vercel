@@ -2523,3 +2523,81 @@ if (depAmountInput) {
   // Inisialisasi awal (Rp 10.000.000, 12 Bulan, 3,75% p.a.)
   updateDepositoSimulation();
 }
+// ================= 19. METODE TRANSFER ANTARBANK (BI-FAST / SKN / RTGS) =================
+const transferMethodsGrid = document.getElementById("transferMethodsGrid");
+
+if (transferMethodsGrid) {
+  window.currentTransferMethodName = "BI-FAST";
+  window.currentTransferAdminFee = 2500;
+  window.currentTransferMinAmount = 10000;
+
+  const transferMethodGroup = document.getElementById("transferMethodGroup");
+  const accountLimitBadge = document.getElementById("accountLimitBadge");
+  const bankMethodBadge = document.getElementById("bankMethodBadge");
+  const minNominalLabel = document.getElementById("minNominalLabel");
+  const dailyLimitCaption = document.getElementById("dailyLimitCaption");
+  const adminFeeSummaryText = document.getElementById("adminFeeSummaryText");
+  const transferAmountInput = document.getElementById("transferAmountInput");
+  const totalDebitDisplay = document.getElementById("totalDebitDisplay");
+
+  function fmtIdrTransfer(val) {
+    return Math.round(val).toLocaleString("id-ID");
+  }
+
+  function recalculateTransferTotal() {
+    if (!transferAmountInput || !totalDebitDisplay) return;
+    const rawDigits = transferAmountInput.value.replace(/\D/g, "");
+    const nominal = rawDigits ? Number(rawDigits) : 0;
+    const totalDebit = nominal + window.currentTransferAdminFee;
+    totalDebitDisplay.textContent = `Rp ${fmtIdrTransfer(totalDebit)}`;
+  }
+
+  transferMethodsGrid.querySelectorAll(".method-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      transferMethodsGrid.querySelectorAll(".method-card").forEach((c) => c.classList.remove("is-active"));
+      card.classList.add("is-active");
+
+      const methodName = card.dataset.name;
+      const adminFee = Number(card.dataset.admin);
+      const minAmount = Number(card.dataset.min);
+
+      window.currentTransferMethodName = methodName;
+      window.currentTransferAdminFee = adminFee;
+      window.currentTransferMinAmount = minAmount;
+
+      if (accountLimitBadge) {
+        accountLimitBadge.textContent = card.dataset.method === "bifast" ? "BI-FAST" : card.dataset.method.toUpperCase();
+      }
+      if (bankMethodBadge) bankMethodBadge.textContent = card.dataset.bankBadge;
+      if (minNominalLabel) {
+        minNominalLabel.textContent =
+          minAmount > 100000000 ? "Min. > Rp 100 Jt" : `Min. Rp ${fmtIdrTransfer(minAmount)}`;
+      }
+      if (dailyLimitCaption) dailyLimitCaption.textContent = card.dataset.limitText;
+      if (adminFeeSummaryText) {
+        adminFeeSummaryText.textContent = `Biaya Admin ${methodName}: Rp ${fmtIdrTransfer(adminFee)}`;
+      }
+
+      recalculateTransferTotal();
+    });
+  });
+
+  // Sembunyikan kotak Pilih Metode jika berpindah ke tab "Sesama Bank Samudana"
+  document.querySelectorAll("[data-transfer-mode]").forEach((tabBtn) => {
+    tabBtn.addEventListener("click", () => {
+      const isInterbank = tabBtn.dataset.transferMode === "antarbank";
+      if (transferMethodGroup) transferMethodGroup.hidden = !isInterbank;
+      if (!isInterbank) {
+        window.currentTransferMethodName = "Sesama Samudana";
+        window.currentTransferAdminFee = 0;
+        window.currentTransferMinAmount = 10000;
+        if (adminFeeSummaryText) adminFeeSummaryText.textContent = "Biaya Admin Sesama Samudana: Rp 0";
+        if (minNominalLabel) minNominalLabel.textContent = "Min. Rp 10.000";
+        recalculateTransferTotal();
+      } else {
+        const activeCard = transferMethodsGrid.querySelector(".method-card.is-active");
+        activeCard?.click();
+      }
+    });
+  });
+}
