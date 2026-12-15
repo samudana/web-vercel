@@ -125,7 +125,7 @@ document.addEventListener("keydown", (event) => {
 // ================= 5. FORMULIR SIMULASI PEMBUKAAN REKENING =================
 const productDefaults = {
   pelajar: { defaultDeposit: 20000, openingFee: 20000 },
-  umum: { defaultDeposit: 50000, openingFee: 0 },
+  umum: { defaultDeposit: 50000, openingFee: 20000 },
   giro: { defaultDeposit: 500000, openingFee: 25000 },
   deposito: { defaultDeposit: 1000000, openingFee: 0 },
 };
