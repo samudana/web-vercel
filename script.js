@@ -2002,9 +2002,8 @@ if (kreditProductsGrid) {
           icon: "%",
           title: "Plafon, Tenor & Suku Bunga Flat/Tahun",
           items: [
-            { label: "Plafon & Tenor", text: "Rp 10.000.000 – Rp 500.000.000 | Tenor: Mobil baru 12–60 bln, Mobil bekas 12–48 bln, Motor 12–36 bln." },
-            { label: "Bunga Mobil Baru", text: "1 thn 2,00% | 2 thn 2,75% | 3 thn 3,25% | 4 thn 4,00% | 5 thn 4,75%." },
-            { label: "Bunga Mobil Bekas", text: "Tarif mobil baru + 1,00% | Sepeda Motor: Tarif mobil baru + 2,00%." },
+            { label: "Plafon & Tenor", text: "Rp 10.000.000 – Rp 500.000.000 | Tenor: 12–60 bln." },
+            { label: "Bunga", text: "1 thn 2,00% | 2 thn 2,75% | 3 thn 3,25% | 4 thn 4,00% | 5 thn 4,75%." },
           ],
         },
         {
