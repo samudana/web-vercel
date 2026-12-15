@@ -1930,7 +1930,7 @@ if (kreditProductsGrid) {
       highlights: [
         { icon: "💵", label: "Plafon Mikro", value: "s.d. Rp 100 Jt", isBlue: false },
         { icon: "🏢", label: "Plafon Kecil", value: "> 100 Jt – 500 Jt", isBlue: false },
-        { icon: "%", label: "Suku Bunga", value: "6,00% p.a. Efektif", isBlue: true },
+        { icon: "%", label: "Suku Bunga", value: "6,00% p.a. Flat", isBlue: true },
       ],
       boxes: [
         {
@@ -2038,7 +2038,7 @@ if (kreditProductsGrid) {
       highlights: [
         { icon: "💵", label: "", value: "Plafon Rp 50 Jt – Rp 1 Miliar", isBlue: false },
         { icon: "📅", label: "", value: "Tenor 12 – 60 Bulan", isBlue: false },
-        { icon: "%", label: "", value: "Bunga 10,50% p.a. Efektif", isBlue: true },
+        { icon: "%", label: "", value: "Bunga 10,50% p.a. Flat", isBlue: true },
       ],
       boxes: [
         {
@@ -2211,7 +2211,7 @@ if (simulasiProductSelect) {
       defaultAmount: 50000000,
       tenors: [6, 12, 24, 36, 48, 60],
       defaultTenor: 24,
-      methodBadge: "Efektif Anuitas",
+      methodBadge: "Bunga Flat",
       showChoiceScale: true,
       getTierPill: (amount) => (amount <= 100000000 ? "KUR Mikro" : "KUR Kecil"),
       infoHtml:
@@ -2320,7 +2320,7 @@ if (simulasiProductSelect) {
       defaultAmount: 150000000,
       tenors: [12, 24, 36, 48, 60],
       defaultTenor: 24,
-      methodBadge: "Efektif Anuitas",
+      methodBadge: "Bungan Flat",
       showChoiceScale: true,
       getTierPill: () => "KMK Mikro & Usaha",
       infoHtml:
