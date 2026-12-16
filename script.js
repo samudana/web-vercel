@@ -799,7 +799,8 @@ if (billPaymentForm) {
     const cleanId = customerIdInput.value.replace(/\D/g, "");
     if (cleanId.length < 4) {
       billErrorBox.hidden = false;
-      billErrorBox.textContent = "Nomor Pelanggan / ID Tagihan minimal 4 digit angka.";
+      billErrorBox.textContent =
+        "Nomor Pelanggan / ID Tagihan minimal 4 digit angka.";
       return;
     }
 
@@ -808,7 +809,13 @@ if (billPaymentForm) {
 
     // Variasi nominal & nama otomatis jika ID diubah dari default
     if (cleanId !== preset.defaultId) {
-      const sampleNames = ["RIANDIKA RAHMAT APRIAJI", "SILVI ANGGRAINI", "SITI FATIMAH", "JENI SAFITRI", "HAZIRAH PUTRI"];
+      const sampleNames = [
+        "RIANDIKA RAHMAT APRIAJI",
+        "SILVI ANGGRAINI",
+        "SITI FATIMAH",
+        "JENI SAFITRI",
+        "HAZIRAH PUTRI",
+      ];
       const lastDigit = Number(cleanId.slice(-1));
       const dynamicAmount = 75000 + (Number(cleanId.slice(-3)) % 15) * 25000;
       currentBillData = {
@@ -827,7 +834,9 @@ if (billPaymentForm) {
   // Modal Konfirmasi Pembayaran Tagihan
   const confirmBillModal = document.getElementById("confirmBillModal");
   const cancelBillConfirmBtn = document.getElementById("cancelBillConfirmBtn");
-  const executeBillPaymentBtn = document.getElementById("executeBillPaymentBtn");
+  const executeBillPaymentBtn = document.getElementById(
+    "executeBillPaymentBtn",
+  );
 
   billPaymentForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -836,22 +845,29 @@ if (billPaymentForm) {
 
     if (cleanId.length < 4) {
       billErrorBox.hidden = false;
-      billErrorBox.textContent = "Masukkan Nomor Pelanggan / ID Tagihan yang valid.";
+      billErrorBox.textContent =
+        "Masukkan Nomor Pelanggan / ID Tagihan yang valid.";
       return;
     }
 
     if (currentBillData.amount > state.accounts.utama.balance) {
       billErrorBox.hidden = false;
-      billErrorBox.textContent = "Saldo Tabungan Samudana Utama tidak mencukupi untuk pembayaran ini.";
+      billErrorBox.textContent =
+        "Saldo Tabungan Samudana Utama tidak mencukupi untuk pembayaran ini.";
       return;
     }
 
     billErrorBox.hidden = true;
-    document.getElementById("confBillService").textContent = currentBillData.serviceName;
+    document.getElementById("confBillService").textContent =
+      currentBillData.serviceName;
     document.getElementById("confBillId").textContent = cleanId;
-    document.getElementById("confBillCustomer").textContent = currentBillData.customer;
-    document.getElementById("confBillPeriod").textContent = currentBillData.period;
-    document.getElementById("confBillTotal").textContent = formatRupiah(currentBillData.amount);
+    document.getElementById("confBillCustomer").textContent =
+      currentBillData.customer;
+    document.getElementById("confBillPeriod").textContent =
+      currentBillData.period;
+    document.getElementById("confBillTotal").textContent = formatRupiah(
+      currentBillData.amount,
+    );
 
     confirmBillModal.hidden = false;
   });
@@ -866,7 +882,10 @@ if (billPaymentForm) {
 
     state.accounts.utama.balance -= currentBillData.amount;
 
-    const nowLabel = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    const nowLabel = new Date().toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     state.transactions.unshift({
       id: "BILL-" + Date.now(),
       type: "Pembayaran Tagihan",
@@ -891,7 +910,9 @@ if (billPaymentForm) {
     syncHeaderBalanceUI();
 
     confirmBillModal.hidden = true;
-    alert(`Pembayaran ${currentBillData.serviceName} sebesar ${formatRupiah(currentBillData.amount)} berhasil!`);
+    alert(
+      `Pembayaran ${currentBillData.serviceName} sebesar ${formatRupiah(currentBillData.amount)} berhasil!`,
+    );
   });
 
   syncBillBalance();
@@ -971,9 +992,13 @@ if (qrisPaymentForm) {
   qrisAmountInput.addEventListener("input", () => {
     const digits = qrisAmountInput.value.replace(/\D/g, "");
     qrisNominal = Number(digits || 0);
-    qrisAmountInput.value = qrisNominal > 0 ? qrisNominal.toLocaleString("id-ID") : "";
+    qrisAmountInput.value =
+      qrisNominal > 0 ? qrisNominal.toLocaleString("id-ID") : "";
     document.querySelectorAll(".qris-chip").forEach((c) => {
-      c.classList.toggle("is-selected", Number(c.dataset.nominal) === qrisNominal);
+      c.classList.toggle(
+        "is-selected",
+        Number(c.dataset.nominal) === qrisNominal,
+      );
     });
     syncQrisUI();
   });
@@ -981,7 +1006,9 @@ if (qrisPaymentForm) {
   clearQrisAmountBtn.addEventListener("click", () => {
     qrisNominal = 0;
     qrisAmountInput.value = "";
-    document.querySelectorAll(".qris-chip").forEach((c) => c.classList.remove("is-selected"));
+    document
+      .querySelectorAll(".qris-chip")
+      .forEach((c) => c.classList.remove("is-selected"));
     syncQrisUI();
     qrisAmountInput.focus();
   });
@@ -990,7 +1017,9 @@ if (qrisPaymentForm) {
     chip.addEventListener("click", () => {
       qrisNominal = Number(chip.dataset.nominal);
       qrisAmountInput.value = qrisNominal.toLocaleString("id-ID");
-      document.querySelectorAll(".qris-chip").forEach((c) => c.classList.remove("is-selected"));
+      document
+        .querySelectorAll(".qris-chip")
+        .forEach((c) => c.classList.remove("is-selected"));
       chip.classList.add("is-selected");
       syncQrisUI();
     });
@@ -1013,13 +1042,15 @@ if (qrisPaymentForm) {
 
     if (qrisNominal > 10000000) {
       qrisErrorBox.hidden = false;
-      qrisErrorBox.textContent = "Maksimal limit per transaksi QRIS adalah Rp 10.000.000.";
+      qrisErrorBox.textContent =
+        "Maksimal limit per transaksi QRIS adalah Rp 10.000.000.";
       return;
     }
 
     if (qrisNominal > state.accounts.utama.balance) {
       qrisErrorBox.hidden = false;
-      qrisErrorBox.textContent = "Saldo Tabungan Samudana Utama tidak mencukupi.";
+      qrisErrorBox.textContent =
+        "Saldo Tabungan Samudana Utama tidak mencukupi.";
       return;
     }
 
@@ -1027,8 +1058,10 @@ if (qrisPaymentForm) {
     const m = sampleMerchants[merchantIndex];
     document.getElementById("confQrisMerchant").textContent = m.name;
     document.getElementById("confQrisNmid").textContent = m.nmid;
-    document.getElementById("confQrisNote").textContent = qrisNoteInput.value.trim() || "-";
-    document.getElementById("confQrisTotal").textContent = formatRupiah(qrisNominal);
+    document.getElementById("confQrisNote").textContent =
+      qrisNoteInput.value.trim() || "-";
+    document.getElementById("confQrisTotal").textContent =
+      formatRupiah(qrisNominal);
 
     confirmQrisModal.hidden = false;
   });
@@ -1043,7 +1076,10 @@ if (qrisPaymentForm) {
 
     state.accounts.utama.balance -= qrisNominal;
 
-    const nowLabel = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    const nowLabel = new Date().toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     state.transactions.unshift({
       id: "QRIS-" + Date.now(),
       type: "Pembayaran QRIS",
@@ -1068,7 +1104,9 @@ if (qrisPaymentForm) {
     syncHeaderBalanceUI();
 
     confirmQrisModal.hidden = true;
-    alert(`Pembayaran QRIS sebesar ${formatRupiah(qrisNominal)} ke ${m.name} berhasil!`);
+    alert(
+      `Pembayaran QRIS sebesar ${formatRupiah(qrisNominal)} ke ${m.name} berhasil!`,
+    );
   });
 
   syncQrisUI();
@@ -1088,7 +1126,9 @@ if (ewalletForm) {
   const ewalletAmountInput = document.getElementById("ewalletAmountInput");
   const ewalletTotalText = document.getElementById("ewalletTotalText");
   const ewalletErrorBox = document.getElementById("ewalletErrorBox");
-  const openFavoriteContactBtn = document.getElementById("openFavoriteContactBtn");
+  const openFavoriteContactBtn = document.getElementById(
+    "openFavoriteContactBtn",
+  );
   const favContactDrawer = document.getElementById("favContactDrawer");
 
   const phoneOwnerLookup = {
@@ -1099,7 +1139,9 @@ if (ewalletForm) {
 
   function syncEwalletUI() {
     const state = loadSamudanaState();
-    ewalletActiveBalance.textContent = formatRupiah(state.accounts.utama.balance);
+    ewalletActiveBalance.textContent = formatRupiah(
+      state.accounts.utama.balance,
+    );
     ewalletTotalText.textContent = formatRupiah(ewalletNominal);
   }
 
@@ -1136,7 +1178,8 @@ if (ewalletForm) {
 
   ewalletPhoneInput.addEventListener("input", () => {
     const cleanPhone = ewalletPhoneInput.value.replace(/\D/g, "");
-    ewalletOwnerName.textContent = phoneOwnerLookup[cleanPhone] || "PENGGUNA TERVERIFIKASI";
+    ewalletOwnerName.textContent =
+      phoneOwnerLookup[cleanPhone] || "PENGGUNA TERVERIFIKASI";
   });
 
   // Nominal cepat & input bebas
@@ -1144,7 +1187,9 @@ if (ewalletForm) {
     chip.addEventListener("click", () => {
       ewalletNominal = Number(chip.dataset.nominal);
       ewalletAmountInput.value = ewalletNominal.toLocaleString("id-ID");
-      document.querySelectorAll(".ewallet-nominal-chip").forEach((c) => c.classList.remove("is-selected"));
+      document
+        .querySelectorAll(".ewallet-nominal-chip")
+        .forEach((c) => c.classList.remove("is-selected"));
       chip.classList.add("is-selected");
       syncEwalletUI();
     });
@@ -1153,16 +1198,22 @@ if (ewalletForm) {
   ewalletAmountInput.addEventListener("input", () => {
     const digits = ewalletAmountInput.value.replace(/\D/g, "");
     ewalletNominal = Number(digits || 0);
-    ewalletAmountInput.value = ewalletNominal > 0 ? ewalletNominal.toLocaleString("id-ID") : "";
+    ewalletAmountInput.value =
+      ewalletNominal > 0 ? ewalletNominal.toLocaleString("id-ID") : "";
     document.querySelectorAll(".ewallet-nominal-chip").forEach((c) => {
-      c.classList.toggle("is-selected", Number(c.dataset.nominal) === ewalletNominal);
+      c.classList.toggle(
+        "is-selected",
+        Number(c.dataset.nominal) === ewalletNominal,
+      );
     });
     syncEwalletUI();
   });
 
   // Modal Konfirmasi Top Up
   const confirmEwalletModal = document.getElementById("confirmEwalletModal");
-  const cancelEwalletConfirmBtn = document.getElementById("cancelEwalletConfirmBtn");
+  const cancelEwalletConfirmBtn = document.getElementById(
+    "cancelEwalletConfirmBtn",
+  );
   const executeEwalletBtn = document.getElementById("executeEwalletBtn");
 
   ewalletForm.addEventListener("submit", (event) => {
@@ -1172,27 +1223,34 @@ if (ewalletForm) {
 
     if (cleanPhone.length < 9) {
       ewalletErrorBox.hidden = false;
-      ewalletErrorBox.textContent = "Nomor ponsel / ID e-wallet minimal 9 digit angka.";
+      ewalletErrorBox.textContent =
+        "Nomor ponsel / ID e-wallet minimal 9 digit angka.";
       return;
     }
 
     if (ewalletNominal < 10000 || ewalletNominal > 10000000) {
       ewalletErrorBox.hidden = false;
-      ewalletErrorBox.textContent = "Nominal top up harus antara Rp 10.000 hingga Rp 10.000.000.";
+      ewalletErrorBox.textContent =
+        "Nominal top up harus antara Rp 10.000 hingga Rp 10.000.000.";
       return;
     }
 
     if (ewalletNominal > state.accounts.utama.balance) {
       ewalletErrorBox.hidden = false;
-      ewalletErrorBox.textContent = "Saldo Tabungan Samudana Utama tidak mencukupi.";
+      ewalletErrorBox.textContent =
+        "Saldo Tabungan Samudana Utama tidak mencukupi.";
       return;
     }
 
     ewalletErrorBox.hidden = true;
-    document.getElementById("confEwalletProvider").textContent = selectedProvider;
-    document.getElementById("confEwalletPhone").textContent = ewalletPhoneInput.value.trim();
-    document.getElementById("confEwalletOwner").textContent = ewalletOwnerName.textContent;
-    document.getElementById("confEwalletTotal").textContent = formatRupiah(ewalletNominal);
+    document.getElementById("confEwalletProvider").textContent =
+      selectedProvider;
+    document.getElementById("confEwalletPhone").textContent =
+      ewalletPhoneInput.value.trim();
+    document.getElementById("confEwalletOwner").textContent =
+      ewalletOwnerName.textContent;
+    document.getElementById("confEwalletTotal").textContent =
+      formatRupiah(ewalletNominal);
 
     confirmEwalletModal.hidden = false;
   });
@@ -1208,7 +1266,10 @@ if (ewalletForm) {
 
     state.accounts.utama.balance -= ewalletNominal;
 
-    const nowLabel = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    const nowLabel = new Date().toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     state.transactions.unshift({
       id: "EWALLET-" + Date.now(),
       type: "Top Up E-Wallet",
@@ -1233,7 +1294,9 @@ if (ewalletForm) {
     syncHeaderBalanceUI();
 
     confirmEwalletModal.hidden = true;
-    alert(`Top Up ${selectedProvider} sebesar ${formatRupiah(ewalletNominal)} ke ${owner} berhasil!`);
+    alert(
+      `Top Up ${selectedProvider} sebesar ${formatRupiah(ewalletNominal)} ke ${owner} berhasil!`,
+    );
   });
 
   syncEwalletUI();
@@ -1339,7 +1402,8 @@ const seedNotifications = [
     trxId: "TRX-20261128-09204481",
     category: "transaction",
     title: "Transaksi Berhasil",
-    message: "Transfer Antar Bank BI-FAST sebesar Rp 500.000 ke rekening BCA a.n. Vepi Warda telah berhasil diproses.",
+    message:
+      "Transfer Antar Bank BI-FAST sebesar Rp 500.000 ke rekening BCA a.n. Vepi Warda telah berhasil diproses.",
     refText: "Ref: FAST-928174092",
     linkLabel: "Lihat Bukti Transfer",
     time: "Baru saja",
@@ -1349,7 +1413,8 @@ const seedNotifications = [
     id: "NOTIF-SEED-2",
     category: "credit",
     title: "Pengajuan Kredit Diproses",
-    message: "Pengajuan Kredit Multiguna Samudana (No. Reg: KRD-202611) sedang dalam tahap verifikasi dokumen (estimasi 1×24 jam).",
+    message:
+      "Pengajuan Kredit Multiguna Samudana (No. Reg: KRD-202611) sedang dalam tahap verifikasi dokumen (estimasi 1×24 jam).",
     linkLabel: "Pantau Progres Pengajuan",
     time: "2 jam lalu",
     unread: true,
@@ -1358,7 +1423,8 @@ const seedNotifications = [
     id: "NOTIF-SEED-3",
     category: "deposit",
     title: "Pengingat Jatuh Tempo Deposito",
-    message: "Simpanan Deposito Samudana Rp 5.000.000 akan jatuh tempo pada 1 Desember 2026 (Instruksi Automatic Roll Over / ARO aktif).",
+    message:
+      "Simpanan Deposito Samudana Rp 5.000.000 akan jatuh tempo pada 1 Desember 2026 (Instruksi Automatic Roll Over / ARO aktif).",
     linkLabel: "Ubah Pengaturan Deposito",
     time: "1 hari lalu",
     unread: true,
@@ -1368,7 +1434,8 @@ const seedNotifications = [
     category: "security",
     important: true,
     title: "Peringatan Keamanan",
-    message: "Terdeteksi login baru pada akun Anda dari perangkat Windows Browser di Palembang. Bukan Anda? Segera ubah PIN atau hubungi Samudana Care.",
+    message:
+      "Terdeteksi login baru pada akun Anda dari perangkat Windows Browser di Palembang. Bukan Anda? Segera ubah PIN atau hubungi Samudana Care.",
     refText: "IP: 180.252.xxx.xxx",
     linkLabel: "Bukan Saya — Amankan Akun",
     time: "2 hari lalu",
@@ -1381,8 +1448,16 @@ function getNormalizedTransactions() {
   const userTrx = (state.transactions || []).map((t) => {
     let normType = "Transfer";
     if (String(t.type).toLowerCase().includes("qris")) normType = "QRIS";
-    else if (String(t.type).toLowerCase().includes("top up") || String(t.type).toLowerCase().includes("ewallet")) normType = "Top Up";
-    else if (String(t.type).toLowerCase().includes("tagihan") || String(t.type).toLowerCase().includes("pembayaran")) normType = "Pembayaran";
+    else if (
+      String(t.type).toLowerCase().includes("top up") ||
+      String(t.type).toLowerCase().includes("ewallet")
+    )
+      normType = "Top Up";
+    else if (
+      String(t.type).toLowerCase().includes("tagihan") ||
+      String(t.type).toLowerCase().includes("pembayaran")
+    )
+      normType = "Pembayaran";
 
     const absNominal = Math.abs(Number(t.amount || 0));
     const dateParts = String(t.date || "Hari ini, 12:00").split(",");
@@ -1445,16 +1520,24 @@ function openTransactionReceiptModal(trx) {
   if (!backdrop || !trx) return;
 
   const absTotal = Math.abs(Number(trx.amount || 0));
-  document.getElementById("rcpDateTime").textContent = `${trx.date}, ${trx.time}`;
-  document.getElementById("rcpTotalHero").textContent = `- ${formatRupiah(absTotal)}`;
+  document.getElementById("rcpDateTime").textContent =
+    `${trx.date}, ${trx.time}`;
+  document.getElementById("rcpTotalHero").textContent =
+    `- ${formatRupiah(absTotal)}`;
   document.getElementById("rcpChannelBadge").textContent = `● ${trx.channel}`;
   document.getElementById("rcpRefNumber").textContent = trx.id;
   document.getElementById("rcpType").textContent = trx.serviceLabel || trx.type;
   document.getElementById("rcpSourceAcc").textContent = trx.account;
-  document.getElementById("rcpTargetTitle").textContent = trx.targetName || trx.title;
-  document.getElementById("rcpTargetSub").textContent = trx.targetSub || trx.subtitle;
-  document.getElementById("rcpBaseAmount").textContent = formatRupiah(trx.baseAmount || absTotal);
-  document.getElementById("rcpAdminFee").textContent = formatRupiah(trx.adminFee || 0);
+  document.getElementById("rcpTargetTitle").textContent =
+    trx.targetName || trx.title;
+  document.getElementById("rcpTargetSub").textContent =
+    trx.targetSub || trx.subtitle;
+  document.getElementById("rcpBaseAmount").textContent = formatRupiah(
+    trx.baseAmount || absTotal,
+  );
+  document.getElementById("rcpAdminFee").textContent = formatRupiah(
+    trx.adminFee || 0,
+  );
   document.getElementById("rcpFinalDebit").textContent = formatRupiah(absTotal);
   document.getElementById("rcpNote").textContent = `"${trx.note || "-"}"`;
 
@@ -1490,11 +1573,15 @@ if (closeReceiptModalBtn && receiptModalBackdrop) {
     shareReceiptBtn.addEventListener("click", () => {
       const refCode = document.getElementById("rcpRefNumber").textContent;
       const total = document.getElementById("rcpFinalDebit").textContent;
-      alert(`Ringkasan Bukti Transaksi (${refCode} — ${total}) siap dibagikan!`);
+      alert(
+        `Ringkasan Bukti Transaksi (${refCode} — ${total}) siap dibagikan!`,
+      );
     });
   }
 
-  const downloadReceiptPdfBtn = document.getElementById("downloadReceiptPdfBtn");
+  const downloadReceiptPdfBtn = document.getElementById(
+    "downloadReceiptPdfBtn",
+  );
   if (downloadReceiptPdfBtn) {
     downloadReceiptPdfBtn.addEventListener("click", () => {
       window.print();
@@ -1518,13 +1605,18 @@ if (historyTableBody) {
 
   function renderHistoryTable() {
     const state = loadSamudanaState();
-    historyActiveBalance.textContent = formatRupiah(state.accounts.utama.balance);
+    historyActiveBalance.textContent = formatRupiah(
+      state.accounts.utama.balance,
+    );
 
     const allTrx = getNormalizedTransactions();
     const filtered =
       activeHistoryFilter === "all"
         ? allTrx
-        : allTrx.filter((item) => item.type.toLowerCase() === activeHistoryFilter.toLowerCase());
+        : allTrx.filter(
+            (item) =>
+              item.type.toLowerCase() === activeHistoryFilter.toLowerCase(),
+          );
 
     const totalPages = Math.max(1, Math.ceil(filtered.length / rowsPerPage));
     if (currentHistoryPage > totalPages) currentHistoryPage = totalPages;
@@ -1535,7 +1627,11 @@ if (historyTableBody) {
     historyTableBody.innerHTML = pageItems
       .map((trx) => {
         const pillClass =
-          trx.type === "QRIS" ? "is-qris" : trx.type === "Top Up" ? "is-topup" : "";
+          trx.type === "QRIS"
+            ? "is-qris"
+            : trx.type === "Top Up"
+              ? "is-topup"
+              : "";
         return `
           <tr>
             <td>
@@ -1573,7 +1669,8 @@ if (historyTableBody) {
     for (let p = 1; p <= totalPages; p++) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "page-num-btn" + (p === currentHistoryPage ? " is-active" : "");
+      btn.className =
+        "page-num-btn" + (p === currentHistoryPage ? " is-active" : "");
       btn.textContent = String(p);
       btn.addEventListener("click", () => {
         currentHistoryPage = p;
@@ -1596,7 +1693,9 @@ if (historyTableBody) {
 
   document.querySelectorAll(".h-filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".h-filter-btn").forEach((b) => b.classList.remove("is-active"));
+      document
+        .querySelectorAll(".h-filter-btn")
+        .forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       activeHistoryFilter = btn.dataset.filter;
       currentHistoryPage = 1;
@@ -1621,11 +1720,17 @@ if (historyTableBody) {
   if (exportMutasiCsvBtn) {
     exportMutasiCsvBtn.addEventListener("click", () => {
       const rows = getNormalizedTransactions();
-      const csvHeader = "No Referensi,Tanggal,Waktu,Jenis Layanan,Keterangan,Nominal,Status\n";
+      const csvHeader =
+        "No Referensi,Tanggal,Waktu,Jenis Layanan,Keterangan,Nominal,Status\n";
       const csvBody = rows
-        .map((r) => `"${r.id}","${r.date}","${r.time}","${r.type}","${r.title}",${r.amount},"${r.status}"`)
+        .map(
+          (r) =>
+            `"${r.id}","${r.date}","${r.time}","${r.type}","${r.title}",${r.amount},"${r.status}"`,
+        )
         .join("\n");
-      const blob = new Blob([csvHeader + csvBody], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob([csvHeader + csvBody], {
+        type: "text/csv;charset=utf-8;",
+      });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1635,7 +1740,9 @@ if (historyTableBody) {
     });
   }
 
-  const downloadEstatementBtn = document.getElementById("downloadEstatementBtn");
+  const downloadEstatementBtn = document.getElementById(
+    "downloadEstatementBtn",
+  );
   if (downloadEstatementBtn) {
     downloadEstatementBtn.addEventListener("click", () => window.print());
   }
@@ -1661,7 +1768,13 @@ if (notifFeedList) {
     notifFeedList.innerHTML = allNotifs
       .map((item) => {
         const isSec = item.category === "security";
-        const iconSymbol = isSec ? "🛡" : item.category === "credit" ? "⏳" : item.category === "deposit" ? "📅" : "✓";
+        const iconSymbol = isSec
+          ? "🛡"
+          : item.category === "credit"
+            ? "⏳"
+            : item.category === "deposit"
+              ? "📅"
+              : "✓";
         return `
           <article class="notif-feed-item ${isSec ? "is-security" : ""} ${item.unread ? "" : "is-read"}">
             <div class="notif-item-left">
@@ -1691,11 +1804,14 @@ if (notifFeedList) {
 
     notifFeedList.querySelectorAll(".notif-action-link").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const targetTrx = allTrx.find((t) => t.id === btn.dataset.trxId) || allTrx[0];
+        const targetTrx =
+          allTrx.find((t) => t.id === btn.dataset.trxId) || allTrx[0];
         if (btn.textContent.includes("Bukti") && targetTrx) {
           openTransactionReceiptModal(targetTrx);
         } else {
-          alert("Permintaan Anda sedang diproses oleh sistem keamanan Bank Samudana.");
+          alert(
+            "Permintaan Anda sedang diproses oleh sistem keamanan Bank Samudana.",
+          );
         }
       });
     });
@@ -1703,7 +1819,10 @@ if (notifFeedList) {
 
   markAllNotifReadBtn.addEventListener("click", () => {
     const state = loadSamudanaState();
-    state.notifications = (state.notifications || []).map((n) => ({ ...n, unread: false }));
+    state.notifications = (state.notifications || []).map((n) => ({
+      ...n,
+      unread: false,
+    }));
     seedNotifications.forEach((n) => (n.unread = false));
     saveSamudanaState(state);
     renderNotificationsFeed();
@@ -1720,7 +1839,12 @@ if (saviChatForm && saviMessagesBody) {
   const saviChatInput = document.getElementById("saviChatInput");
 
   function getCurrentWibTime() {
-    return new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+    return (
+      new Date().toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+      }) + " WIB"
+    );
   }
 
   function appendSaviBubble(text, sender = "bot") {
@@ -1761,7 +1885,12 @@ if (saviChatForm && saviMessagesBody) {
     if (q.includes("tagihan") || q.includes("wallet") || q.includes("biaya")) {
       return `Pembayaran Tagihan (PLN, PDAM, BPJS, WiFi) dan Top Up E-Wallet (DANA, GoPay, OVO, ShopeePay) di Bank Samudana <strong>bebas biaya admin (Rp 0)</strong> 24/7.`;
     }
-    if (q.includes("bukti") || q.includes("resi") || q.includes("unduh") || q.includes("qris")) {
+    if (
+      q.includes("bukti") ||
+      q.includes("resi") ||
+      q.includes("unduh") ||
+      q.includes("qris")
+    ) {
       return `Silakan buka menu <strong>Riwayat Transaksi</strong>, pilih transaksi Anda, lalu klik tombol <strong>Detail &amp; Bukti</strong> untuk melihat dan mengunduh resi PDF resmi.`;
     }
     if (q.includes("kredit") || q.includes("pinjaman")) {
@@ -1805,7 +1934,9 @@ if (saviChatForm && saviMessagesBody) {
       const item = btn.closest(".faq-item");
       const wasOpen = item.classList.contains("is-open");
 
-      document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("is-open"));
+      document
+        .querySelectorAll(".faq-item")
+        .forEach((el) => el.classList.remove("is-open"));
       if (!wasOpen) {
         item.classList.add("is-open");
       }
@@ -1853,7 +1984,7 @@ if (downloadArchiveBtn) {
   downloadArchiveBtn.addEventListener("click", () => {
     triggerSummaryFileDownload(
       "Arsip-Laporan-Perusahaan-Bank-Samudana.txt",
-      "Paket Arsip Laporan Tahunan, GCG Q4 & Piagam Komite Audit Bank Samudana"
+      "Paket Arsip Laporan Tahunan, GCG Q4 & Piagam Komite Audit Bank Samudana",
     );
   });
 }
@@ -1861,8 +1992,7 @@ if (downloadArchiveBtn) {
 const kreditProductsGrid = document.getElementById("kreditProductsGrid");
 
 if (kreditProductsGrid) {
-  const SAMUDANA_KREDIT_GFORM_URL =
-    "https://forms.gle/5YjVdp5NbWmsR4Re7";
+  const SAMUDANA_KREDIT_GFORM_URL = "https://forms.gle/5YjVdp5NbWmsR4Re7";
 
   const kreditModalCatalog = {
     kta: {
@@ -1873,48 +2003,108 @@ if (kreditProductsGrid) {
         "Fasilitas kredit perorangan tanpa jaminan untuk memenuhi kebutuhan pribadi dan keluarga, dibayar dengan angsuran bulanan selama jangka waktu tertentu.",
       ctaText: "Ajukan KTA Samudana Sekarang →",
       highlights: [
-        { icon: "💵", label: "Plafon Cair", value: "Rp 5 Jt – Rp 100 Jt", isBlue: false },
-        { icon: "🕒", label: "Jangka Waktu", value: "Tenor 6 – 36 Bulan", isBlue: false },
-        { icon: "%", label: "Suku Bunga", value: "Bunga 0,85%/bln Flat", isBlue: true },
+        {
+          icon: "💵",
+          label: "Plafon Cair",
+          value: "Rp 5 Jt – Rp 100 Jt",
+          isBlue: false,
+        },
+        {
+          icon: "🕒",
+          label: "Jangka Waktu",
+          value: "Tenor 6 – 36 Bulan",
+          isBlue: false,
+        },
+        {
+          icon: "%",
+          label: "Suku Bunga",
+          value: "Bunga 0,85%/bln Flat",
+          isBlue: true,
+        },
       ],
       boxes: [
         {
           icon: "🎯",
           title: "Sasaran & Tujuan Kredit",
           items: [
-            { label: "Sasaran Nasabah", text: "Masyarakat berpenghasilan tetap (karyawan swasta/BUMN/ASN) dan pensiunan terverifikasi." },
-            { label: "Tujuan Kredit", text: "Renovasi rumah, biaya kesehatan darurat, dana pendidikan, serta kebutuhan konsumtif legal keluarga." },
-            { label: "Ketentuan Rasio", text: "Total beban angsuran maksimal 40% dari take-home pay bulanan." },
+            {
+              label: "Sasaran Nasabah",
+              text: "Masyarakat berpenghasilan tetap (karyawan swasta/BUMN/ASN) dan pensiunan terverifikasi.",
+            },
+            {
+              label: "Tujuan Kredit",
+              text: "Renovasi rumah, biaya kesehatan darurat, dana pendidikan, serta kebutuhan konsumtif legal keluarga.",
+            },
+            {
+              label: "Ketentuan Rasio",
+              text: "Total beban angsuran maksimal 40% dari take-home pay bulanan.",
+            },
           ],
         },
         {
           icon: "📈",
           title: "Plafon, Tenor & Bunga",
           items: [
-            { label: "Plafon Kredit", text: "Rp 5.000.000 hingga Rp 100.000.000 dengan pencairan langsung ke rekening." },
-            { label: "Jangka Waktu (Tenor)", text: "6, 12, 24, sampai dengan 36 bulan fleksibel." },
-            { label: "Suku Bunga", text: "Ringan 0,85% per bulan dengan metode perhitungan flat angsuran tetap." },
-            { label: "Sistem Pembayaran", text: "Otomatis autodebet bulanan terjadwal dari rekening TAMA Samudana." },
+            {
+              label: "Plafon Kredit",
+              text: "Rp 5.000.000 hingga Rp 100.000.000 dengan pencairan langsung ke rekening.",
+            },
+            {
+              label: "Jangka Waktu (Tenor)",
+              text: "6, 12, 24, sampai dengan 36 bulan fleksibel.",
+            },
+            {
+              label: "Suku Bunga",
+              text: "Ringan 0,85% per bulan dengan metode perhitungan flat angsuran tetap.",
+            },
+            {
+              label: "Sistem Pembayaran",
+              text: "Otomatis autodebet bulanan terjadwal dari rekening TAMA Samudana.",
+            },
           ],
         },
         {
           icon: "🧾",
           title: "Rincian Biaya & Denda",
           items: [
-            { label: "Biaya Provisi", text: "1,00% dari total plafon disetujui (minimal Rp 100.000 sekali bayar saat pencairan)." },
-            { label: "Biaya Administrasi", text: "Rp 0 (Bebas Biaya Administrasi)." },
-            { label: "Denda Keterlambatan", text: "0,25% per hari kalender dihitung dari nominal pokok angsuran tertunggak." },
-            { label: "Agunan / Kolateral", text: "Tidak diperlukan aset fisik penjamin (Murni Tanpa Agunan)." },
+            {
+              label: "Biaya Provisi",
+              text: "1,00% dari total plafon disetujui (minimal Rp 100.000 sekali bayar saat pencairan).",
+            },
+            {
+              label: "Biaya Administrasi",
+              text: "Rp 0 (Bebas Biaya Administrasi).",
+            },
+            {
+              label: "Denda Keterlambatan",
+              text: "0,25% per hari kalender dihitung dari nominal pokok angsuran tertunggak.",
+            },
+            {
+              label: "Agunan / Kolateral",
+              text: "Tidak diperlukan aset fisik penjamin (Murni Tanpa Agunan).",
+            },
           ],
         },
         {
           icon: "📋",
           title: "Persyaratan Pengajuan",
           items: [
-            { label: "", text: "WNI bertempat tinggal di Indonesia, usia minimum 21 tahun dan maksimal 65 tahun saat fasilitas kredit berakhir lunas." },
-            { label: "", text: "e-KTP fisik & NPWP valid (khusus permohonan s.d. Rp 50 Juta tanpa NPWP dapat melampirkan surat pernyataan resmi)." },
-            { label: "", text: "Penghasilan tetap min. Rp 3.000.000/bulan dibuktikan e-Slip gaji 3 bulan terakhir atau SK pensiun sah." },
-            { label: "", text: "Memiliki rekening aktif Tabungan TAMA Samudana untuk jalur autodebet tagihan bulanan." },
+            {
+              label: "",
+              text: "WNI bertempat tinggal di Indonesia, usia minimum 21 tahun dan maksimal 65 tahun saat fasilitas kredit berakhir lunas.",
+            },
+            {
+              label: "",
+              text: "e-KTP fisik & NPWP valid (khusus permohonan s.d. Rp 50 Juta tanpa NPWP dapat melampirkan surat pernyataan resmi).",
+            },
+            {
+              label: "",
+              text: "Penghasilan tetap min. Rp 3.000.000/bulan dibuktikan e-Slip gaji 3 bulan terakhir atau SK pensiun sah.",
+            },
+            {
+              label: "",
+              text: "Memiliki rekening aktif Tabungan TAMA Samudana untuk jalur autodebet tagihan bulanan.",
+            },
           ],
         },
       ],
@@ -1928,28 +2118,64 @@ if (kreditProductsGrid) {
         "Fasilitas kredit modal kerja atau investasi untuk pelaku usaha mikro dan kecil yang belum memiliki agunan cukup, dengan bunga rendah dan angsuran bulanan yang terjangkau.",
       ctaText: "Ajukan KUR Samudana Sekarang →",
       highlights: [
-        { icon: "💵", label: "Plafon Mikro", value: "s.d. Rp 100 Jt", isBlue: false },
-        { icon: "🏢", label: "Plafon Kecil", value: "> 100 Jt – 500 Jt", isBlue: false },
-        { icon: "%", label: "Suku Bunga", value: "6,00% p.a. Flat", isBlue: true },
+        {
+          icon: "💵",
+          label: "Plafon Mikro",
+          value: "s.d. Rp 100 Jt",
+          isBlue: false,
+        },
+        {
+          icon: "🏢",
+          label: "Plafon Kecil",
+          value: "> 100 Jt – 500 Jt",
+          isBlue: false,
+        },
+        {
+          icon: "%",
+          label: "Suku Bunga",
+          value: "6,00% p.a. Flat",
+          isBlue: true,
+        },
       ],
       boxes: [
         {
           icon: "🎯",
           title: "Sasaran, Jenis & Tujuan Kredit",
           items: [
-            { label: "Sasaran Debitur", text: "Pengusaha mikro & kecil (perorangan/badan usaha), usaha produktif berjalan min. 6 bulan." },
-            { label: "Pilihan Plafon", text: "KUR Mikro (Rp 10 Jt – Rp 100 Jt) dan KUR Kecil (> Rp 100 Jt – Rp 500 Jt)." },
-            { label: "Tujuan Penggunaan", text: "Modal kerja (pembelian persediaan, bahan baku, operasional) & investasi (peremajaan alat, perluasan gerai)." },
+            {
+              label: "Sasaran Debitur",
+              text: "Pengusaha mikro & kecil (perorangan/badan usaha), usaha produktif berjalan min. 6 bulan.",
+            },
+            {
+              label: "Pilihan Plafon",
+              text: "KUR Mikro (Rp 10 Jt – Rp 100 Jt) dan KUR Kecil (> Rp 100 Jt – Rp 500 Jt).",
+            },
+            {
+              label: "Tujuan Penggunaan",
+              text: "Modal kerja (pembelian persediaan, bahan baku, operasional) & investasi (peremajaan alat, perluasan gerai).",
+            },
           ],
         },
         {
           icon: "🛡",
           title: "Tenor, Bunga & Ketentuan Agunan",
           items: [
-            { label: "Tenor Modal Kerja", text: "6 – 48 bulan (maksimal 4 tahun masa pinjaman)." },
-            { label: "Tenor Investasi", text: "6 – 60 bulan (maksimal 5 tahun masa pinjaman)." },
-            { label: "Suku Bunga", text: "6,00% per tahun (efektif / anuitas tahunan)." },
-            { label: "Ketentuan Agunan", text: "Plafon s.d. Rp 100 Jt tanpa agunan fisik tambahan. Di atas Rp 100 Jt menyertakan SHM/SHGB, kios, BPKB kendaraan, atau mesin usaha." },
+            {
+              label: "Tenor Modal Kerja",
+              text: "6 – 48 bulan (maksimal 4 tahun masa pinjaman).",
+            },
+            {
+              label: "Tenor Investasi",
+              text: "6 – 60 bulan (maksimal 5 tahun masa pinjaman).",
+            },
+            {
+              label: "Suku Bunga",
+              text: "6,00% per tahun (efektif / anuitas tahunan).",
+            },
+            {
+              label: "Ketentuan Agunan",
+              text: "Plafon s.d. Rp 100 Jt tanpa agunan fisik tambahan. Di atas Rp 100 Jt menyertakan SHM/SHGB, kios, BPKB kendaraan, atau mesin usaha.",
+            },
           ],
         },
         {
@@ -1957,19 +2183,40 @@ if (kreditProductsGrid) {
           title: "Rincian Biaya Transparan",
           items: [
             { label: "Biaya Provisi", text: "Rp 0 (Bebas Biaya / Gratis)." },
-            { label: "Biaya Administrasi", text: "Rp 0 (Bebas Biaya / Gratis)." },
-            { label: "Biaya Tambahan Lainnya", text: "Jasa notaris, penilaian agunan (appraisal), serta premi asuransi jiwa/kredit sesuai tarif institusi penjamin." },
-            { label: "Denda Keterlambatan", text: "Dikenakan sesuai klausul baku perjanjian kredit Bank Samudana." },
+            {
+              label: "Biaya Administrasi",
+              text: "Rp 0 (Bebas Biaya / Gratis).",
+            },
+            {
+              label: "Biaya Tambahan Lainnya",
+              text: "Jasa notaris, penilaian agunan (appraisal), serta premi asuransi jiwa/kredit sesuai tarif institusi penjamin.",
+            },
+            {
+              label: "Denda Keterlambatan",
+              text: "Dikenakan sesuai klausul baku perjanjian kredit Bank Samudana.",
+            },
           ],
         },
         {
           icon: "📋",
           title: "Persyaratan Pengajuan",
           items: [
-            { label: "Kualifikasi Umum", text: "WNI ber-KTP-el (min. 21 thn / sudah menikah), tidak sedang memiliki kredit modal kerja produktif perbankan lain." },
-            { label: "Berkas Perorangan", text: "KTP-el debitur & pasangan, KK, NPWP (> Rp 50 Jt), Surat Keterangan Usaha (SKU) / NIB." },
-            { label: "Badan Usaha", text: "Akta pendirian, KTP pengurus, NPWP perusahaan, NIB & kepesertaan BPJS Ketenagakerjaan aktif." },
-            { label: "Rekening Operasional", text: "Memiliki Giro / Tabungan Samudana Utama dengan catatan mutasi 3 bulan terakhir." },
+            {
+              label: "Kualifikasi Umum",
+              text: "WNI ber-KTP-el (min. 21 thn / sudah menikah), tidak sedang memiliki kredit modal kerja produktif perbankan lain.",
+            },
+            {
+              label: "Berkas Perorangan",
+              text: "KTP-el debitur & pasangan, KK, NPWP (> Rp 50 Jt), Surat Keterangan Usaha (SKU) / NIB.",
+            },
+            {
+              label: "Badan Usaha",
+              text: "Akta pendirian, KTP pengurus, NPWP perusahaan, NIB & kepesertaan BPJS Ketenagakerjaan aktif.",
+            },
+            {
+              label: "Rekening Operasional",
+              text: "Memiliki Giro / Tabungan Samudana Utama dengan catatan mutasi 3 bulan terakhir.",
+            },
           ],
         },
       ],
@@ -1983,7 +2230,12 @@ if (kreditProductsGrid) {
         "Fasilitas kredit untuk membeli kendaraan bermotor. Kendaraan yang dibeli menjadi agunan dengan pembayaran uang muka (DP) di awal dan angsuran bulanan tetap.",
       ctaText: "Ajukan KKB Samudana Sekarang →",
       highlights: [
-        { icon: "💵", label: "", value: "Plafon Rp 10 Jt – Rp 500 Jt", isBlue: false },
+        {
+          icon: "💵",
+          label: "",
+          value: "Plafon Rp 10 Jt – Rp 500 Jt",
+          isBlue: false,
+        },
         { icon: "⊕", label: "", value: "DP Mulai 20%", isBlue: false },
         { icon: "✓", label: "", value: "Provisi Rp 0 (Online)", isBlue: true },
       ],
@@ -1992,37 +2244,76 @@ if (kreditProductsGrid) {
           icon: "👥",
           title: "Sasaran, Tujuan & Uang Muka (DP)",
           items: [
-            { label: "Sasaran Nasabah", text: "Masyarakat berpenghasilan tetap, wiraswasta, dan profesional." },
-            { label: "Tujuan Kredit", text: "Pembelian mobil baru, mobil bekas, dan sepeda motor baru." },
-            { label: "Uang Muka Minimal", text: "Mobil baru 20%, Mobil bekas 30%, Sepeda motor baru 20% dari harga." },
-            { label: "Agunan", text: "Kendaraan yang dibiayai (BPKB dijaminkan di Samudana & diikat fidusia)." },
+            {
+              label: "Sasaran Nasabah",
+              text: "Masyarakat berpenghasilan tetap, wiraswasta, dan profesional.",
+            },
+            {
+              label: "Tujuan Kredit",
+              text: "Pembelian mobil baru, mobil bekas, dan sepeda motor baru.",
+            },
+            {
+              label: "Uang Muka Minimal",
+              text: "Mobil baru 20%, Mobil bekas 30%, Sepeda motor baru 20% dari harga.",
+            },
+            {
+              label: "Agunan",
+              text: "Kendaraan yang dibiayai (BPKB dijaminkan di Samudana & diikat fidusia).",
+            },
           ],
         },
         {
           icon: "%",
           title: "Plafon, Tenor & Suku Bunga Flat/Tahun",
           items: [
-            { label: "Plafon & Tenor", text: "Rp 10.000.000 – Rp 500.000.000 | Tenor: 12–60 bln." },
-            { label: "Bunga", text: "1 thn 2,00% | 2 thn 2,75% | 3 thn 3,25% | 4 thn 4,00% | 5 thn 4,75%." },
+            {
+              label: "Plafon & Tenor",
+              text: "Rp 10.000.000 – Rp 500.000.000 | Tenor: 12–60 bln.",
+            },
+            {
+              label: "Bunga",
+              text: "1 thn 2,00% | 2 thn 2,75% | 3 thn 3,25% | 4 thn 4,00% | 5 thn 4,75%.",
+            },
           ],
         },
         {
           icon: "🧾",
           title: "Rincian Biaya & Pihak Ketiga",
           items: [
-            { label: "Provisi & Administrasi", text: "Provisi Rp 0 (pengajuan online via website) | Admin Rp 0." },
-            { label: "Denda & Pelunasan", text: "Denda 0,25%/hari | Pelunasan dipercepat 2,00% dari sisa pokok." },
-            { label: "Biaya Pihak Ketiga", text: "Fidusia & notaris (sesuai pokok utang), e-Materai Rp 10.000, premi asuransi kendaraan (komprehensif thn ke-1, min. TLO thn berikutnya), & asuransi jiwa kredit (opsional)." },
+            {
+              label: "Provisi & Administrasi",
+              text: "Provisi Rp 0 (pengajuan online via website) | Admin Rp 0.",
+            },
+            {
+              label: "Denda & Pelunasan",
+              text: "Denda 0,25%/hari | Pelunasan dipercepat 2,00% dari sisa pokok.",
+            },
+            {
+              label: "Biaya Pihak Ketiga",
+              text: "Fidusia & notaris (sesuai pokok utang), e-Materai Rp 10.000, premi asuransi kendaraan (komprehensif thn ke-1, min. TLO thn berikutnya), & asuransi jiwa kredit (opsional).",
+            },
           ],
         },
         {
           icon: "📋",
           title: "Persyaratan Pengajuan",
           items: [
-            { label: "Kriteria", text: "WNI, usia min. 21 thn (atau sudah menikah) dan maks. 65 thn saat kredit lunas." },
-            { label: "Masa Kerja / Usaha", text: "Karyawan tetap min. 1 tahun bekerja, atau wiraswasta dengan usaha berjalan min. 2 tahun." },
-            { label: "Berkas Dokumen", text: "KTP pemohon & pasangan, KK, NPWP, slip gaji 3 bln (karyawan) / SKU & mutasi 3 bln." },
-            { label: "Rekening", text: "Rekening TAMA/Giro Samudana (autodebet), rasio angsuran maks. 40% penghasilan." },
+            {
+              label: "Kriteria",
+              text: "WNI, usia min. 21 thn (atau sudah menikah) dan maks. 65 thn saat kredit lunas.",
+            },
+            {
+              label: "Masa Kerja / Usaha",
+              text: "Karyawan tetap min. 1 tahun bekerja, atau wiraswasta dengan usaha berjalan min. 2 tahun.",
+            },
+            {
+              label: "Berkas Dokumen",
+              text: "KTP pemohon & pasangan, KK, NPWP, slip gaji 3 bln (karyawan) / SKU & mutasi 3 bln.",
+            },
+            {
+              label: "Rekening",
+              text: "Rekening TAMA/Giro Samudana (autodebet), rasio angsuran maks. 40% penghasilan.",
+            },
           ],
         },
       ],
@@ -2036,7 +2327,12 @@ if (kreditProductsGrid) {
         "Fasilitas kredit untuk membiayai kebutuhan operasional usaha sehari-hari, dibayar dengan angsuran bulanan selama jangka waktu tertentu.",
       ctaText: "Ajukan KMK Samudana Sekarang →",
       highlights: [
-        { icon: "💵", label: "", value: "Plafon Rp 50 Jt – Rp 1 Miliar", isBlue: false },
+        {
+          icon: "💵",
+          label: "",
+          value: "Plafon Rp 50 Jt – Rp 1 Miliar",
+          isBlue: false,
+        },
         { icon: "📅", label: "", value: "Tenor 12 – 60 Bulan", isBlue: false },
         { icon: "%", label: "", value: "Bunga 10,50% p.a. Flat", isBlue: true },
       ],
@@ -2045,36 +2341,72 @@ if (kreditProductsGrid) {
           icon: "🏢",
           title: "Sasaran & Tujuan Kredit",
           items: [
-            { label: "Sasaran Nasabah", text: "Pengusaha dan pelaku usaha (perorangan maupun badan usaha) yang usahanya sudah berjalan dan membutuhkan dana lebih besar dari plafon KUR." },
-            { label: "Tujuan Kredit", text: "Pembelian stok barang dan bahan baku, pembiayaan piutang usaha, serta biaya operasional sehari-hari." },
+            {
+              label: "Sasaran Nasabah",
+              text: "Pengusaha dan pelaku usaha (perorangan maupun badan usaha) yang usahanya sudah berjalan dan membutuhkan dana lebih besar dari plafon KUR.",
+            },
+            {
+              label: "Tujuan Kredit",
+              text: "Pembelian stok barang dan bahan baku, pembiayaan piutang usaha, serta biaya operasional sehari-hari.",
+            },
           ],
         },
         {
           icon: "🛡",
           title: "Plafon, Tenor, Bunga & Agunan",
           items: [
-            { label: "Plafon & Tenor", text: "Rp 50.000.000 – Rp 1.000.000.000 | Tenor fleksibel 12 – 60 bulan." },
-            { label: "Suku Bunga", text: "10,50% per tahun (efektif, dapat disesuaikan mengikuti suku bunga acuan pasar)." },
-            { label: "Agunan", text: "Properti (SHM/SHGB), armada transportasi usaha, atau deposito Samudana min. 100% plafon." },
+            {
+              label: "Plafon & Tenor",
+              text: "Rp 50.000.000 – Rp 1.000.000.000 | Tenor fleksibel 12 – 60 bulan.",
+            },
+            {
+              label: "Suku Bunga",
+              text: "10,50% per tahun (efektif, dapat disesuaikan mengikuti suku bunga acuan pasar).",
+            },
+            {
+              label: "Agunan",
+              text: "Properti (SHM/SHGB), armada transportasi usaha, atau deposito Samudana min. 100% plafon.",
+            },
           ],
         },
         {
           icon: "🧾",
           title: "Rincian Biaya & Pihak Ketiga",
           items: [
-            { label: "Provisi & Administrasi", text: "Provisi 1,00% plafon | Administrasi Rp 500.000 per fasilitas." },
-            { label: "Denda Keterlambatan", text: "0,25% per hari dari nominal angsuran yang tertunggak." },
-            { label: "Pelunasan Dipercepat", text: "Dikenakan penalti 1,00% dari sisa baki debet pokok." },
-            { label: "Biaya Notaris & Appraisal", text: "Biaya pengikatan agunan APHT/Fidusia serta asuransi agunan." },
+            {
+              label: "Provisi & Administrasi",
+              text: "Provisi 1,00% plafon | Administrasi Rp 500.000 per fasilitas.",
+            },
+            {
+              label: "Denda Keterlambatan",
+              text: "0,25% per hari dari nominal angsuran yang tertunggak.",
+            },
+            {
+              label: "Pelunasan Dipercepat",
+              text: "Dikenakan penalti 1,00% dari sisa baki debet pokok.",
+            },
+            {
+              label: "Biaya Notaris & Appraisal",
+              text: "Biaya pengikatan agunan APHT/Fidusia serta asuransi agunan.",
+            },
           ],
         },
         {
           icon: "📋",
           title: "Persyaratan Pengajuan",
           items: [
-            { label: "Kriteria Pemohon", text: "WNI, usia 21–65 thn saat lunas, profil bersih SLIK OJK, usaha aktif min. 2 thn." },
-            { label: "Dokumen Legalitas", text: "KTP debitur & pasangan, KK, NPWP, NIB/SKU, dan Akta (Badan Usaha)." },
-            { label: "Rekening & Keuangan", text: "Rekening koran 3–4 bln terakhir, neraca/laba rugi, & Giro Samudana." },
+            {
+              label: "Kriteria Pemohon",
+              text: "WNI, usia 21–65 thn saat lunas, profil bersih SLIK OJK, usaha aktif min. 2 thn.",
+            },
+            {
+              label: "Dokumen Legalitas",
+              text: "KTP debitur & pasangan, KK, NPWP, NIB/SKU, dan Akta (Badan Usaha).",
+            },
+            {
+              label: "Rekening & Keuangan",
+              text: "Rekening koran 3–4 bln terakhir, neraca/laba rugi, & Giro Samudana.",
+            },
           ],
         },
       ],
@@ -2084,7 +2416,9 @@ if (kreditProductsGrid) {
   // Tab filter kategori produk
   document.querySelectorAll(".kredit-tab-btn").forEach((tab) => {
     tab.addEventListener("click", () => {
-      document.querySelectorAll(".kredit-tab-btn").forEach((t) => t.classList.remove("is-active"));
+      document
+        .querySelectorAll(".kredit-tab-btn")
+        .forEach((t) => t.classList.remove("is-active"));
       tab.classList.add("is-active");
 
       const filter = tab.dataset.kreditFilter;
@@ -2126,7 +2460,7 @@ if (kreditProductsGrid) {
               <strong class="${hl.isBlue ? "is-blue" : ""}">${hl.value}</strong>
             </div>
           </div>
-        `
+        `,
         )
         .join("");
 
@@ -2143,12 +2477,12 @@ if (kreditProductsGrid) {
                 .map((it) =>
                   it.label
                     ? `<li><strong>${it.label}:</strong> ${it.text}</li>`
-                    : `<li>${it.text}</li>`
+                    : `<li>${it.text}</li>`,
                 )
                 .join("")}
             </ul>
           </div>
-        `
+        `,
         )
         .join("");
 
@@ -2161,8 +2495,12 @@ if (kreditProductsGrid) {
     kdModal.hidden = true;
   }
 
-  document.getElementById("kdCloseTopBtn")?.addEventListener("click", closeKreditDetailModal);
-  document.getElementById("kdCloseBottomBtn")?.addEventListener("click", closeKreditDetailModal);
+  document
+    .getElementById("kdCloseTopBtn")
+    ?.addEventListener("click", closeKreditDetailModal);
+  document
+    .getElementById("kdCloseBottomBtn")
+    ?.addEventListener("click", closeKreditDetailModal);
   kdModal?.addEventListener("click", (e) => {
     if (e.target === kdModal) closeKreditDetailModal();
   });
@@ -2184,8 +2522,7 @@ if (kreditProductsGrid) {
 const simulasiProductSelect = document.getElementById("simulasiProductSelect");
 
 if (simulasiProductSelect) {
-  const SIMULASI_GFORM_URL =
-    "https://forms.gle/5YjVdp5NbWmsR4Re7";
+  const SIMULASI_GFORM_URL = "https://forms.gle/5YjVdp5NbWmsR4Re7";
 
   function formatRupiahNumber(num) {
     return Math.round(num).toLocaleString("id-ID");
@@ -2213,9 +2550,10 @@ if (simulasiProductSelect) {
       defaultTenor: 24,
       methodBadge: "Bunga Flat",
       showChoiceScale: true,
-      getTierPill: (amount) => (amount <= 100000000 ? "KUR Mikro" : "KUR Kecil"),
+      getTierPill: (amount) =>
+        amount <= 100000000 ? "KUR Mikro" : "KUR Kecil",
       infoHtml:
-        'Suku bunga acuan KUR: <strong>6,00% efektif per tahun.</strong> Bebas biaya provisi &amp; administrasi (KUR Mikro s.d. Rp 100 Jt tanpa agunan tambahan).',
+        "Suku bunga acuan KUR: <strong>6,00% efektif per tahun.</strong> Bebas biaya provisi &amp; administrasi (KUR Mikro s.d. Rp 100 Jt tanpa agunan tambahan).",
       getDisclaimer: (amount) =>
         amount <= 100000000
           ? "Simulasi bersifat estimasi untuk KUR Mikro (usaha berjalan min. 6 bulan). Biaya e-Materai Rp 10.000 & asuransi mengikuti ketentuan."
@@ -2229,8 +2567,14 @@ if (simulasiProductSelect) {
         return {
           monthly,
           rows: [
-            { label: "Rata-rata Pokok:", value: `Rp ${formatRupiahNumber(avgPrincipal)} / bln` },
-            { label: "Rata-rata Bunga (6% Efektif):", value: `Rp ${formatRupiahNumber(avgInterest)} / bln` },
+            {
+              label: "Rata-rata Pokok:",
+              value: `Rp ${formatRupiahNumber(avgPrincipal)} / bln`,
+            },
+            {
+              label: "Rata-rata Bunga (6% Efektif):",
+              value: `Rp ${formatRupiahNumber(avgInterest)} / bln`,
+            },
             { label: "Biaya Provisi:", value: "Rp 0 (Gratis)", isGreen: true },
             { label: "Biaya Admin:", value: "Rp 0 (Gratis)", isGreen: true },
           ],
@@ -2250,7 +2594,8 @@ if (simulasiProductSelect) {
       defaultTenor: 36,
       methodBadge: "Bunga Flat Tetap",
       showChoiceScale: true,
-      getTierPill: (amount) => `Harga OTR: ${formatJutaShort(Math.round(amount / 0.8))}`,
+      getTierPill: (amount) =>
+        `Harga OTR: ${formatJutaShort(Math.round(amount / 0.8))}`,
       infoHtml:
         "Simulasi Mobil Baru (DP min. 20%, bunga flat 3,25%/tahun untuk tenor 36 bulan). Bebas biaya provisi &amp; administrasi via online.",
       getDisclaimer: () =>
@@ -2260,15 +2605,27 @@ if (simulasiProductSelect) {
         const annualPct = rateByMonths[n] || 3.25;
         const years = n / 12;
         const principalPerMonth = Math.round(P / n);
-        const interestPerMonth = Math.round((P * (annualPct / 100) * years) / n);
+        const interestPerMonth = Math.round(
+          (P * (annualPct / 100) * years) / n,
+        );
         const monthly = principalPerMonth + interestPerMonth;
         const rateLabel = annualPct.toFixed(2).replace(".", ",");
         return {
           monthly,
           rows: [
-            { label: "Pokok Pinjaman:", value: `Rp ${formatRupiahNumber(principalPerMonth)} / bln` },
-            { label: `Bunga (${rateLabel}% Flat/Thn):`, value: `Rp ${formatRupiahNumber(interestPerMonth)} / bln` },
-            { label: "Biaya Provisi (Online):", value: "Rp 0 (Gratis)", isGreen: true },
+            {
+              label: "Pokok Pinjaman:",
+              value: `Rp ${formatRupiahNumber(principalPerMonth)} / bln`,
+            },
+            {
+              label: `Bunga (${rateLabel}% Flat/Thn):`,
+              value: `Rp ${formatRupiahNumber(interestPerMonth)} / bln`,
+            },
+            {
+              label: "Biaya Provisi (Online):",
+              value: "Rp 0 (Gratis)",
+              isGreen: true,
+            },
             { label: "Biaya Admin:", value: "Rp 0 (Gratis)", isGreen: true },
           ],
         };
@@ -2301,9 +2658,18 @@ if (simulasiProductSelect) {
         return {
           monthly,
           rows: [
-            { label: "Pokok Pinjaman:", value: `Rp ${formatRupiahNumber(principalPerMonth)} / bln` },
-            { label: "Bunga (0,85% Flat):", value: `Rp ${formatRupiahNumber(interestPerMonth)} / bln` },
-            { label: "Biaya Provisi (1%):", value: `Rp ${formatRupiahNumber(provisi)}` },
+            {
+              label: "Pokok Pinjaman:",
+              value: `Rp ${formatRupiahNumber(principalPerMonth)} / bln`,
+            },
+            {
+              label: "Bunga (0,85% Flat):",
+              value: `Rp ${formatRupiahNumber(interestPerMonth)} / bln`,
+            },
+            {
+              label: "Biaya Provisi (1%):",
+              value: `Rp ${formatRupiahNumber(provisi)}`,
+            },
             { label: "Biaya Admin:", value: "Rp 0" },
           ],
         };
@@ -2324,7 +2690,7 @@ if (simulasiProductSelect) {
       showChoiceScale: true,
       getTierPill: () => "KMK Mikro & Usaha",
       infoHtml:
-        'Suku bunga acuan KMK: <strong>10,50% efektif per tahun</strong> (mengikuti suku bunga pasar). Wajib agunan minimal 100% dari plafon &amp; rekening Giro Samudana.',
+        "Suku bunga acuan KMK: <strong>10,50% efektif per tahun</strong> (mengikuti suku bunga pasar). Wajib agunan minimal 100% dari plafon &amp; rekening Giro Samudana.",
       getDisclaimer: () =>
         "Simulasi bersifat estimasi untuk usaha berjalan minimal 2 tahun. Biaya notaris, appraisal, dan asuransi agunan dibayar ke pihak ketiga.",
       calculate: (P, n) => {
@@ -2337,9 +2703,18 @@ if (simulasiProductSelect) {
         return {
           monthly,
           rows: [
-            { label: "Rata-rata Pokok:", value: `Rp ${formatRupiahNumber(avgPrincipal)} / bln` },
-            { label: "Rata-rata Bunga (10,5% Efektif):", value: `Rp ${formatRupiahNumber(avgInterest)} / bln` },
-            { label: "Biaya Provisi (1,00%):", value: `Rp ${formatRupiahNumber(provisi)}` },
+            {
+              label: "Rata-rata Pokok:",
+              value: `Rp ${formatRupiahNumber(avgPrincipal)} / bln`,
+            },
+            {
+              label: "Rata-rata Bunga (10,5% Efektif):",
+              value: `Rp ${formatRupiahNumber(avgInterest)} / bln`,
+            },
+            {
+              label: "Biaya Provisi (1,00%):",
+              value: `Rp ${formatRupiahNumber(provisi)}`,
+            },
             { label: "Biaya Admin:", value: "Rp 500.000" },
           ],
         };
@@ -2395,7 +2770,13 @@ if (simulasiProductSelect) {
     }
 
     if (activeProductKey === "kkb") {
-      const rateByMonths = { 12: "2,00%", 24: "2,75%", 36: "3,25%", 48: "4,00%", 60: "4,75%" };
+      const rateByMonths = {
+        12: "2,00%",
+        24: "2,75%",
+        36: "3,25%",
+        48: "4,00%",
+        60: "4,75%",
+      };
       simInfoText.innerHTML = `Simulasi Mobil Baru (DP min. 20%, bunga flat ${rateByMonths[activeTenor] || "3,25%"}/tahun untuk tenor ${activeTenor} bulan). Bebas biaya provisi &amp; administrasi via online.`;
     }
 
@@ -2411,7 +2792,7 @@ if (simulasiProductSelect) {
           <span>${r.label}</span>
           <strong class="${r.isGreen ? "is-green" : ""}">${r.value}</strong>
         </div>
-      `
+      `,
       )
       .join("");
   }
@@ -2442,13 +2823,15 @@ if (simulasiProductSelect) {
         <button type="button" class="sim-tenor-btn ${m === activeTenor ? "is-active" : ""}" data-tenor="${m}">
           ${m} Bln
         </button>
-      `
+      `,
       )
       .join("");
 
     simTenorPills.querySelectorAll(".sim-tenor-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        simTenorPills.querySelectorAll(".sim-tenor-btn").forEach((b) => b.classList.remove("is-active"));
+        simTenorPills
+          .querySelectorAll(".sim-tenor-btn")
+          .forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
         activeTenor = Number(btn.dataset.tenor);
         renderSimulasiResult();
@@ -2495,12 +2878,12 @@ if (simulasiProductSelect) {
 const depAmountInput = document.getElementById("depAmountInput");
 
 if (depAmountInput) {
-  const MIN_DEPOSITO = 1000000;       // Minimum penempatan Rp 1.000.000
-  const MAX_DEPOSITO = 2000000000;    // Maksimum penjaminan LPS Rp 2.000.000.000
-  const TAX_THRESHOLD = 7500000;      // Pajak PPh 20% untuk penempatan > Rp 7.500.000
-  const TAX_RATE = 0.20;
-  const OPENING_FEE = 20000;          // Biaya pembukaan deposito Rp 20.000
-  const EARLY_PENALTY_RATE = 0.005;   // Penalti pencairan sebelum jatuh tempo 0,5% pokok
+  const MIN_DEPOSITO = 1000000; // Minimum penempatan Rp 1.000.000
+  const MAX_DEPOSITO = 2000000000; // Maksimum penjaminan LPS Rp 2.000.000.000
+  const TAX_THRESHOLD = 7500000; // Pajak PPh 20% untuk penempatan > Rp 7.500.000
+  const TAX_RATE = 0.2;
+  const OPENING_FEE = 20000; // Biaya pembukaan deposito Rp 20.000
+  const EARLY_PENALTY_RATE = 0.005; // Penalti pencairan sebelum jatuh tempo 0,5% pokok
 
   const depAmountSlider = document.getElementById("depAmountSlider");
   const depChoiceLabel = document.getElementById("depChoiceLabel");
@@ -2552,7 +2935,9 @@ if (depAmountInput) {
     const rateStr = `${depAnnualRate.toFixed(2).replace(".", ",")}%`;
 
     // Rumus Bunga Kotor: Pokok x Suku Bunga p.a. x (Bulan / 12)
-    const grossInterest = Math.round(depAmount * (depAnnualRate / 100) * (depMonths / 12));
+    const grossInterest = Math.round(
+      depAmount * (depAnnualRate / 100) * (depMonths / 12),
+    );
 
     // Pajak Bunga 20% hanya untuk penempatan > Rp 7.500.000
     const isTaxable = depAmount > TAX_THRESHOLD;
@@ -2581,8 +2966,7 @@ if (depAmountInput) {
 
     depResNet.textContent = `Rp ${fmtRupiah(netInterest)}`;
 
-    depInfoCalloutText.innerHTML =
-      `Suku bunga acuan Deposito (${depMonths} Bln): <strong>${rateStr} p.a.</strong> Biaya pembukaan deposito <strong>Rp ${fmtRupiah(OPENING_FEE)}</strong>. Pencairan sebelum jatuh tempo dikenakan penalti <strong>0,5%</strong> (Rp ${fmtRupiah(earlyPenalty)}).`;
+    depInfoCalloutText.innerHTML = `Suku bunga acuan Deposito (${depMonths} Bln): <strong>${rateStr} p.a.</strong> Biaya pembukaan deposito <strong>Rp ${fmtRupiah(OPENING_FEE)}</strong>. Pencairan sebelum jatuh tempo dikenakan penalti <strong>0,5%</strong> (Rp ${fmtRupiah(earlyPenalty)}).`;
 
     depDisclaimerText.textContent = `${aroNotes[depAroSelect.value]} Bunga di atas Rp 7,5 juta dikenakan pajak 20%, penalti pencairan awal 0,5% dari pokok, dan dijamin LPS s.d. Rp 2 Miliar.`;
   }
@@ -2626,4 +3010,11 @@ if (depAmountInput) {
 
   // Inisialisasi awal (Rp 10.000.000, 12 Bulan, 3,75% p.a.)
   updateDepositoSimulation();
+}
+const pinInput = document.getElementById("pinInput");
+
+if (pinInput) {
+  pinInput.addEventListener("input", () => {
+    pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 6);
+  });
 }
